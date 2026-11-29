@@ -62,7 +62,7 @@ class PrivateHacsUpdateEntity(CoordinatorEntity[PrivateHacsCoordinator], UpdateE
 
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
-            name="HACS Secure Space",
+            name="HA Secure Space",
             manufacturer="private-hacs",
             model="Private Repository Manager",
             entry_type=DeviceEntryType.SERVICE,

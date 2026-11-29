@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "设置 HACS Secure Space",
+        "title": "设置 HA Secure Space",
         "description": "输入 GitHub Personal Access Token (PAT) 以管理私有仓库。\n\n- 私有仓库：需要 `repo` 权限（或 Fine-grained 的 `Contents: Read-only`）\n- 仅管理公开仓库可留空。\n\n设置完成后可在侧边栏面板中自动发现并管理仓库。",
         "data": {
           "github_token": "GitHub Personal Access Token（可选）",
@@ -15,14 +15,14 @@
       "invalid_token": "GitHub Personal Access Token 无效。"
     },
     "abort": {
-      "already_configured": "HACS Secure Space 已经配置。",
+      "already_configured": "HA Secure Space 已经配置。",
       "single_instance_allowed": "仅允许单个实例。"
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "HACS Secure Space 配置",
+        "title": "HA Secure Space 配置",
         "description": "令牌留空将保留当前已保存的令牌。仓库的添加与移除请在侧边栏面板中操作。",
         "data": {
           "github_token": "新的 GitHub PAT（留空以保留当前令牌）",

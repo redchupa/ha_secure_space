@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Configura HACS Secure Space",
+        "title": "Configura HA Secure Space",
         "description": "Inserisci il tuo GitHub Personal Access Token (PAT) per gestire i repository privati.\n\n- Repo privati: scope `repo` (o Fine-grained `Contents: Read-only`)\n- Lascia vuoto per la modalità solo pubblica.\n\nPuoi gestire i repository dal pannello laterale.",
         "data": {
           "github_token": "GitHub Personal Access Token (opzionale)",
@@ -15,14 +15,14 @@
       "invalid_token": "GitHub Personal Access Token non valido."
     },
     "abort": {
-      "already_configured": "HACS Secure Space è già configurato.",
+      "already_configured": "HA Secure Space è già configurato.",
       "single_instance_allowed": "È consentita una sola istanza."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Configurazione di HACS Secure Space",
+        "title": "Configurazione di HA Secure Space",
         "description": "Lascia il token vuoto per mantenere quello attuale. Gestisci i repository dal pannello laterale.",
         "data": {
           "github_token": "Nuovo GitHub PAT (vuoto per mantenere attuale)",

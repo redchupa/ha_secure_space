@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "HACS Secure Space instellen",
+        "title": "HA Secure Space instellen",
         "description": "Voer je GitHub Personal Access Token (PAT) in om privé-repository's te beheren.\n\n- Privé-repo's: `repo`-scope (of Fine-grained `Contents: Read-only`)\n- Laat leeg voor alleen openbare repo's.\n\nBeheer repository's daarna via het zijpaneel.",
         "data": {
           "github_token": "GitHub Personal Access Token (optioneel)",
@@ -15,14 +15,14 @@
       "invalid_token": "Ongeldig GitHub Personal Access Token."
     },
     "abort": {
-      "already_configured": "HACS Secure Space is al geconfigureerd.",
+      "already_configured": "HA Secure Space is al geconfigureerd.",
       "single_instance_allowed": "Slechts één instantie toegestaan."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "HACS Secure Space-instellingen",
+        "title": "HA Secure Space-instellingen",
         "description": "Laat het token leeg om het huidige token te behouden. Voeg repository's toe of verwijder ze in het zijpaneel.",
         "data": {
           "github_token": "Nieuw GitHub PAT (leeg laten om te behouden)",

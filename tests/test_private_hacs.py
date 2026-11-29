@@ -1,4 +1,4 @@
-"""Unit tests for HACS Secure Space (private_hacs) v2.1.0."""
+"""Unit tests for HA Secure Space (private_hacs) v2.2.0."""
 from __future__ import annotations
 
 import ast
@@ -31,8 +31,8 @@ def test_manifest_hassfest_order_and_metadata() -> None:
     assert keys[:2] == ["domain", "name"]
     assert keys[2:] == sorted(keys[2:]), f"Keys after domain/name must be alphabetical: {keys}"
     assert manifest["domain"] == "private_hacs"
-    assert manifest["name"] == "HACS Secure Space"
-    assert manifest["version"] == "2.1.2"
+    assert manifest["name"] == "HA Secure Space"
+    assert manifest["version"] == "2.2.0"
     assert manifest["config_flow"] is True
     for dep in ("frontend", "http", "panel_custom", "websocket_api"):
         assert dep in manifest["dependencies"]

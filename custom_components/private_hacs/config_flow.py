@@ -82,7 +82,7 @@ class PrivateHacsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 await self.async_set_unique_id(DOMAIN)
                 self._abort_if_unique_id_configured()
                 return self.async_create_entry(
-                    title="HACS Secure Space",
+                    title="HA Secure Space",
                     data={
                         CONF_GITHUB_TOKEN: token or None,
                         CONF_REPOS: [],
