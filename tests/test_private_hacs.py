@@ -15,7 +15,8 @@ COMP_DIR = ROOT / "custom_components" / "private_hacs"
 def test_manifest_and_translations_parity() -> None:
     manifest = json.loads((COMP_DIR / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["domain"] == "private_hacs"
-    assert manifest["version"] == "2.0.0"
+    assert manifest["name"] == "HACS Secure Space"
+    assert manifest["version"] == "2.0.1"
     assert manifest["config_flow"] is True
     for dep in ("frontend", "http", "panel_custom", "websocket_api"):
         assert dep in manifest["dependencies"]

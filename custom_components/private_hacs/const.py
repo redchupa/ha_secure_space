@@ -1,7 +1,7 @@
 """Constants for Private HACS."""
 
 DOMAIN = "private_hacs"
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 
 # Storage
 STORAGE_KEY = f"{DOMAIN}.repositories"
@@ -35,5 +35,5 @@ VALID_SCAN_INTERVALS = (0, 1, 6, 12, 24)
 
 # Panel
 PANEL_URL = "private-hacs"
-PANEL_TITLE = "Private HACS"
+PANEL_TITLE = "HACS Secure Space"
 PANEL_ICON = "mdi:shield-lock"

@@ -1,4 +1,4 @@
-# Private HACS
+# HACS Secure Space
 
 Private GitHub 저장소를 Home Assistant에서 HACS처럼 관리하는 custom integration.
 
@@ -27,8 +27,8 @@ HACS에 등록할 수 없는 **비공개(Private) 저장소**를 설치·업데�
 
 | 구분 | 누가 사용? | 언제? | 어디서? |
 |---|---|---|---|
-| ① 이 저장소 자체의 공개 여부 | 표준 **HACS** | Private HACS *통합*을 설치할 때 | GitHub 저장소 설정 |
-| ② **GitHub PAT 토큰** | Private HACS 통합 | 통합 설치 *후*, 다른 private 저장소를 관리할 때 | HA 통합 설정 화면 |
+| ① 이 저장소 자체의 공개 여부 | 표준 **HACS** | HACS Secure Space *통합*을 설치할 때 | GitHub 저장소 설정 |
+| ② **GitHub PAT 토큰** | HACS Secure Space 통합 | 통합 설치 *후*, 다른 private 저장소를 관리할 때 | HA 통합 설정 화면 |
 
 ### ⚠️ 자주 발생하는 오류
 > `GitHub returned 404 for https://api.github.com/repos/<user>/private_hacs`
@@ -59,9 +59,9 @@ HACS에 등록할 수 없는 **비공개(Private) 저장소**를 설치·업데�
 1. HACS → 우측 상단 ⋮ → **Custom repositories**
 2. **URL**: `https://github.com/redchupa/private_hacs`
 3. **Category**: `Integration`
-4. **ADD** 클릭 → 목록에서 Private HACS 찾아 **Download**
+4. **ADD** 클릭 → 목록에서 HACS Secure Space 찾아 **Download**
 5. Home Assistant 재시작
-6. **Settings → Devices & Services → Add Integration** → `Private HACS` 검색 → PAT 토큰 입력 (아래 "GitHub Personal Access Token 발급" 참고)
+6. **Settings → Devices & Services → Add Integration** → `HACS Secure Space` 검색 → PAT 토큰 입력 (아래 "GitHub Personal Access Token 발급" 참고)
 
 ---
 
@@ -98,14 +98,14 @@ GitHub → Settings → Developer settings → **Personal access tokens** → **
 
 ## 설정 및 사용 방법 (전체 워크플로우)
 
-> Private HACS 설치까지 끝났다는 가정으로 진행합니다. 아직 설치 전이면 위 "설치" 섹션부터 보세요.
+> HACS Secure Space 설치까지 끝났다는 가정으로 진행합니다. 아직 설치 전이면 위 "설치" 섹션부터 보세요.
 
 ### STEP 1. 통합(Integration) 추가 및 PAT 입력
 
 1. **Settings → Devices & Services → + Add Integration**
-2. 검색창에 `Private HACS` 입력 → 선택
+2. 검색창에 `HACS Secure Space` 입력 → 선택
 3. 위에서 발급한 **PAT 토큰**(`ghp_...`)을 붙여넣기 → **제출**
-4. 좌측 사이드바에 **Private HACS** 패널이 생기면 성공
+4. 좌측 사이드바에 **HACS Secure Space** 패널이 생기면 성공
 
 > 토큰은 HA 내부 스토리지에 암호화되어 저장됩니다.
 
@@ -130,7 +130,7 @@ my-repo/
 
 ### STEP 3. 패널에서 저장소 등록
 
-좌측 사이드바 **Private HACS** 패널에서:
+좌측 사이드바 **HACS Secure Space** 패널에서:
 
 1. **＋ 저장소 추가** 클릭
 2. GitHub URL 또는 `owner/repo-name` 입력
@@ -242,7 +242,7 @@ HA 기본 **Updates** 대시보드에서도 확인 및 업데이트 가능.
 
 ## 부록: Private **Add-on**(에드온) 저장소 설치 방법
 
-> Private HACS는 **통합(Integration)** 전용입니다. **Add-on(에드온)** 은 HA의 Supervisor가 직접 `git clone`으로 가져오기 때문에, Private HACS 같은 별도 도구 없이 **URL에 토큰을 포함**시키는 것으로 private 저장소를 그대로 사용할 수 있습니다.
+> HACS Secure Space는 **통합(Integration)** 전용입니다. **Add-on(에드온)** 은 HA의 Supervisor가 직접 `git clone`으로 가져오기 때문에, HACS Secure Space 같은 별도 도구 없이 **URL에 토큰을 포함**시키는 것으로 private 저장소를 그대로 사용할 수 있습니다.
 
 ### 사용 시나리오
 
@@ -289,7 +289,7 @@ https://ghp_AbCdEf123456@github.com/redchupa/my-private-addon
 3. 새 토큰 URL로 다시 추가
 4. 에드온 **재설치** 후 설정 복구
 
-> ⚠️ Supervisor는 저장소 URL을 삭제하면 그 저장소에서 설치한 에드온을 함께 제거합니다. (Private HACS의 통합은 등록 해제해도 설치 정보가 보존되지만, 에드온은 다르게 동작합니다.)
+> ⚠️ Supervisor는 저장소 URL을 삭제하면 그 저장소에서 설치한 에드온을 함께 제거합니다. (HACS Secure Space의 통합은 등록 해제해도 설치 정보가 보존되지만, 에드온은 다르게 동작합니다.)
 
 ### 4단계: 저장소를 다시 Public으로 전환할 때
 
@@ -323,10 +323,10 @@ https://ghp_AbCdEf123456@github.com/redchupa/my-private-addon
 
 | 구분 | 통합 (Integration) | 에드온 (Add-on) |
 |---|---|---|
-| 도구 | **Private HACS** 사용 | 별도 도구 불필요 |
+| 도구 | **HACS Secure Space** 사용 | 별도 도구 불필요 |
 | 인증 방식 | 통합 설정에서 PAT 입력 (저장소 URL에는 토큰 없음) | URL에 토큰 직접 삽입 |
 | 설치 위치 | `/config/custom_components/<domain>/` | Supervisor가 관리하는 컨테이너 |
-| 업데이트 | Private HACS 패널에서 관리 | Add-on Store의 Update 버튼 |
+| 업데이트 | HACS Secure Space 패널에서 관리 | Add-on Store의 Update 버튼 |
 
 ---
 

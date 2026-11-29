@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Private HACS</title>
+<title>HACS Secure Space</title>
 <style>
   :root, .ph-root[data-theme="dark"] {
     --bg: #12151e;
@@ -483,10 +483,10 @@
   <div class="ph-header">
     <div class="ph-brand">
       <div class="ph-brand-logo">
-        <img src="/private_hacs_icons/private_hacs/brand/icon.png" alt="Private HACS" onerror="this.outerHTML='🔒'">
+        <img src="/private_hacs_icons/private_hacs/brand/icon.png" alt="HACS Secure Space" onerror="this.outerHTML='🔒'">
       </div>
       <div class="ph-brand-title">
-        <span>Private HACS</span>
+        <span>HACS Secure Space</span>
         <span class="ph-ver-pill" id="verPill">v2.0.0</span>
       </div>
     </div>
@@ -515,7 +515,7 @@
       <div class="guide-header" onclick="toggleGuide()">
         <div class="guide-header-left">
           <span>🧭</span>
-          <span class="guide-title" data-i18n="guide_title">Private HACS 안내 — 어떤 앱이고, HACS와 무엇이 다른가요?</span>
+          <span class="guide-title" data-i18n="guide_title">HACS Secure Space 안내 — 어떤 앱이고, HACS와 무엇이 다른가요?</span>
           <span class="guide-sub" id="guideCollapsedHint" data-i18n="guide_hint">(한 번 읽고 접어두실 수 있어요)</span>
         </div>
         <span class="guide-toggle" id="guideToggleLabel">접기 ▲</span>
@@ -550,7 +550,7 @@
               <tr>
                 <th data-i18n="cmp_col_item">비교 항목</th>
                 <th data-i18n="cmp_col_hacs">일반 HACS 마켓플레이스</th>
-                <th data-i18n="cmp_col_ph">Private HACS (이 앱)</th>
+                <th data-i18n="cmp_col_ph">HACS Secure Space (이 앱)</th>
               </tr>
             </thead>
             <tbody>
@@ -706,7 +706,7 @@
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <div class="modal-header">
-        <h2>⚙️ <span data-i18n="settings_title">Private HACS 구성 설정</span></h2>
+        <h2>⚙️ <span data-i18n="settings_title">HACS Secure Space 구성 설정</span></h2>
         <button class="modal-close" onclick="closeSettingsModal()">✕</button>
       </div>
       <div class="modal-body">
@@ -831,7 +831,7 @@
   const I18N = {
     ko: {
       settings: '설정', refresh: '새로고침', add_repo: '저장소 추가', restart_ha: 'Home Assistant 재시작',
-      guide_title: 'Private HACS 안내 — 어떤 앱이고, HACS와 무엇이 다른가요?',
+      guide_title: 'HACS Secure Space 안내 — 어떤 앱이고, HACS와 무엇이 다른가요?',
       guide_hint: '(한 번 읽고 접어두실 수 있어요)',
       guide_fold: '접기 ▲', guide_expand: '펼치기 ▼',
       gtab_about: '💡 이 앱의 목적', gtab_diff: '⚖️ HACS 마켓플레이스와 차이점', gtab_howto: '🚀 3단계 사용 방법',
@@ -841,7 +841,7 @@
       about_2_d: 'GitHub Release → Tag → Branch 커밋 순으로 최신 버전을 자동 감지하고, HA 기본 <code>update.*</code> 엔티티와 연동되어 업데이트 알림을 받을 수 있습니다.',
       about_3_t: '🛡️ 안전한 로컬 운영',
       about_3_d: 'GitHub PAT 토큰은 내 Home Assistant 내부에만 저장되며, 특정 버전 선택 설치·롤백과 JSON 백업/복원까지 지원합니다.',
-      cmp_col_item: '비교 항목', cmp_col_hacs: '일반 HACS 마켓플레이스', cmp_col_ph: 'Private HACS (이 앱)',
+      cmp_col_item: '비교 항목', cmp_col_hacs: '일반 HACS 마켓플레이스', cmp_col_ph: 'HACS Secure Space (이 앱)',
       cmp_r1_k: '저장소 공개 여부', cmp_r1_h: '공개(Public) 저장소만 지원', cmp_r1_p: '<b>비공개(Private)</b> + 공개 저장소 모두 지원',
       cmp_r2_k: '주요 목적', cmp_r2_h: '전 세계 커뮤니티 통합 검색·설치', cmp_r2_p: '개인·가족·사내 전용 비공개 통합 관리',
       cmp_r3_k: '인증 방식', cmp_r3_h: 'GitHub OAuth (공개 조회)', cmp_r3_p: 'GitHub PAT (<code>repo</code> 또는 <code>Contents: Read-only</code>)',
@@ -859,7 +859,7 @@
       discover_hint: 'PAT로 접근 가능한 비공개 저장소 중 custom_components/가 포함된 항목을 찾습니다.', rescan: '다시 스캔',
       manual_repo_label: 'GitHub 저장소 *', manual_repo_hint: '전체 URL 또는 owner/repo-name 형식 모두 지원',
       manual_branch_label: '기본 브랜치 (선택)', cancel: '취소', add: '추가', close: '닫기', save: '설정 저장', confirm: '확인',
-      settings_title: 'Private HACS 구성 설정', sec_github: 'GitHub 인증 및 API 상태',
+      settings_title: 'HACS Secure Space 구성 설정', sec_github: 'GitHub 인증 및 API 상태',
       checking_token: '토큰 상태 확인 중...', pat_label: '새 GitHub Personal Access Token (변경할 때만 입력)',
       pat_hint: '비워두면 기존에 저장된 토큰이 그대로 유지됩니다.', clear_token_label: '저장된 토큰 삭제 (공개 저장소 전용 모드로 전환)',
       sec_updates: '업데이트 확인 정책', interval_label: '자동 업데이트 확인 주기', pre_label: 'Pre-release (베타 릴리즈) 포함',
@@ -876,7 +876,7 @@
     },
     en: {
       settings: 'Settings', refresh: 'Refresh', add_repo: 'Add Repo', restart_ha: 'Restart Home Assistant',
-      guide_title: 'About Private HACS — What is it & how does it differ from HACS?',
+      guide_title: 'About HACS Secure Space — What is it & how does it differ from HACS?',
       guide_hint: '(Read once and fold away anytime)',
       guide_fold: 'Collapse ▲', guide_expand: 'Expand ▼',
       gtab_about: '💡 Purpose', gtab_diff: '⚖️ vs HACS Marketplace', gtab_howto: '🚀 3-Step Guide',
@@ -886,7 +886,7 @@
       about_2_d: 'Automatically tracks GitHub Releases → Tags → Branch commits and integrates natively with Home Assistant <code>update.*</code> entities.',
       about_3_t: '🛡️ Local & Safe Control',
       about_3_d: 'Your GitHub PAT stays securely inside your HA instance. Includes version rollback, release notes preview, and JSON backup/restore.',
-      cmp_col_item: 'Feature', cmp_col_hacs: 'Standard HACS Marketplace', cmp_col_ph: 'Private HACS (This App)',
+      cmp_col_item: 'Feature', cmp_col_hacs: 'Standard HACS Marketplace', cmp_col_ph: 'HACS Secure Space (This App)',
       cmp_r1_k: 'Repo Visibility', cmp_r1_h: 'Public repositories only', cmp_r1_p: '<b>Private</b> + Public repositories',
       cmp_r2_k: 'Primary Use', cmp_r2_h: 'Discover & install public community integrations', cmp_r2_p: 'Manage personal, family, or internal private integrations',
       cmp_r3_k: 'Authentication', cmp_r3_h: 'GitHub OAuth (public access)', cmp_r3_p: 'GitHub PAT (<code>repo</code> or <code>Contents: Read-only</code>)',
@@ -904,7 +904,7 @@
       discover_hint: 'Scans private repositories accessible by your PAT that contain custom_components/.', rescan: 'Rescan',
       manual_repo_label: 'GitHub Repository *', manual_repo_hint: 'Supports full GitHub URL or owner/repo-name',
       manual_branch_label: 'Default Branch (optional)', cancel: 'Cancel', add: 'Add', close: 'Close', save: 'Save Settings', confirm: 'Confirm',
-      settings_title: 'Private HACS Settings', sec_github: 'GitHub Authentication & API',
+      settings_title: 'HACS Secure Space Settings', sec_github: 'GitHub Authentication & API',
       checking_token: 'Checking token status...', pat_label: 'New GitHub Personal Access Token (optional)',
       pat_hint: 'Leave blank to keep your existing stored token.', clear_token_label: 'Remove stored token (switch to public-only mode)',
       sec_updates: 'Update Check Policy', interval_label: 'Automatic Check Interval', pre_label: 'Include pre-releases (beta)',
@@ -1309,8 +1309,8 @@
 
   window.removeRepo = function(cid, name) {
     showConfirm(t('btn_unregister'), name + ' (' + cid + ')\n\n' + (prefs.lang === 'ko'
-      ? 'Private HACS 목록에서 등록 해제하시겠습니까?\n설치된 파일은 삭제되지 않습니다.'
-      : 'Unregister from Private HACS? Installed files are kept.'),
+      ? 'HACS Secure Space 목록에서 등록 해제하시겠습니까?\n설치된 파일은 삭제되지 않습니다.'
+      : 'Unregister from HACS Secure Space? Installed files are kept.'),
       async function() {
         try {
           await callService('private_hacs', 'remove_repo', { component_id: cid });
