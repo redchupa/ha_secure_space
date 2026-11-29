@@ -1,0 +1,50 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HACS Secure Space の設定",
+        "description": "非公開リポジトリを管理するための GitHub Personal Access Token (PAT) を入力してください。\n\n- 非公開リポジトリ: `repo` スコープ（または Fine-grained の `Contents: Read-only`）\n- 公開リポジトリのみの場合は空欄のままにしてください。\n\nリポジトリは設定後にサイドバーパネルから管理できます。",
+        "data": {
+          "github_token": "GitHub Personal Access Token（任意）",
+          "scan_interval_hours": "自動アップデート確認間隔",
+          "include_prereleases": "プレリリース（ベータ版）を含める"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "GitHub Personal Access Token が無効です。"
+    },
+    "abort": {
+      "already_configured": "HACS Secure Space はすでに設定されています。",
+      "single_instance_allowed": "1つのインスタンスのみ許可されています。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HACS Secure Space 構成設定",
+        "description": "トークンを空欄にすると保存済みのトークンが維持されます。リポジトリの追加・削除はサイドバーパネルから行えます。",
+        "data": {
+          "github_token": "新しい GitHub PAT（空欄で現在のトークンを維持）",
+          "clear_token": "保存済みトークンを削除（公開リポジトリ専用モードに切替）",
+          "scan_interval_hours": "自動アップデート確認間隔",
+          "include_prereleases": "プレリリース（ベータ版）を含める"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "GitHub Personal Access Token が無効です。"
+    }
+  },
+  "selector": {
+    "scan_interval_hours": {
+      "options": {
+        "0": "手動確認のみ",
+        "1": "1時間ごと",
+        "6": "6時間ごと（既定）",
+        "12": "12時間ごと",
+        "24": "24時間ごと"
+      }
+    }
+  }
+}

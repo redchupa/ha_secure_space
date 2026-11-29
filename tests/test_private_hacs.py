@@ -1,57 +1,84 @@
-"""Unit tests for Private HACS v2.0.0."""
+"""Unit tests for HACS Secure Space (private_hacs) v2.1.0."""
 from __future__ import annotations
 
 import ast
 import json
 from pathlib import Path
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import MagicMock
 
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 COMP_DIR = ROOT / "custom_components" / "private_hacs"
 
+EXPECTED_TRANSLATIONS = [
+    "de.json",
+    "en.json",
+    "es.json",
+    "fr.json",
+    "it.json",
+    "ja.json",
+    "ko.json",
+    "nl.json",
+    "pt.json",
+    "zh-Hans.json",
+]
 
-def test_manifest_and_translations_parity() -> None:
+
+def test_manifest_hassfest_order_and_metadata() -> None:
     manifest = json.loads((COMP_DIR / "manifest.json").read_text(encoding="utf-8"))
+    keys = list(manifest.keys())
+    assert keys[:2] == ["domain", "name"]
+    assert keys[2:] == sorted(keys[2:]), f"Keys after domain/name must be alphabetical: {keys}"
     assert manifest["domain"] == "private_hacs"
     assert manifest["name"] == "HACS Secure Space"
-    assert manifest["version"] == "2.0.1"
+    assert manifest["version"] == "2.1.0"
     assert manifest["config_flow"] is True
     for dep in ("frontend", "http", "panel_custom", "websocket_api"):
         assert dep in manifest["dependencies"]
 
-    strings = json.loads((COMP_DIR / "strings.json").read_text(encoding="utf-8"))
-    en = json.loads((COMP_DIR / "translations" / "en.json").read_text(encoding="utf-8"))
-    ko = json.loads((COMP_DIR / "translations" / "ko.json").read_text(encoding="utf-8"))
 
+def test_translations_10_languages_parity() -> None:
+    strings = json.loads((COMP_DIR / "strings.json").read_text(encoding="utf-8"))
+    tdir = COMP_DIR / "translations"
+    found = sorted(p.name for p in tdir.glob("*.json"))
+    assert found == EXPECTED_TRANSLATIONS
+
+    en = json.loads((tdir / "en.json").read_text(encoding="utf-8"))
     assert strings == en
-    assert set(ko.keys()) == set(en.keys())
-    assert set(ko["config"]["step"]["user"]["data"].keys()) == set(
-        en["config"]["step"]["user"]["data"].keys()
-    )
-    assert set(ko["options"]["step"]["init"]["data"].keys()) == set(
-        en["options"]["step"]["init"]["data"].keys()
-    )
+
+    for fname in EXPECTED_TRANSLATIONS:
+        data = json.loads((tdir / fname).read_text(encoding="utf-8"))
+        assert set(data.keys()) == set(en.keys()), fname
+        assert set(data["config"]["step"]["user"]["data"].keys()) == set(
+            en["config"]["step"]["user"]["data"].keys()
+        ), fname
+        assert set(data["options"]["step"]["init"]["data"].keys()) == set(
+            en["options"]["step"]["init"]["data"].keys()
+        ), fname
 
 
 def test_config_flow_uses_password_selector_and_no_prefilled_secret() -> None:
     src = (COMP_DIR / "config_flow.py").read_text(encoding="utf-8")
     assert "TextSelectorType.PASSWORD" in src
     assert "default=current_token" not in src
-    # Ensure no bare str field for CONF_GITHUB_TOKEN
     assert "vol.Optional(CONF_GITHUB_TOKEN, default=" not in src
     ast.parse(src)
 
 
-def test_no_external_cdn_downloads() -> None:
+def test_panel_ui_requirements_and_no_cdn() -> None:
     panel_py = (COMP_DIR / "panel.py").read_text(encoding="utf-8")
     panel_html = (COMP_DIR / "frontend" / "panel.html").read_text(encoding="utf-8")
     assert "jsdelivr" not in panel_py
     assert "jsdelivr" not in panel_html
     assert "marked.min.js" not in panel_py
     assert "marked.min.js" not in panel_html
-    # Collapsible guide & settings modal present
+    # Duplicate header '?' button removed
+    assert 'id="guideHeaderBtn"' not in panel_html
+    # 10-language selector and key UI modals present
+    assert 'id="langSelect"' in panel_html
+    for lang in ("ko", "en", "ja", "zh", "de", "fr", "es", "pt", "it", "nl"):
+        assert f'value="{lang}"' in panel_html
     assert 'id="guideCard"' in panel_html
     assert 'id="settingsModal"' in panel_html
     assert 'id="versionsModal"' in panel_html

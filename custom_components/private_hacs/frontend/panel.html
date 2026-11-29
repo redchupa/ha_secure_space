@@ -177,6 +177,12 @@
   .btn-ghost:hover:not(:disabled) { background: var(--surface-3); border-color: var(--border-strong); }
   .btn-danger-ghost { background: transparent; color: var(--danger); border-color: rgba(239,68,68,0.35); }
   .btn-danger-ghost:hover:not(:disabled) { background: var(--danger); color: #fff; }
+  .lang-select {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 5px 9px; font-size: 12px; font-weight: 600;
+    cursor: pointer; outline: none;
+  }
+  .lang-select:hover, .lang-select:focus { border-color: var(--accent); }
 
   .ph-main { max-width: 1120px; margin: 0 auto; padding: 22px 24px 48px; }
 
@@ -487,12 +493,22 @@
       </div>
       <div class="ph-brand-title">
         <span>HACS Secure Space</span>
-        <span class="ph-ver-pill" id="verPill">v2.0.0</span>
+        <span class="ph-ver-pill" id="verPill">v2.1.0</span>
       </div>
     </div>
     <div class="ph-header-actions">
-      <button class="btn btn-ghost btn-sm" id="langBtn" onclick="toggleLang()" title="Language">한/EN</button>
-      <button class="btn btn-ghost btn-sm" id="guideHeaderBtn" onclick="toggleGuide(true)" title="Guide">❓</button>
+      <select class="lang-select" id="langSelect" onchange="setLang(this.value)" aria-label="Language">
+        <option value="ko">🇰🇷 한국어</option>
+        <option value="en">🇺🇸 English</option>
+        <option value="ja">🇯🇵 日本語</option>
+        <option value="zh">🇨🇳 中文</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="pt">🇧🇷 Português</option>
+        <option value="it">🇮🇹 Italiano</option>
+        <option value="nl">🇳🇱 Nederlands</option>
+      </select>
       <button class="btn btn-ghost btn-sm" id="settingsBtn" onclick="openSettingsModal()">⚙️ <span data-i18n="settings">설정</span></button>
       <button class="btn btn-ghost btn-sm" id="refreshBtn" onclick="refreshAll()">🔄 <span data-i18n="refresh">새로고침</span></button>
       <button class="btn btn-primary btn-sm" onclick="openAddModal()">＋ <span data-i18n="add_repo">저장소 추가</span></button>
@@ -596,7 +612,7 @@
         </div>
 
         <div class="guide-footer">
-          <span data-i18n="guide_footer_tip">언제든지 상단의 ❓ 버튼이나 이 바를 눌러 다시 펼쳐볼 수 있습니다.</span>
+          <span data-i18n="guide_footer_tip">언제든지 이 상단 바를 클릭하거나 설정에서 다시 펼쳐볼 수 있습니다.</span>
           <button class="btn btn-ghost btn-xs" onclick="toggleGuide(false)" data-i18n="guide_fold_btn">읽었어요 · 접어두기</button>
         </div>
       </div>
@@ -849,7 +865,7 @@
       how_1_t: '1️⃣ GitHub PAT 등록', how_1_d: '우측 상단 <b>⚙️ 설정</b>에서 GitHub Personal Access Token을 입력하고 연결 상태를 확인합니다. (Fine-grained <code>Contents: Read-only</code> 권장)',
       how_2_t: '2️⃣ 저장소 추가', how_2_d: '<b>＋ 저장소 추가</b>를 누르고 <b>내 비공개 저장소 자동 검색</b>으로 원클릭 등록하거나, <code>owner/repo</code> 주소를 직접 입력합니다.',
       how_3_t: '3️⃣ 설치 &amp; HA 재시작', how_3_d: '카드의 <b>설치 / 업데이트</b> 버튼을 누른 뒤 상단 배너의 <b>Home Assistant 재시작</b>을 누르면 <code>custom_components/</code>에 즉시 적용됩니다.',
-      guide_footer_tip: '언제든지 상단의 ❓ 버튼이나 이 바를 눌러 다시 펼쳐볼 수 있습니다.',
+      guide_footer_tip: '언제든지 이 상단 바를 클릭하거나 설정에서 다시 펼쳐볼 수 있습니다.',
       guide_fold_btn: '읽었어요 · 접어두기',
       stat_total: '전체 저장소', stat_installed: '설치됨', stat_updates: '업데이트 가능', stat_token: 'GitHub 연결',
       tab_all: '전체', tab_installed: '설치됨', tab_updates: '업데이트', tab_not_installed: '미설치',
@@ -894,7 +910,7 @@
       how_1_t: '1️⃣ Configure GitHub PAT', how_1_d: 'Open <b>⚙️ Settings</b> in the top-right to add your GitHub PAT and check API status (Fine-grained <code>Contents: Read-only</code> recommended).',
       how_2_t: '2️⃣ Add Repositories', how_2_d: 'Click <b>＋ Add Repo</b> to auto-discover your private HA repos with 1 click, or enter <code>owner/repo</code> manually.',
       how_3_t: '3️⃣ Install &amp; Restart HA', how_3_d: 'Click <b>Install / Update</b> on any card, then use the top banner to restart Home Assistant so changes take effect.',
-      guide_footer_tip: 'You can reopen this guide anytime via the ❓ button or by clicking this bar.',
+      guide_footer_tip: 'Click this top bar or toggle in Settings anytime to reopen this guide.',
       guide_fold_btn: 'Got it · Collapse',
       stat_total: 'Total Repos', stat_installed: 'Installed', stat_updates: 'Updates', stat_token: 'GitHub Auth',
       tab_all: 'All', tab_installed: 'Installed', tab_updates: 'Updates', tab_not_installed: 'Not Installed',
@@ -918,21 +934,338 @@
       empty_search: 'No repositories match your filter.',
       restart_msg: ' component(s) changed. Restart Home Assistant to apply.',
       update_all: 'Update All',
+    },
+    ja: {
+      settings: '設定', refresh: '更新', add_repo: 'リポジトリ追加', restart_ha: 'Home Assistant を再起動',
+      guide_title: 'HACS Secure Space ガイド — 概要と HACS との違い',
+      guide_hint: '（一度読んだら折りたたんでおけます）',
+      guide_fold: '折りたたむ ▲', guide_expand: '開く ▼',
+      gtab_about: '💡 目的', gtab_diff: '⚖️ HACS との違い', gtab_howto: '🚀 3ステップガイド',
+      about_1_t: '🔒 非公開リポジトリ専用マネージャー',
+      about_1_d: 'GitHub の <b>Private（非公開）</b>リポジトリにある独自カスタム統合を、HACS のように数クリックでインストール・更新・削除できます。',
+      about_2_t: '🔄 リリース・コミット自動追跡',
+      about_2_d: 'Release → Tag → Branch コミットの順で最新版を自動検出し、HA 標準の <code>update.*</code> エンティティと連携します。',
+      about_3_t: '🛡️ 安全なローカル運用',
+      about_3_d: 'GitHub PAT は HA 内部に安全に保存され、バージョン選択・ロールバック・JSON バックアップにも対応します。',
+      cmp_col_item: '項目', cmp_col_hacs: '通常の HACS', cmp_col_ph: 'HACS Secure Space',
+      cmp_r1_k: '公開範囲', cmp_r1_h: '公開（Public）リポジトリのみ', cmp_r1_p: '<b>非公開（Private）</b>＋公開リポジトリ対応',
+      cmp_r2_k: '主な用途', cmp_r2_h: 'コミュニティ統合の検索・導入', cmp_r2_p: '個人・家族・社内向けの非公開統合管理',
+      cmp_r3_k: '認証方式', cmp_r3_h: 'GitHub OAuth（公開参照）', cmp_r3_p: 'GitHub PAT（<code>repo</code> / <code>Contents: Read-only</code>）',
+      cmp_r4_k: 'リリースなし対応', cmp_r4_h: 'リリース・タグ中心', cmp_r4_p: 'ブランチのコミット SHA と <code>manifest.json</code> を自動検知',
+      how_1_t: '1️⃣ GitHub PAT を登録', how_1_d: '右上の <b>⚙️ 設定</b> から GitHub PAT を登録し、接続状態と API 残量を確認します。',
+      how_2_t: '2️⃣ リポジトリを追加', how_2_d: '<b>＋ リポジトリ追加</b> から非公開リポジトリを自動スキャンするか、<code>owner/repo</code> を入力します。',
+      how_3_t: '3️⃣ インストール＆再起動', how_3_d: 'カードのインストール／更新ボタンを押した後、上部バナーから HA を再起動して反映します。',
+      guide_footer_tip: 'このバーをクリックするか設定画面からいつでも再表示できます。', guide_fold_btn: '確認済み・折りたたむ',
+      stat_total: '合計', stat_installed: '導入済み', stat_updates: '更新あり', stat_token: 'GitHub 認証',
+      tab_all: 'すべて', tab_installed: '導入済み', tab_updates: '更新あり', tab_not_installed: '未導入',
+      search_ph: 'リポジトリ名または component_id で検索...', loading: '読み込み中...',
+      add_modal_title: 'リポジトリ追加', add_tab_discover: '🔍 非公開リポジトリを自動検索', add_tab_manual: '✏️ 手動入力',
+      discover_hint: 'PAT でアクセス可能な非公開リポジトリから custom_components/ を含む項目を探します。', rescan: '再スキャン',
+      manual_repo_label: 'GitHub リポジトリ *', manual_repo_hint: 'URL または owner/repo 形式に対応',
+      manual_branch_label: '既定ブランチ（任意）', cancel: 'キャンセル', add: '追加', close: '閉じる', save: '設定を保存', confirm: '確認',
+      settings_title: 'HACS Secure Space 設定', sec_github: 'GitHub 認証と API 状態',
+      checking_token: 'トークンを確認中...', pat_label: '新しい GitHub PAT（変更時のみ入力）',
+      pat_hint: '空欄のままにすると現在のトークンが維持されます。', clear_token_label: '保存済みトークンを削除（公開専用モード）',
+      sec_updates: '更新チェック設定', interval_label: '自動確認間隔', pre_label: 'プレリリース（ベータ）を含める',
+      sec_ui: '外観・表示設定', theme_label: 'テーマ', show_guide_label: '上部ガイドを展開表示',
+      sec_backup: 'リポジトリ一覧のバックアップ／復元', export_btn: '📤 JSON エクスポート', import_btn: '📥 JSON インポート',
+      status_latest: '✓ 最新', status_update: '⬆ 更新あり', status_not_installed: '未導入', status_restart: '🔁 再起動待ち',
+      btn_install: '⬇ インストール', btn_update: '⬆ 更新', btn_reinstall: '🔄 再導入', btn_versions: '📜 バージョン',
+      btn_uninstall: '削除', btn_unregister: '登録解除', btn_busy: '⏳ 処理中...',
+      token_connected: 'PAT 接続済み', token_public: '公開専用',
+      empty_repos: '登録されたリポジトリがありません。<br>右上の <b>＋ リポジトリ追加</b> から追加してください。',
+      empty_search: '一致するリポジトリがありません。', restart_msg: ' 件のコンポーネントが変更されました。反映のため HA を再起動してください。',
+      update_all: 'すべて更新',
+    },
+    zh: {
+      settings: '设置', refresh: '刷新', add_repo: '添加仓库', restart_ha: '重启 Home Assistant',
+      guide_title: 'HACS Secure Space 指南 — 用途及与 HACS 的区别',
+      guide_hint: '（阅读后可随时折叠）',
+      guide_fold: '折叠 ▲', guide_expand: '展开 ▼',
+      gtab_about: '💡 应用用途', gtab_diff: '⚖️ 与 HACS 商店对比', gtab_howto: '🚀 3 步快速上手',
+      about_1_t: '🔒 私有仓库专属管理器',
+      about_1_d: '像 HACS 一样在 Home Assistant 中一键安装、更新和卸载托管在 GitHub <b>私有（Private）</b>仓库的自定义集成。',
+      about_2_t: '🔄 自动版本与提交追踪',
+      about_2_d: '按 Release → Tag → Branch 提交顺序自动检测更新，并原生接入 HA <code>update.*</code> 实体。',
+      about_3_t: '🛡️ 本地安全可控',
+      about_3_d: 'GitHub PAT 仅保存在您的 HA 实例内部，支持指定版本安装/回滚与 JSON 备份恢复。',
+      cmp_col_item: '对比项', cmp_col_hacs: '标准 HACS 商店', cmp_col_ph: 'HACS Secure Space',
+      cmp_r1_k: '仓库可见性', cmp_r1_h: '仅支持公开仓库', cmp_r1_p: '同时支持 <b>私有(Private)</b> 与公开仓库',
+      cmp_r2_k: '主要用途', cmp_r2_h: '浏览和安装社区公开集成', cmp_r2_p: '管理个人、家庭或团队私有集成',
+      cmp_r3_k: '认证方式', cmp_r3_h: 'GitHub OAuth（公开访问）', cmp_r3_p: 'GitHub PAT（<code>repo</code> 或 <code>Contents: Read-only</code>）',
+      cmp_r4_k: '无 Release 仓库', cmp_r4_h: '以 Release/Tag 为主', cmp_r4_p: '自动追踪分支 Commit SHA 与 <code>manifest.json</code>',
+      how_1_t: '1️⃣ 配置 GitHub PAT', how_1_d: '点击右上角 <b>⚙️ 设置</b> 输入 GitHub PAT 并查看连接状态与 API 限额。',
+      how_2_t: '2️⃣ 添加仓库', how_2_d: '点击 <b>＋ 添加仓库</b> 自动扫描私有仓库一键添加，或手动输入 <code>owner/repo</code>。',
+      how_3_t: '3️⃣ 安装并重启 HA', how_3_d: '点击卡片上的安装/更新按钮，然后通过顶部横幅一键重启 Home Assistant 生效。',
+      guide_footer_tip: '随时点击顶部栏或在设置中重新展开此指南。', guide_fold_btn: '知道了 · 折叠',
+      stat_total: '仓库总数', stat_installed: '已安装', stat_updates: '可更新', stat_token: 'GitHub 连接',
+      tab_all: '全部', tab_installed: '已安装', tab_updates: '可更新', tab_not_installed: '未安装',
+      search_ph: '搜索仓库名称或 component_id...', loading: '正在加载仓库...',
+      add_modal_title: '添加仓库', add_tab_discover: '🔍 自动发现私有仓库', add_tab_manual: '✏️ 手动输入',
+      discover_hint: '扫描当前 PAT 可访问且包含 custom_components/ 的私有仓库。', rescan: '重新扫描',
+      manual_repo_label: 'GitHub 仓库 *', manual_repo_hint: '支持完整 URL 或 owner/repo 格式',
+      manual_branch_label: '默认分支（可选）', cancel: '取消', add: '添加', close: '关闭', save: '保存设置', confirm: '确认',
+      settings_title: 'HACS Secure Space 设置', sec_github: 'GitHub 认证与 API 状态',
+      checking_token: '正在检查令牌状态...', pat_label: '新的 GitHub PAT（仅修改时填写）',
+      pat_hint: '留空将保留现有令牌。', clear_token_label: '清除已保存令牌（切换为仅公开模式）',
+      sec_updates: '更新检查策略', interval_label: '自动检查间隔', pre_label: '包含预发布版本（Beta）',
+      sec_ui: '界面与个性化', theme_label: '主题', show_guide_label: '展开顶部指南卡片',
+      sec_backup: '仓库列表备份 / 恢复', export_btn: '📤 导出 JSON', import_btn: '📥 导入 JSON',
+      status_latest: '✓ 最新', status_update: '⬆ 可更新', status_not_installed: '未安装', status_restart: '🔁 待重启',
+      btn_install: '⬇ 安装', btn_update: '⬆ 更新', btn_reinstall: '🔄 重装', btn_versions: '📜 版本',
+      btn_uninstall: '卸载', btn_unregister: '移除', btn_busy: '⏳ 处理中...',
+      token_connected: 'PAT 已连接', token_public: '仅公开',
+      empty_repos: '尚未添加任何仓库。<br>点击右上角 <b>＋ 添加仓库</b> 自动扫描或手动添加。',
+      empty_search: '未找到匹配的仓库。', restart_msg: ' 个组件已变更，请重启 Home Assistant 以生效。',
+      update_all: '全部更新',
+    },
+    de: {
+      settings: 'Einstellungen', refresh: 'Aktualisieren', add_repo: 'Repo hinzufügen', restart_ha: 'Home Assistant neu starten',
+      guide_title: 'Über HACS Secure Space — Zweck & Unterschied zu HACS',
+      guide_hint: '(Einmal lesen und einklappen)',
+      guide_fold: 'Einklappen ▲', guide_expand: 'Aufklappen ▼',
+      gtab_about: '💡 Zweck', gtab_diff: '⚖️ vs. HACS', gtab_howto: '🚀 3 Schritte',
+      about_1_t: '🔒 Manager für private Repos', about_1_d: 'Installiere, aktualisiere und entferne eigene <b>private</b> GitHub-Integrationen direkt in Home Assistant.',
+      about_2_t: '🔄 Automatische Versionserkennung', about_2_d: 'Erkennt Releases → Tags → Branch-Commits automatisch und integriert <code>update.*</code>-Entitäten.',
+      about_3_t: '🛡️ Lokal & sicher', about_3_d: 'Dein GitHub-PAT bleibt lokal in HA. Inkl. Versions-Rollback und JSON-Backup.',
+      cmp_col_item: 'Merkmal', cmp_col_hacs: 'Standard HACS', cmp_col_ph: 'HACS Secure Space',
+      cmp_r1_k: 'Sichtbarkeit', cmp_r1_h: 'Nur öffentliche Repos', cmp_r1_p: '<b>Private</b> + öffentliche Repos',
+      cmp_r2_k: 'Zweck', cmp_r2_h: 'Community-Integrationen', cmp_r2_p: 'Eigene, private & interne Integrationen',
+      cmp_r3_k: 'Authentifizierung', cmp_r3_h: 'GitHub OAuth', cmp_r3_p: 'GitHub PAT (<code>repo</code> / <code>Contents: Read-only</code>)',
+      cmp_r4_k: 'Ohne Releases', cmp_r4_h: 'Fokus auf Releases/Tags', cmp_r4_p: 'Branch-Commit-SHA &amp; <code>manifest.json</code>',
+      how_1_t: '1️⃣ GitHub-PAT eintragen', how_1_d: 'Öffne <b>⚙️ Einstellungen</b> und hinterlege dein GitHub-PAT.',
+      how_2_t: '2️⃣ Repos hinzufügen', how_2_d: 'Über <b>＋ Repo hinzufügen</b> private Repos automatisch scannen oder manuell eingeben.',
+      how_3_t: '3️⃣ Installieren &amp; Neustarten', how_3_d: 'Auf der Karte installieren/aktualisieren und HA über das Banner neu starten.',
+      guide_footer_tip: 'Über diese Leiste oder die Einstellungen jederzeit wieder aufklappbar.', guide_fold_btn: 'Verstanden · Einklappen',
+      stat_total: 'Gesamt', stat_installed: 'Installiert', stat_updates: 'Updates', stat_token: 'GitHub-Auth',
+      tab_all: 'Alle', tab_installed: 'Installiert', tab_updates: 'Updates', tab_not_installed: 'Nicht inst.',
+      search_ph: 'Nach Name oder component_id suchen...', loading: 'Lade Repositories...',
+      add_modal_title: 'Repository hinzufügen', add_tab_discover: '🔍 Private Repos scannen', add_tab_manual: '✏️ Manuell',
+      discover_hint: 'Sucht private Repos mit custom_components/ über dein PAT.', rescan: 'Neu scannen',
+      manual_repo_label: 'GitHub-Repository *', manual_repo_hint: 'URL oder owner/repo-name',
+      manual_branch_label: 'Standard-Branch (optional)', cancel: 'Abbrechen', add: 'Hinzufügen', close: 'Schließen', save: 'Speichern', confirm: 'Bestätigen',
+      settings_title: 'HACS Secure Space Einstellungen', sec_github: 'GitHub-Auth & API-Status',
+      checking_token: 'Prüfe Token...', pat_label: 'Neues GitHub-PAT (optional)',
+      pat_hint: 'Leer lassen, um aktuelles Token zu behalten.', clear_token_label: 'Token entfernen (nur öffentlich)',
+      sec_updates: 'Update-Richtlinie', interval_label: 'Prüfintervall', pre_label: 'Pre-Releases (Beta) einbeziehen',
+      sec_ui: 'Darstellung', theme_label: 'Design', show_guide_label: 'Infokarte aufklappen',
+      sec_backup: 'Backup / Wiederherstellung', export_btn: '📤 JSON exportieren', import_btn: '📥 JSON importieren',
+      status_latest: '✓ Aktuell', status_update: '⬆ Update', status_not_installed: 'Nicht inst.', status_restart: '🔁 Neustart nötig',
+      btn_install: '⬇ Installieren', btn_update: '⬆ Update', btn_reinstall: '🔄 Neu inst.', btn_versions: '📜 Versionen',
+      btn_uninstall: 'Entfernen', btn_unregister: 'Abmelden', btn_busy: '⏳ Läuft...',
+      token_connected: 'PAT aktiv', token_public: 'Nur öffentlich',
+      empty_repos: 'Noch keine Repositories.<br>Klicke auf <b>＋ Repo hinzufügen</b>.', empty_search: 'Keine Treffer.',
+      restart_msg: ' Komponente(n) geändert. Bitte Home Assistant neu starten.', update_all: 'Alle aktualisieren',
+    },
+    fr: {
+      settings: 'Paramètres', refresh: 'Actualiser', add_repo: 'Ajouter', restart_ha: 'Redémarrer HA',
+      guide_title: 'Guide HACS Secure Space — Rôle & différence avec HACS',
+      guide_hint: '(Lisez une fois puis repliez)',
+      guide_fold: 'Replier ▲', guide_expand: 'Déplier ▼',
+      gtab_about: '💡 Objectif', gtab_diff: '⚖️ vs HACS', gtab_howto: '🚀 3 étapes',
+      about_1_t: '🔒 Gestionnaire de dépôts privés', about_1_d: 'Installez et mettez à jour vos intégrations GitHub <b>privées</b> directement dans Home Assistant.',
+      about_2_t: '🔄 Suivi automatique', about_2_d: 'Suit Releases → Tags → Commits et expose les entités <code>update.*</code> natives.',
+      about_3_t: '🛡️ Local & sécurisé', about_3_d: 'Votre PAT reste local. Inclut rollback de version et sauvegarde JSON.',
+      cmp_col_item: 'Critère', cmp_col_hacs: 'HACS Standard', cmp_col_ph: 'HACS Secure Space',
+      cmp_r1_k: 'Visibilité', cmp_r1_h: 'Dépôts publics uniquement', cmp_r1_p: 'Dépôts <b>privés</b> et publics',
+      cmp_r2_k: 'Usage', cmp_r2_h: 'Intégrations communautaires', cmp_r2_p: 'Intégrations personnelles / privées',
+      cmp_r3_k: 'Authentification', cmp_r3_h: 'GitHub OAuth', cmp_r3_p: 'GitHub PAT (<code>repo</code> / <code>Contents: Read-only</code>)',
+      cmp_r4_k: 'Sans release', cmp_r4_h: 'Centré releases/tags', cmp_r4_p: 'Suivi SHA de branche &amp; <code>manifest.json</code>',
+      how_1_t: '1️⃣ Configurer le PAT', how_1_d: 'Ouvrez <b>⚙️ Paramètres</b> et saisissez votre GitHub PAT.',
+      how_2_t: '2️⃣ Ajouter des dépôts', how_2_d: 'Cliquez sur <b>＋ Ajouter</b> pour scanner vos dépôts privés ou saisir <code>owner/repo</code>.',
+      how_3_t: '3️⃣ Installer &amp; Redémarrer', how_3_d: 'Installez/mettez à jour puis redémarrez Home Assistant via la bannière.',
+      guide_footer_tip: 'Cliquez sur cette barre ou dans Paramètres pour rouvrir.', guide_fold_btn: 'Compris · Replier',
+      stat_total: 'Total', stat_installed: 'Installés', stat_updates: 'Mises à jour', stat_token: 'Auth GitHub',
+      tab_all: 'Tous', tab_installed: 'Installés', tab_updates: 'Mises à jour', tab_not_installed: 'Non inst.',
+      search_ph: 'Rechercher par nom ou component_id...', loading: 'Chargement...',
+      add_modal_title: 'Ajouter un dépôt', add_tab_discover: '🔍 Scanner mes dépôts privés', add_tab_manual: '✏️ Saisie manuelle',
+      discover_hint: 'Recherche vos dépôts privés contenant custom_components/.', rescan: 'Rescanner',
+      manual_repo_label: 'Dépôt GitHub *', manual_repo_hint: 'URL complète ou owner/repo',
+      manual_branch_label: 'Branche par défaut (optionnel)', cancel: 'Annuler', add: 'Ajouter', close: 'Fermer', save: 'Enregistrer', confirm: 'Confirmer',
+      settings_title: 'Paramètres HACS Secure Space', sec_github: 'Authentification GitHub & API',
+      checking_token: 'Vérification...', pat_label: 'Nouveau GitHub PAT (optionnel)',
+      pat_hint: 'Laissez vide pour conserver le jeton actuel.', clear_token_label: 'Supprimer le jeton (mode public)',
+      sec_updates: 'Politique de mise à jour', interval_label: 'Intervalle automatique', pre_label: 'Inclure les pré-versions (bêta)',
+      sec_ui: 'Apparence', theme_label: 'Thème', show_guide_label: 'Afficher le guide en haut',
+      sec_backup: 'Sauvegarde / Restauration', export_btn: '📤 Exporter JSON', import_btn: '📥 Importer JSON',
+      status_latest: '✓ À jour', status_update: '⬆ Mise à jour', status_not_installed: 'Non inst.', status_restart: '🔁 Redémarrage requis',
+      btn_install: '⬇ Installer', btn_update: '⬆ Mettre à jour', btn_reinstall: '🔄 Réinstaller', btn_versions: '📜 Versions',
+      btn_uninstall: 'Supprimer', btn_unregister: 'Retirer', btn_busy: '⏳ En cours...',
+      token_connected: 'PAT actif', token_public: 'Public seul',
+      empty_repos: 'Aucun dépôt enregistré.<br>Cliquez sur <b>＋ Ajouter</b>.', empty_search: 'Aucun résultat.',
+      restart_msg: ' composant(s) modifié(s). Redémarrez Home Assistant.', update_all: 'Tout mettre à jour',
+    },
+    es: {
+      settings: 'Ajustes', refresh: 'Actualizar', add_repo: 'Añadir repo', restart_ha: 'Reiniciar HA',
+      guide_title: 'Guía de HACS Secure Space — Qué es y diferencia con HACS',
+      guide_hint: '(Léelo una vez y pliégalo)',
+      guide_fold: 'Plegar ▲', guide_expand: 'Desplegar ▼',
+      gtab_about: '💡 Propósito', gtab_diff: '⚖️ vs HACS', gtab_howto: '🚀 3 pasos',
+      about_1_t: '🔒 Gestor de repos privados', about_1_d: 'Instala, actualiza y elimina tus integraciones <b>privadas</b> de GitHub en Home Assistant.',
+      about_2_t: '🔄 Seguimiento automático', about_2_d: 'Detecta Releases → Tags → Commits e integra entidades nativas <code>update.*</code>.',
+      about_3_t: '🛡️ Control local y seguro', about_3_d: 'Tu PAT permanece en tu HA. Incluye rollback de versiones y copia JSON.',
+      cmp_col_item: 'Función', cmp_col_hacs: 'HACS Estándar', cmp_col_ph: 'HACS Secure Space',
+      cmp_r1_k: 'Visibilidad', cmp_r1_h: 'Solo repos públicos', cmp_r1_p: 'Repos <b>privados</b> y públicos',
+      cmp_r2_k: 'Uso principal', cmp_r2_h: 'Integraciones públicas', cmp_r2_p: 'Integraciones personales o privadas',
+      cmp_r3_k: 'Autenticación', cmp_r3_h: 'GitHub OAuth', cmp_r3_p: 'GitHub PAT (<code>repo</code> / <code>Contents: Read-only</code>)',
+      cmp_r4_k: 'Sin releases', cmp_r4_h: 'Basado en releases/tags', cmp_r4_p: 'Detecta SHA de rama y <code>manifest.json</code>',
+      how_1_t: '1️⃣ Configurar PAT', how_1_d: 'Abre <b>⚙️ Ajustes</b> y añade tu GitHub PAT.',
+      how_2_t: '2️⃣ Añadir repos', how_2_d: 'Pulsa <b>＋ Añadir repo</b> para escanear tus repos privados o escribir <code>owner/repo</code>.',
+      how_3_t: '3️⃣ Instalar y reiniciar', how_3_d: 'Instala/actualiza y reinicia Home Assistant desde el aviso superior.',
+      guide_footer_tip: 'Haz clic en esta barra o en Ajustes para volver a abrirla.', guide_fold_btn: 'Entendido · Plegar',
+      stat_total: 'Total', stat_installed: 'Instalados', stat_updates: 'Actualizaciones', stat_token: 'Auth GitHub',
+      tab_all: 'Todos', tab_installed: 'Instalados', tab_updates: 'Updates', tab_not_installed: 'No inst.',
+      search_ph: 'Buscar por nombre o component_id...', loading: 'Cargando...',
+      add_modal_title: 'Añadir repositorio', add_tab_discover: '🔍 Escanear repos privados', add_tab_manual: '✏️ Manual',
+      discover_hint: 'Escanea repos privados con custom_components/.', rescan: 'Reescanear',
+      manual_repo_label: 'Repositorio GitHub *', manual_repo_hint: 'URL o owner/repo',
+      manual_branch_label: 'Rama por defecto (opcional)', cancel: 'Cancelar', add: 'Añadir', close: 'Cerrar', save: 'Guardar', confirm: 'Confirmar',
+      settings_title: 'Ajustes de HACS Secure Space', sec_github: 'Autenticación GitHub y API',
+      checking_token: 'Comprobando token...', pat_label: 'Nuevo GitHub PAT (opcional)',
+      pat_hint: 'Déjalo vacío para mantener el token actual.', clear_token_label: 'Eliminar token (solo público)',
+      sec_updates: 'Política de actualizaciones', interval_label: 'Intervalo automático', pre_label: 'Incluir pre-releases (beta)',
+      sec_ui: 'Apariencia', theme_label: 'Tema', show_guide_label: 'Mostrar guía superior',
+      sec_backup: 'Copia / Restauración', export_btn: '📤 Exportar JSON', import_btn: '📥 Importar JSON',
+      status_latest: '✓ Al día', status_update: '⬆ Actualización', status_not_installed: 'No inst.', status_restart: '🔁 Reinicio pendiente',
+      btn_install: '⬇ Instalar', btn_update: '⬆ Actualizar', btn_reinstall: '🔄 Reinstalar', btn_versions: '📜 Versiones',
+      btn_uninstall: 'Desinstalar', btn_unregister: 'Quitar', btn_busy: '⏳ Procesando...',
+      token_connected: 'PAT activo', token_public: 'Solo público',
+      empty_repos: 'Sin repositorios aún.<br>Pulsa <b>＋ Añadir repo</b>.', empty_search: 'Sin resultados.',
+      restart_msg: ' componente(s) modificado(s). Reinicia Home Assistant.', update_all: 'Actualizar todo',
+    },
+    pt: {
+      settings: 'Configurações', refresh: 'Atualizar', add_repo: 'Adicionar', restart_ha: 'Reiniciar HA',
+      guide_title: 'Guia HACS Secure Space — O que é e diferença do HACS',
+      guide_hint: '(Leia uma vez e recolha)',
+      guide_fold: 'Recolher ▲', guide_expand: 'Expandir ▼',
+      gtab_about: '💡 Objetivo', gtab_diff: '⚖️ vs HACS', gtab_howto: '🚀 3 passos',
+      about_1_t: '🔒 Gerenciador de repos privados', about_1_d: 'Instale e atualize suas integrações <b>privadas</b> do GitHub no Home Assistant.',
+      about_2_t: '🔄 Rastreamento automático', about_2_d: 'Detecta Releases → Tags → Commits e cria entidades nativas <code>update.*</code>.',
+      about_3_t: '🛡️ Local e seguro', about_3_d: 'Seu PAT fica no seu HA. Inclui rollback de versão e backup JSON.',
+      cmp_col_item: 'Recurso', cmp_col_hacs: 'HACS Padrão', cmp_col_ph: 'HACS Secure Space',
+      cmp_r1_k: 'Visibilidade', cmp_r1_h: 'Somente repos públicos', cmp_r1_p: 'Repos <b>privados</b> e públicos',
+      cmp_r2_k: 'Uso principal', cmp_r2_h: 'Integrações da comunidade', cmp_r2_p: 'Integrações pessoais ou privadas',
+      cmp_r3_k: 'Autenticação', cmp_r3_h: 'GitHub OAuth', cmp_r3_p: 'GitHub PAT (<code>repo</code> / <code>Contents: Read-only</code>)',
+      cmp_r4_k: 'Sem releases', cmp_r4_h: 'Foco em releases/tags', cmp_r4_p: 'Rastreia SHA de branch e <code>manifest.json</code>',
+      how_1_t: '1️⃣ Configurar PAT', how_1_d: 'Abra <b>⚙️ Configurações</b> e adicione seu GitHub PAT.',
+      how_2_t: '2️⃣ Adicionar repos', how_2_d: 'Clique em <b>＋ Adicionar</b> para buscar repos privados ou digitar <code>owner/repo</code>.',
+      how_3_t: '3️⃣ Instalar e reiniciar', how_3_d: 'Instale/atualize e reinicie o Home Assistant pelo banner superior.',
+      guide_footer_tip: 'Clique nesta barra ou em Configurações para reabrir.', guide_fold_btn: 'Entendi · Recolher',
+      stat_total: 'Total', stat_installed: 'Instalados', stat_updates: 'Atualizações', stat_token: 'Auth GitHub',
+      tab_all: 'Todos', tab_installed: 'Instalados', tab_updates: 'Updates', tab_not_installed: 'Não inst.',
+      search_ph: 'Buscar por nome ou component_id...', loading: 'Carregando...',
+      add_modal_title: 'Adicionar repositório', add_tab_discover: '🔍 Buscar repos privados', add_tab_manual: '✏️ Manual',
+      discover_hint: 'Busca repositórios privados com custom_components/.', rescan: 'Reescanear',
+      manual_repo_label: 'Repositório GitHub *', manual_repo_hint: 'URL ou owner/repo',
+      manual_branch_label: 'Branch padrão (opcional)', cancel: 'Cancelar', add: 'Adicionar', close: 'Fechar', save: 'Salvar', confirm: 'Confirmar',
+      settings_title: 'Configurações do HACS Secure Space', sec_github: 'Autenticação GitHub e API',
+      checking_token: 'Verificando token...', pat_label: 'Novo GitHub PAT (opcional)',
+      pat_hint: 'Deixe em branco para manter o token atual.', clear_token_label: 'Remover token (somente público)',
+      sec_updates: 'Política de atualização', interval_label: 'Intervalo automático', pre_label: 'Incluir pré-lançamentos (beta)',
+      sec_ui: 'Aparência', theme_label: 'Tema', show_guide_label: 'Expandir guia superior',
+      sec_backup: 'Backup / Restauração', export_btn: '📤 Exportar JSON', import_btn: '📥 Importar JSON',
+      status_latest: '✓ Atualizado', status_update: '⬆ Atualização', status_not_installed: 'Não inst.', status_restart: '🔁 Reinício pendente',
+      btn_install: '⬇ Instalar', btn_update: '⬆ Atualizar', btn_reinstall: '🔄 Reinstalar', btn_versions: '📜 Versões',
+      btn_uninstall: 'Remover', btn_unregister: 'Desregistrar', btn_busy: '⏳ Processando...',
+      token_connected: 'PAT ativo', token_public: 'Público',
+      empty_repos: 'Nenhum repositório ainda.<br>Clique em <b>＋ Adicionar</b>.', empty_search: 'Nenhum resultado.',
+      restart_msg: ' componente(s) alterado(s). Reinicie o Home Assistant.', update_all: 'Atualizar todos',
+    },
+    it: {
+      settings: 'Impostazioni', refresh: 'Aggiorna', add_repo: 'Aggiungi', restart_ha: 'Riavvia HA',
+      guide_title: 'Guida HACS Secure Space — Cos’è e differenza da HACS',
+      guide_hint: '(Leggi una volta e richiudi)',
+      guide_fold: 'Comprimi ▲', guide_expand: 'Espandi ▼',
+      gtab_about: '💡 Scopo', gtab_diff: '⚖️ vs HACS', gtab_howto: '🚀 3 passaggi',
+      about_1_t: '🔒 Gestore di repo privati', about_1_d: 'Installa e aggiorna le tue integrazioni GitHub <b>private</b> direttamente in Home Assistant.',
+      about_2_t: '🔄 Rilevamento automatico', about_2_d: 'Traccia Release → Tag → Commit ed espone entità <code>update.*</code> native.',
+      about_3_t: '🛡️ Locale e sicuro', about_3_d: 'Il tuo PAT resta in HA. Include rollback di versione e backup JSON.',
+      cmp_col_item: 'Funzione', cmp_col_hacs: 'HACS Standard', cmp_col_ph: 'HACS Secure Space',
+      cmp_r1_k: 'Visibilità', cmp_r1_h: 'Solo repo pubblici', cmp_r1_p: 'Repo <b>privati</b> e pubblici',
+      cmp_r2_k: 'Uso principale', cmp_r2_h: 'Integrazioni community', cmp_r2_p: 'Integrazioni personali / private',
+      cmp_r3_k: 'Autenticazione', cmp_r3_h: 'GitHub OAuth', cmp_r3_p: 'GitHub PAT (<code>repo</code> / <code>Contents: Read-only</code>)',
+      cmp_r4_k: 'Senza release', cmp_r4_h: 'Basato su release/tag', cmp_r4_p: 'Rileva SHA del branch e <code>manifest.json</code>',
+      how_1_t: '1️⃣ Configura il PAT', how_1_d: 'Apri <b>⚙️ Impostazioni</b> e inserisci il tuo GitHub PAT.',
+      how_2_t: '2️⃣ Aggiungi repo', how_2_d: 'Clicca <b>＋ Aggiungi</b> per scansionare i repo privati o inserire <code>owner/repo</code>.',
+      how_3_t: '3️⃣ Installa e riavvia', how_3_d: 'Installa/aggiorna e riavvia Home Assistant dal banner in alto.',
+      guide_footer_tip: 'Clicca questa barra o vai in Impostazioni per riaprire.', guide_fold_btn: 'Capito · Comprimi',
+      stat_total: 'Totale', stat_installed: 'Installati', stat_updates: 'Aggiornamenti', stat_token: 'Auth GitHub',
+      tab_all: 'Tutti', tab_installed: 'Installati', tab_updates: 'Update', tab_not_installed: 'Non inst.',
+      search_ph: 'Cerca per nome o component_id...', loading: 'Caricamento...',
+      add_modal_title: 'Aggiungi repository', add_tab_discover: '🔍 Scansiona repo privati', add_tab_manual: '✏️ Manuale',
+      discover_hint: 'Cerca repo privati con custom_components/.', rescan: 'Riscansiona',
+      manual_repo_label: 'Repository GitHub *', manual_repo_hint: 'URL o owner/repo',
+      manual_branch_label: 'Branch predefinito (opzionale)', cancel: 'Annulla', add: 'Aggiungi', close: 'Chiudi', save: 'Salva', confirm: 'Conferma',
+      settings_title: 'Impostazioni HACS Secure Space', sec_github: 'Autenticazione GitHub e API',
+      checking_token: 'Verifica token...', pat_label: 'Nuovo GitHub PAT (opzionale)',
+      pat_hint: 'Lascia vuoto per mantenere il token attuale.', clear_token_label: 'Rimuovi token (solo pubblico)',
+      sec_updates: 'Politica aggiornamenti', interval_label: 'Intervallo automatico', pre_label: 'Includi pre-release (beta)',
+      sec_ui: 'Aspetto', theme_label: 'Tema', show_guide_label: 'Espandi guida in alto',
+      sec_backup: 'Backup / Ripristino', export_btn: '📤 Esporta JSON', import_btn: '📥 Importa JSON',
+      status_latest: '✓ Aggiornato', status_update: '⬆ Aggiornamento', status_not_installed: 'Non inst.', status_restart: '🔁 Riavvio richiesto',
+      btn_install: '⬇ Installa', btn_update: '⬆ Aggiorna', btn_reinstall: '🔄 Reinstalla', btn_versions: '📜 Versioni',
+      btn_uninstall: 'Rimuovi', btn_unregister: 'Scollega', btn_busy: '⏳ In corso...',
+      token_connected: 'PAT attivo', token_public: 'Solo pubblico',
+      empty_repos: 'Nessun repository.<br>Clicca <b>＋ Aggiungi</b>.', empty_search: 'Nessun risultato.',
+      restart_msg: ' componente/i modificato/i. Riavvia Home Assistant.', update_all: 'Aggiorna tutto',
+    },
+    nl: {
+      settings: 'Instellingen', refresh: 'Vernieuwen', add_repo: 'Repo toevoegen', restart_ha: 'HA herstarten',
+      guide_title: 'Over HACS Secure Space — Doel & verschil met HACS',
+      guide_hint: '(Eenmaal lezen en inklappen)',
+      guide_fold: 'Inklappen ▲', guide_expand: 'Uitklappen ▼',
+      gtab_about: '💡 Doel', gtab_diff: '⚖️ vs HACS', gtab_howto: '🚀 3 stappen',
+      about_1_t: '🔒 Beheerder voor privé-repo’s', about_1_d: 'Installeer en update eigen <b>privé</b> GitHub-integraties direct in Home Assistant.',
+      about_2_t: '🔄 Automatische detectie', about_2_d: 'Volgt Releases → Tags → Commits met native <code>update.*</code>-entiteiten.',
+      about_3_t: '🛡️ Lokaal & veilig', about_3_d: 'Je PAT blijft lokaal in HA. Met versie-rollback en JSON-back-up.',
+      cmp_col_item: 'Kenmerk', cmp_col_hacs: 'Standaard HACS', cmp_col_ph: 'HACS Secure Space',
+      cmp_r1_k: 'Zichtbaarheid', cmp_r1_h: 'Alleen openbare repo’s', cmp_r1_p: '<b>Privé</b> + openbare repo’s',
+      cmp_r2_k: 'Doel', cmp_r2_h: 'Community-integraties', cmp_r2_p: 'Persoonlijke / privé-integraties',
+      cmp_r3_k: 'Authenticatie', cmp_r3_h: 'GitHub OAuth', cmp_r3_p: 'GitHub PAT (<code>repo</code> / <code>Contents: Read-only</code>)',
+      cmp_r4_k: 'Zonder releases', cmp_r4_h: 'Focus op releases/tags', cmp_r4_p: 'Volgt branch-SHA &amp; <code>manifest.json</code>',
+      how_1_t: '1️⃣ PAT instellen', how_1_d: 'Open <b>⚙️ Instellingen</b> en voer je GitHub PAT in.',
+      how_2_t: '2️⃣ Repo’s toevoegen', how_2_d: 'Klik <b>＋ Repo toevoegen</b> om privé-repo’s te scannen of <code>owner/repo</code> in te voeren.',
+      how_3_t: '3️⃣ Installeren &amp; herstarten', how_3_d: 'Installeer/update en herstart Home Assistant via de bovenbalk.',
+      guide_footer_tip: 'Klik op deze balk of open Instellingen om opnieuw te bekijken.', guide_fold_btn: 'Begrepen · Inklappen',
+      stat_total: 'Totaal', stat_installed: 'Geïnstalleerd', stat_updates: 'Updates', stat_token: 'GitHub-auth',
+      tab_all: 'Alle', tab_installed: 'Geïnstalleerd', tab_updates: 'Updates', tab_not_installed: 'Niet geïnst.',
+      search_ph: 'Zoek op naam of component_id...', loading: 'Laden...',
+      add_modal_title: 'Repository toevoegen', add_tab_discover: '🔍 Privé-repo’s scannen', add_tab_manual: '✏️ Handmatig',
+      discover_hint: 'Scant privé-repo’s met custom_components/.', rescan: 'Opnieuw scannen',
+      manual_repo_label: 'GitHub-repository *', manual_repo_hint: 'URL of owner/repo',
+      manual_branch_label: 'Standaardbranch (optioneel)', cancel: 'Annuleren', add: 'Toevoegen', close: 'Sluiten', save: 'Opslaan', confirm: 'Bevestigen',
+      settings_title: 'HACS Secure Space-instellingen', sec_github: 'GitHub-auth & API-status',
+      checking_token: 'Token controleren...', pat_label: 'Nieuw GitHub PAT (optioneel)',
+      pat_hint: 'Laat leeg om huidig token te behouden.', clear_token_label: 'Token verwijderen (alleen openbaar)',
+      sec_updates: 'Updatebeleid', interval_label: 'Automatisch interval', pre_label: 'Pre-releases (bèta) opnemen',
+      sec_ui: 'Weergave', theme_label: 'Thema', show_guide_label: 'Bovenste gids uitklappen',
+      sec_backup: 'Back-up / Herstellen', export_btn: '📤 JSON exporteren', import_btn: '📥 JSON importeren',
+      status_latest: '✓ Actueel', status_update: '⬆ Update', status_not_installed: 'Niet geïnst.', status_restart: '🔁 Herstart vereist',
+      btn_install: '⬇ Installeren', btn_update: '⬆ Updaten', btn_reinstall: '🔄 Herinstalleren', btn_versions: '📜 Versies',
+      btn_uninstall: 'Verwijderen', btn_unregister: 'Ontkoppelen', btn_busy: '⏳ Bezig...',
+      token_connected: 'PAT actief', token_public: 'Alleen openbaar',
+      empty_repos: 'Nog geen repositories.<br>Klik op <b>＋ Repo toevoegen</b>.', empty_search: 'Geen resultaten.',
+      restart_msg: ' component(en) gewijzigd. Herstart Home Assistant.', update_all: 'Alles updaten',
     }
   };
+
+  function detectLang(raw) {
+    const code = String(raw || 'en').toLowerCase().split('-')[0];
+    return I18N[code] ? code : 'en';
+  }
 
   function loadPrefs() {
     try {
       const raw = JSON.parse(localStorage.getItem(LS_PREFS) || '{}');
-      const haLang = (window.__privateHacsHass && window.__privateHacsHass.language) || navigator.language || 'ko';
+      const haLang = (window.__privateHacsHass && window.__privateHacsHass.language) || navigator.language || 'en';
       return {
-        lang: raw.lang || (haLang.toLowerCase().startsWith('ko') ? 'ko' : 'en'),
+        lang: (raw.lang && I18N[raw.lang]) ? raw.lang : detectLang(haLang),
         theme: raw.theme || 'auto',
         layout: raw.layout || 'card',
         guideCollapsed: typeof raw.guideCollapsed === 'boolean' ? raw.guideCollapsed : false,
       };
     } catch (_) {
-      return { lang: 'ko', theme: 'auto', layout: 'card', guideCollapsed: false };
+      return { lang: 'en', theme: 'auto', layout: 'card', guideCollapsed: false };
     }
   }
   let prefs = loadPrefs();
@@ -1020,8 +1353,8 @@
     });
     const si = $el('searchInput');
     if (si) si.placeholder = t('search_ph');
-    const lb = $el('langBtn');
-    if (lb) lb.textContent = prefs.lang === 'ko' ? 'EN' : '한글';
+    const ls = $el('langSelect');
+    if (ls) ls.value = prefs.lang;
     applyGuideState();
   }
   function applyGuideState() {
@@ -1046,8 +1379,9 @@
     if (btn) btn.textContent = prefs.layout === 'compact' ? '▦' : '☰';
   }
 
-  window.toggleLang = function() {
-    prefs.lang = prefs.lang === 'ko' ? 'en' : 'ko';
+  window.setLang = function(code) {
+    if (!I18N[code]) return;
+    prefs.lang = code;
     savePrefs();
     applyI18n();
     renderAll();

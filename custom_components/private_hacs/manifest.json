@@ -1,21 +1,21 @@
 {
   "domain": "private_hacs",
   "name": "HACS Secure Space",
-  "version": "2.0.1",
-  "documentation": "https://github.com/redchupa/private_hacs",
-  "issue_tracker": "https://github.com/redchupa/private_hacs/issues",
+  "codeowners": [
+    "@redchupa"
+  ],
+  "config_flow": true,
   "dependencies": [
     "frontend",
     "http",
     "panel_custom",
     "websocket_api"
   ],
-  "codeowners": [
-    "@redchupa"
-  ],
-  "config_flow": true,
+  "documentation": "https://github.com/redchupa/private_hacs",
   "integration_type": "service",
   "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/redchupa/private_hacs/issues",
   "requirements": [],
-  "single_config_entry": true
+  "single_config_entry": true,
+  "version": "2.1.0"
 }

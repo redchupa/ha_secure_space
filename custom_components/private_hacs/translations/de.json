@@ -1,0 +1,50 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HACS Secure Space einrichten",
+        "description": "Gib dein GitHub Personal Access Token (PAT) ein, um private Repositories zu verwalten.\n\n- Private Repos: `repo`-Scope (oder Fine-grained `Contents: Read-only`)\n- Für öffentliche Repos leer lassen.\n\nRepositories können danach im Seitenleisten-Panel verwaltet werden.",
+        "data": {
+          "github_token": "GitHub Personal Access Token (optional)",
+          "scan_interval_hours": "Automatisches Update-Prüfintervall",
+          "include_prereleases": "Vorabversionen (Beta) einschließen"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Ungültiges GitHub Personal Access Token."
+    },
+    "abort": {
+      "already_configured": "HACS Secure Space ist bereits konfiguriert.",
+      "single_instance_allowed": "Es ist nur eine Instanz erlaubt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HACS Secure Space Konfiguration",
+        "description": "Lasse das Token-Feld leer, um das gespeicherte Token beizubehalten. Repositories verwaltest du im Seitenleisten-Panel.",
+        "data": {
+          "github_token": "Neues GitHub PAT (leer lassen zum Beibehalten)",
+          "clear_token": "Gespeichertes Token entfernen (nur öffentliche Repos)",
+          "scan_interval_hours": "Automatisches Update-Prüfintervall",
+          "include_prereleases": "Vorabversionen (Beta) einschließen"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Ungültiges GitHub Personal Access Token."
+    }
+  },
+  "selector": {
+    "scan_interval_hours": {
+      "options": {
+        "0": "Nur manuell",
+        "1": "Jede Stunde",
+        "6": "Alle 6 Stunden (Standard)",
+        "12": "Alle 12 Stunden",
+        "24": "Alle 24 Stunden"
+      }
+    }
+  }
+}

@@ -114,24 +114,21 @@ class PrivateHacsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     def async_get_options_flow(
         config_entry: config_entries.ConfigEntry,
     ) -> config_entries.OptionsFlow:
-        return PrivateHacsOptionsFlow(config_entry)
+        return PrivateHacsOptionsFlow()
 
 
 class PrivateHacsOptionsFlow(config_entries.OptionsFlow):
     """Options flow for Private HACS (never prefills stored PAT)."""
-
-    def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
-        self._entry = config_entry
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> config_entries.ConfigFlowResult:
         errors: dict[str, str] = {}
         current_hours = int(
-            self._entry.data.get(CONF_SCAN_INTERVAL_HOURS, DEFAULT_SCAN_INTERVAL_HOURS)
+            self.config_entry.data.get(CONF_SCAN_INTERVAL_HOURS, DEFAULT_SCAN_INTERVAL_HOURS)
         )
         current_pre = bool(
-            self._entry.data.get(CONF_INCLUDE_PRERELEASES, DEFAULT_INCLUDE_PRERELEASES)
+            self.config_entry.data.get(CONF_INCLUDE_PRERELEASES, DEFAULT_INCLUDE_PRERELEASES)
         )
 
         if user_input is not None:
@@ -154,20 +151,20 @@ class PrivateHacsOptionsFlow(config_entries.OptionsFlow):
                     errors[CONF_GITHUB_TOKEN] = "invalid_token"
                 final_token = new_token
             else:
-                final_token = self._entry.data.get(CONF_GITHUB_TOKEN)
+                final_token = self.config_entry.data.get(CONF_GITHUB_TOKEN)
 
             if not errors:
                 self.hass.config_entries.async_update_entry(
-                    self._entry,
+                    self.config_entry,
                     data={
-                        **self._entry.data,
+                        **self.config_entry.data,
                         CONF_GITHUB_TOKEN: final_token,
                         CONF_SCAN_INTERVAL_HOURS: scan_hours,
                         CONF_INCLUDE_PRERELEASES: include_pre,
                     },
                 )
                 # Apply live to running coordinator & GitHub client
-                ed = self.hass.data.get(DOMAIN, {}).get(self._entry.entry_id)
+                ed = self.hass.data.get(DOMAIN, {}).get(self.config_entry.entry_id)
                 if ed:
                     ed["github"].set_token(final_token)
                     ed["coordinator"].apply_settings(scan_hours, include_pre)

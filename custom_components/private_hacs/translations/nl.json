@@ -1,0 +1,50 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HACS Secure Space instellen",
+        "description": "Voer je GitHub Personal Access Token (PAT) in om privé-repository's te beheren.\n\n- Privé-repo's: `repo`-scope (of Fine-grained `Contents: Read-only`)\n- Laat leeg voor alleen openbare repo's.\n\nBeheer repository's daarna via het zijpaneel.",
+        "data": {
+          "github_token": "GitHub Personal Access Token (optioneel)",
+          "scan_interval_hours": "Automatisch controle-interval",
+          "include_prereleases": "Pre-releases (bèta) opnemen"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Ongeldig GitHub Personal Access Token."
+    },
+    "abort": {
+      "already_configured": "HACS Secure Space is al geconfigureerd.",
+      "single_instance_allowed": "Slechts één instantie toegestaan."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HACS Secure Space-instellingen",
+        "description": "Laat het token leeg om het huidige token te behouden. Voeg repository's toe of verwijder ze in het zijpaneel.",
+        "data": {
+          "github_token": "Nieuw GitHub PAT (leeg laten om te behouden)",
+          "clear_token": "Opgeslagen token verwijderen (alleen openbare modus)",
+          "scan_interval_hours": "Automatisch controle-interval",
+          "include_prereleases": "Pre-releases (bèta) opnemen"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Ongeldig GitHub Personal Access Token."
+    }
+  },
+  "selector": {
+    "scan_interval_hours": {
+      "options": {
+        "0": "Alleen handmatig",
+        "1": "Elk uur",
+        "6": "Elke 6 uur (standaard)",
+        "12": "Elke 12 uur",
+        "24": "Elke 24 uur"
+      }
+    }
+  }
+}

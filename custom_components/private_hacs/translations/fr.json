@@ -1,0 +1,50 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurer HACS Secure Space",
+        "description": "Saisissez votre GitHub Personal Access Token (PAT) pour gérer vos dépôts privés.\n\n- Dépôts privés : scope `repo` (ou Fine-grained `Contents: Read-only`)\n- Laissez vide pour les dépôts publics uniquement.\n\nLes dépôts se gèrent ensuite depuis le panneau latéral.",
+        "data": {
+          "github_token": "GitHub Personal Access Token (optionnel)",
+          "scan_interval_hours": "Intervalle de vérification automatique",
+          "include_prereleases": "Inclure les pré-versions (bêta)"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Jeton GitHub Personal Access Token invalide."
+    },
+    "abort": {
+      "already_configured": "HACS Secure Space est déjà configuré.",
+      "single_instance_allowed": "Une seule instance est autorisée."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configuration de HACS Secure Space",
+        "description": "Laissez le jeton vide pour conserver le jeton actuel. Gérez vos dépôts dans le panneau latéral.",
+        "data": {
+          "github_token": "Nouveau GitHub PAT (laisser vide pour conserver)",
+          "clear_token": "Supprimer le jeton enregistré (mode public uniquement)",
+          "scan_interval_hours": "Intervalle de vérification automatique",
+          "include_prereleases": "Inclure les pré-versions (bêta)"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Jeton GitHub Personal Access Token invalide."
+    }
+  },
+  "selector": {
+    "scan_interval_hours": {
+      "options": {
+        "0": "Manuel uniquement",
+        "1": "Toutes les heures",
+        "6": "Toutes les 6 heures (par défaut)",
+        "12": "Toutes les 12 heures",
+        "24": "Toutes les 24 heures"
+      }
+    }
+  }
+}
