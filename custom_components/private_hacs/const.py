@@ -1,7 +1,7 @@
 """Constants for Private HACS."""
 
 DOMAIN = "private_hacs"
-VERSION = "2.1.0"
+VERSION = "2.1.1"
 
 # Storage
 STORAGE_KEY = f"{DOMAIN}.repositories"
