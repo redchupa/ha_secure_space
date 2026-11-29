@@ -32,7 +32,7 @@ def test_manifest_hassfest_order_and_metadata() -> None:
     assert keys[2:] == sorted(keys[2:]), f"Keys after domain/name must be alphabetical: {keys}"
     assert manifest["domain"] == "private_hacs"
     assert manifest["name"] == "HA Secure Space"
-    assert manifest["version"] == "2.2.1"
+    assert manifest["version"] == "2.2.2"
     assert manifest["config_flow"] is True
     for dep in ("frontend", "http", "panel_custom", "websocket_api"):
         assert dep in manifest["dependencies"]
