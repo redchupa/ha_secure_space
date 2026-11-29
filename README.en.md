@@ -76,3 +76,20 @@ my-private-integration/
 ## License
 
 [MIT License](LICENSE)
+
+---
+
+## Issues & Support
+
+Please open an issue at [GitHub Issues](https://github.com/redchupa/private_hacs/issues) for bug reports or suggestions. Pull requests for translations and documentation are welcome.
+
+If you find this integration useful, you can support maintenance via PayPal:
+
+<table>
+  <tr>
+    <td align="center">
+      <b>PayPal</b><br/>
+      <img src="https://raw.githubusercontent.com/redchupa/private_hacs/main/images/paypal-donation.png" alt="PayPal QR" width="180"/>
+    </td>
+  </tr>
+</table>

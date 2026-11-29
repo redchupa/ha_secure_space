@@ -76,3 +76,24 @@ my-private-integration/
 ## 라이선스
 
 [MIT License](LICENSE)
+
+---
+
+## 이슈 및 후원
+
+버그 제보나 기능 제안은 [GitHub Issues](https://github.com/redchupa/private_hacs/issues)에 남겨 주세요. 번역 및 문서 기여(PR)도 환영합니다.
+
+프로젝트 유지에 도움이 되셨다면 아래로 후원해 주실 수 있습니다.
+
+<table>
+  <tr>
+    <td align="center">
+      <b>토스</b><br/>
+      <img src="https://raw.githubusercontent.com/redchupa/private_hacs/main/images/toss-donation.png" alt="Toss QR" width="180"/>
+    </td>
+    <td align="center">
+      <b>PayPal</b><br/>
+      <img src="https://raw.githubusercontent.com/redchupa/private_hacs/main/images/paypal-donation.png" alt="PayPal QR" width="180"/>
+    </td>
+  </tr>
+</table>
