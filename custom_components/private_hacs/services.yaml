@@ -1,82 +1,93 @@
 install:
-  name: "설치/업데이트"
-  description: "지정한 컴포넌트를 최신 버전으로 설치하거나 업데이트합니다."
+  name: "Install / Update"
+  description: "Install or update a registered component to the latest or a specific version."
   fields:
     component_id:
-      name: "컴포넌트 ID"
-      description: "설치할 custom_component의 도메인 (예: my_integration)"
+      name: "Component ID"
+      description: "Domain folder under custom_components (e.g. my_integration)"
       required: true
       example: "my_integration"
       selector:
         text:
+    version:
+      name: "Version / Ref"
+      description: "Optional tag, release, or branch name to install (defaults to latest)"
+      required: false
+      example: "v1.2.0"
+      selector:
+        text:
 
 uninstall:
-  name: "컴포넌트 삭제"
-  description: "컴포넌트 파일을 삭제합니다. 저장소 등록은 유지됩니다."
+  name: "Uninstall Component"
+  description: "Delete component files while keeping repository registration."
   fields:
     component_id:
-      name: "컴포넌트 ID"
-      description: "삭제할 custom_component의 도메인"
+      name: "Component ID"
+      description: "Domain folder under custom_components"
       required: true
       example: "my_integration"
       selector:
         text:
 
 refresh:
-  name: "새로고침"
-  description: "모든 저장소의 최신 버전 정보를 즉시 갱신합니다."
+  name: "Refresh"
+  description: "Immediately refresh version information for all repositories."
+
+update_all:
+  name: "Update All"
+  description: "Install available updates for all registered repositories."
 
 add_repo:
-  name: "저장소 추가"
-  description: "새 저장소를 Private HACS에 등록합니다."
+  name: "Add Repository"
+  description: "Register a new repository in Private HACS."
   fields:
     repo:
-      name: "저장소"
-      description: "GitHub 저장소 경로 (예: owner/repo-name)"
+      name: "Repository"
+      description: "GitHub repository path (owner/repo-name)"
       required: true
       example: "your-org/your-private-integration"
       selector:
         text:
     name:
-      name: "표시 이름"
-      description: "패널에 표시될 이름"
+      name: "Display Name"
+      description: "Friendly name displayed in the panel"
       required: true
       example: "My Integration"
       selector:
         text:
     component_id:
-      name: "컴포넌트 ID"
-      description: "custom_components 하위 폴더명 (snake_case)"
+      name: "Component ID"
+      description: "Subfolder name under custom_components (snake_case)"
       required: true
       example: "my_integration"
       selector:
         text:
     branch:
-      name: "기본 브랜치"
-      description: "기본 브랜치 이름 (기본값: main)"
+      name: "Default Branch"
+      description: "Branch name (default: main)"
       required: false
       example: "main"
       selector:
         text:
 
 remove_repo:
-  name: "저장소 등록 해제"
-  description: "저장소 등록을 해제합니다. 설치된 파일과 버전 정보는 삭제되지 않습니다."
+  name: "Remove Repository"
+  description: "Unregister a repository without deleting installed files or stored state."
   fields:
     component_id:
-      name: "컴포넌트 ID"
-      description: "제거할 저장소의 component_id"
+      name: "Component ID"
+      description: "component_id of the repository to unregister"
       required: true
       example: "my_integration"
       selector:
         text:
 
 get_repo_info:
-  name: "저장소 정보 조회"
-  description: "GitHub API로 저장소 정보를 조회합니다 (패널 내부용)."
+  name: "Get Repository Info"
+  description: "Fetch repository metadata via GitHub API."
   fields:
     repo:
-      name: "저장소"
+      name: "Repository"
       description: "owner/repo-name"
       required: true
       example: "your-org/your-integration"
@@ -84,19 +95,19 @@ get_repo_info:
         text:
 
 get_readme:
-  name: "README 조회"
-  description: "저장소의 README.md 내용을 조회합니다 (패널 내부용)."
+  name: "Get README"
+  description: "Fetch repository README.md content."
   fields:
     repo:
-      name: "저장소"
+      name: "Repository"
       description: "owner/repo-name"
       required: true
       example: "your-org/your-integration"
       selector:
         text:
     branch:
-      name: "브랜치"
-      description: "조회할 브랜치 (기본값: main)"
+      name: "Branch"
+      description: "Branch to read README from (default: main)"
       required: false
       example: "main"
       selector:

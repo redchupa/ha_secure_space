@@ -1,14 +1,21 @@
 {
   "domain": "private_hacs",
   "name": "Private HACS",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "documentation": "https://github.com/redchupa/private_hacs",
   "issue_tracker": "https://github.com/redchupa/private_hacs/issues",
-  "dependencies": [],
+  "dependencies": [
+    "frontend",
+    "http",
+    "panel_custom",
+    "websocket_api"
+  ],
   "codeowners": [
     "@redchupa"
   ],
   "config_flow": true,
+  "integration_type": "service",
   "iot_class": "cloud_polling",
-  "requirements": []
+  "requirements": [],
+  "single_config_entry": true
 }

@@ -2,33 +2,49 @@
   "config": {
     "step": {
       "user": {
-        "title": "Private HACS 설정",
-        "description": "GitHub Personal Access Token을 입력하세요.\n\n- Private 저장소: `repo` scope 필요\n- Public 저장소만 사용 시 비워두세요.\n\n저장소 등록은 설치 후 사이드바 패널에서 할 수 있습니다.",
+        "title": "Set up Private HACS",
+        "description": "Enter your GitHub Personal Access Token (PAT) to manage private repositories.\n\n- Private repos: requires `repo` scope (or Fine-grained `Contents: Read-only`)\n- Leave blank for public-only mode.\n\nRepositories can be discovered and managed in the sidebar panel after setup.",
         "data": {
-          "github_token": "GitHub Personal Access Token (선택)"
+          "github_token": "GitHub Personal Access Token (optional)",
+          "scan_interval_hours": "Automatic update check interval",
+          "include_prereleases": "Include pre-releases (beta)"
         }
       }
     },
     "error": {
-      "invalid_token": "GitHub 토큰이 유효하지 않습니다."
+      "invalid_token": "Invalid GitHub Personal Access Token."
     },
     "abort": {
-      "already_configured": "Private HACS가 이미 설정되어 있습니다.",
-      "single_instance_allowed": "하나의 인스턴스만 허용됩니다."
+      "already_configured": "Private HACS is already configured.",
+      "single_instance_allowed": "Only a single instance is allowed."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "GitHub 토큰 변경",
-        "description": "저장소 추가/삭제는 사이드바 패널에서 관리하세요.",
+        "title": "Private HACS Configuration",
+        "description": "Leave the token blank to keep your existing stored token. Repositories can be added or removed from the Private HACS sidebar panel.",
         "data": {
-          "github_token": "GitHub Personal Access Token (선택)"
+          "github_token": "New GitHub Personal Access Token (leave blank to keep current)",
+          "clear_token": "Remove stored GitHub token (switch to public-only mode)",
+          "scan_interval_hours": "Automatic update check interval",
+          "include_prereleases": "Include pre-releases (beta)"
         }
       }
     },
     "error": {
-      "invalid_token": "GitHub 토큰이 유효하지 않습니다."
+      "invalid_token": "Invalid GitHub Personal Access Token."
+    }
+  },
+  "selector": {
+    "scan_interval_hours": {
+      "options": {
+        "0": "Manual only",
+        "1": "Every 1 hour",
+        "6": "Every 6 hours (default)",
+        "12": "Every 12 hours",
+        "24": "Every 24 hours"
+      }
     }
   }
 }

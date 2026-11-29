@@ -19,11 +19,18 @@ _LOGGER = logging.getLogger(__name__)
 _INSTALL = "install"
 _UNINSTALL = "uninstall"
 _REFRESH = "refresh"
+_UPDATE_ALL = "update_all"
 _ADD_REPO = "add_repo"
 _REMOVE_REPO = "remove_repo"
 _GET_REPO_INFO = "get_repo_info"
 _GET_README = "get_readme"
 
+_SCHEMA_INSTALL = vol.Schema(
+    {
+        vol.Required("component_id"): cv.string,
+        vol.Optional("version"): cv.string,
+    }
+)
 _SCHEMA_COMPONENT = vol.Schema({vol.Required("component_id"): cv.string})
 _SCHEMA_EMPTY = vol.Schema({})
 _SCHEMA_ADD_REPO = vol.Schema(
@@ -48,13 +55,20 @@ def async_register_services(hass: HomeAssistant) -> None:
     """Register all Private HACS services (idempotent)."""
 
     async def handle_install(call: ServiceCall) -> None:
-        await _do_install(hass, call.data["component_id"])
+        await _do_install(
+            hass,
+            call.data["component_id"],
+            version=call.data.get("version"),
+        )
 
     async def handle_uninstall(call: ServiceCall) -> None:
         await _do_uninstall(hass, call.data["component_id"])
 
     async def handle_refresh(call: ServiceCall) -> None:
         await _do_refresh(hass)
+
+    async def handle_update_all(call: ServiceCall) -> None:
+        await _do_update_all(hass)
 
     async def handle_add_repo(call: ServiceCall) -> None:
         await _do_add_repo(
@@ -72,19 +86,28 @@ def async_register_services(hass: HomeAssistant) -> None:
         return await _do_get_repo_info(hass, call.data["repo"])
 
     async def handle_get_readme(call: ServiceCall) -> ServiceResponse:
-        return await _do_get_readme(hass, call.data["repo"], call.data.get("branch", "main"))
+        return await _do_get_readme(
+            hass, call.data["repo"], call.data.get("branch", "main")
+        )
 
-    _register_once(hass, _INSTALL, handle_install, _SCHEMA_COMPONENT)
+    _register_once(hass, _INSTALL, handle_install, _SCHEMA_INSTALL)
     _register_once(hass, _UNINSTALL, handle_uninstall, _SCHEMA_COMPONENT)
     _register_once(hass, _REFRESH, handle_refresh, _SCHEMA_EMPTY)
+    _register_once(hass, _UPDATE_ALL, handle_update_all, _SCHEMA_EMPTY)
     _register_once(hass, _ADD_REPO, handle_add_repo, _SCHEMA_ADD_REPO)
     _register_once(hass, _REMOVE_REPO, handle_remove_repo, _SCHEMA_REMOVE_REPO)
     _register_once(
-        hass, _GET_REPO_INFO, handle_get_repo_info, _SCHEMA_GET_REPO_INFO,
+        hass,
+        _GET_REPO_INFO,
+        handle_get_repo_info,
+        _SCHEMA_GET_REPO_INFO,
         supports_response=SupportsResponse.ONLY,
     )
     _register_once(
-        hass, _GET_README, handle_get_readme, _SCHEMA_GET_README,
+        hass,
+        _GET_README,
+        handle_get_readme,
+        _SCHEMA_GET_README,
         supports_response=SupportsResponse.ONLY,
     )
 
@@ -98,13 +121,25 @@ def _register_once(
 ) -> None:
     if not hass.services.has_service(DOMAIN, service):
         hass.services.async_register(
-            DOMAIN, service, handler,
-            schema=schema, supports_response=supports_response,
+            DOMAIN,
+            service,
+            handler,
+            schema=schema,
+            supports_response=supports_response,
         )
 
 
 def async_unregister_services(hass: HomeAssistant) -> None:
-    for svc in (_INSTALL, _UNINSTALL, _REFRESH, _ADD_REPO, _REMOVE_REPO, _GET_REPO_INFO, _GET_README):
+    for svc in (
+        _INSTALL,
+        _UNINSTALL,
+        _REFRESH,
+        _UPDATE_ALL,
+        _ADD_REPO,
+        _REMOVE_REPO,
+        _GET_REPO_INFO,
+        _GET_README,
+    ):
         if hass.services.has_service(DOMAIN, svc):
             hass.services.async_remove(DOMAIN, svc)
 
@@ -128,7 +163,7 @@ def _get_entry_data(hass: HomeAssistant) -> dict | None:
 def _require_entry_data(hass: HomeAssistant) -> dict:
     ed = _get_entry_data(hass)
     if ed is None:
-        raise HomeAssistantError("Private HACS가 로드되지 않았습니다.")
+        raise HomeAssistantError("Private HACS is not loaded.")
     return ed
 
 
@@ -136,7 +171,9 @@ def _require_entry_data(hass: HomeAssistant) -> dict:
 # Service implementations
 # ------------------------------------------------------------------
 
-async def _do_install(hass: HomeAssistant, component_id: str) -> None:
+async def _do_install(
+    hass: HomeAssistant, component_id: str, version: str | None = None
+) -> None:
     ed = _require_entry_data(hass)
     coordinator = ed["coordinator"]
     github = ed["github"]
@@ -144,30 +181,38 @@ async def _do_install(hass: HomeAssistant, component_id: str) -> None:
 
     if coordinator.data is None or component_id not in coordinator.data:
         raise HomeAssistantError(
-            f"'{component_id}'를 찾을 수 없습니다. 먼저 저장소를 등록하세요."
+            f"'{component_id}' not found. Register the repository first."
         )
 
     repo_data = coordinator.data[component_id]
-    latest = repo_data.get("latest")
-    if latest is None:
-        raise HomeAssistantError(
-            f"'{component_id}' 버전 정보가 없습니다. 새로고침 후 다시 시도하세요."
-        )
-
     repo: str = repo_data["repo"]
-    ref: str = latest["download_ref"]
+    latest = repo_data.get("latest")
+
+    if version:
+        ref = version
+        installed_version = version
+        commit_sha = None
+    else:
+        if latest is None:
+            raise HomeAssistantError(
+                f"No version info for '{component_id}'. Refresh and try again."
+            )
+        ref = latest["download_ref"]
+        installed_version = latest["version"]
+        commit_sha = latest.get("commit_sha")
+
     _LOGGER.info("Installing %s from %s @ %s", component_id, repo, ref)
 
     try:
         await github.download_and_install(hass, repo, component_id, ref)
     except Exception as exc:
-        raise HomeAssistantError(f"설치 실패: {exc}") from exc
+        raise HomeAssistantError(f"Install failed: {exc}") from exc
 
-    # Persist version and commit SHA so update detection works correctly
-    store_data: dict = {"installed_version": latest["version"]}
-    if latest.get("commit_sha"):
-        store_data["installed_commit_sha"] = latest["commit_sha"]
+    store_data: dict = {"installed_version": installed_version}
+    if commit_sha:
+        store_data["installed_commit_sha"] = commit_sha
     await store.async_set(component_id, store_data)
+    coordinator.mark_pending_restart(component_id)
 
     await coordinator.async_request_refresh()
 
@@ -179,14 +224,15 @@ async def _do_uninstall(hass: HomeAssistant, component_id: str) -> None:
     store = ed["store"]
 
     if coordinator.data is None or component_id not in coordinator.data:
-        raise HomeAssistantError(f"'{component_id}'를 찾을 수 없습니다.")
+        raise HomeAssistantError(f"'{component_id}' not found.")
 
     try:
         await github.uninstall(hass, component_id)
     except Exception as exc:
-        raise HomeAssistantError(f"삭제 실패: {exc}") from exc
+        raise HomeAssistantError(f"Uninstall failed: {exc}") from exc
 
     await store.async_remove(component_id)
+    coordinator.mark_pending_restart(component_id)
     await coordinator.async_request_refresh()
 
 
@@ -194,6 +240,26 @@ async def _do_refresh(hass: HomeAssistant) -> None:
     ed = _get_entry_data(hass)
     if ed and ed.get("coordinator"):
         await ed["coordinator"].async_request_refresh()
+
+
+async def _do_update_all(hass: HomeAssistant) -> dict[str, list[str]]:
+    ed = _require_entry_data(hass)
+    coordinator = ed["coordinator"]
+    data = coordinator.data or {}
+    updated: list[str] = []
+    failed: list[str] = []
+
+    for comp_id, info in list(data.items()):
+        if not info.get("has_update"):
+            continue
+        try:
+            await _do_install(hass, comp_id)
+            updated.append(comp_id)
+        except Exception as err:
+            _LOGGER.warning("Update failed for %s: %s", comp_id, err)
+            failed.append(f"{comp_id}: {err}")
+
+    return {"updated": updated, "failed": failed}
 
 
 async def _do_add_repo(
@@ -205,13 +271,18 @@ async def _do_add_repo(
 ) -> None:
     entry = _get_entry(hass)
     if entry is None:
-        raise HomeAssistantError("Private HACS config entry를 찾을 수 없습니다.")
+        raise HomeAssistantError("Private HACS config entry not found.")
 
     current_repos: list[dict] = list(entry.data.get(CONF_REPOS, []))
     if any(r["component_id"] == component_id for r in current_repos):
-        raise HomeAssistantError(f"'{component_id}'는 이미 등록된 저장소입니다.")
+        raise HomeAssistantError(f"'{component_id}' is already registered.")
 
-    new_repo_cfg = {"repo": repo, "name": name, "component_id": component_id, "branch": branch}
+    new_repo_cfg = {
+        "repo": repo,
+        "name": name,
+        "component_id": component_id,
+        "branch": branch,
+    }
     current_repos.append(new_repo_cfg)
 
     hass.config_entries.async_update_entry(
@@ -223,10 +294,11 @@ async def _do_add_repo(
         coordinator = ed["coordinator"]
         coordinator.repos = current_repos
 
-        # Dynamically add the update entity without requiring a restart
         if "async_add_entities" in ed:
             from .update import PrivateHacsUpdateEntity
-            ed["async_add_entities"]([PrivateHacsUpdateEntity(coordinator, entry, new_repo_cfg)])
+            ed["async_add_entities"](
+                [PrivateHacsUpdateEntity(coordinator, entry, new_repo_cfg)]
+            )
 
         await coordinator.async_request_refresh()
 
@@ -241,13 +313,13 @@ async def _do_remove_repo(hass: HomeAssistant, component_id: str) -> None:
     """
     entry = _get_entry(hass)
     if entry is None:
-        raise HomeAssistantError("Private HACS config entry를 찾을 수 없습니다.")
+        raise HomeAssistantError("Private HACS config entry not found.")
 
     current_repos: list[dict] = list(entry.data.get(CONF_REPOS, []))
     new_repos = [r for r in current_repos if r["component_id"] != component_id]
 
     if len(new_repos) == len(current_repos):
-        raise HomeAssistantError(f"'{component_id}'는 등록된 저장소가 아닙니다.")
+        raise HomeAssistantError(f"'{component_id}' is not registered.")
 
     hass.config_entries.async_update_entry(
         entry, data={**entry.data, CONF_REPOS: new_repos}
@@ -258,24 +330,20 @@ async def _do_remove_repo(hass: HomeAssistant, component_id: str) -> None:
         coordinator = ed["coordinator"]
         coordinator.repos = new_repos
 
-        # Remove coordinator data for this component
         if coordinator.data:
             coordinator.data.pop(component_id, None)
         coordinator.async_update_listeners()
 
-        # Gracefully remove the live entity
         entity = ed.get("update_entities", {}).get(component_id)
         if entity:
             await entity.async_remove(force_remove=True)
 
-    # Clean up entity registry entries (both old and new unique_id formats)
     ent_reg = er.async_get(hass)
     for uid in (f"repo_{component_id}", f"{DOMAIN}_{component_id}"):
         entity_id = ent_reg.async_get_entity_id("update", DOMAIN, uid)
         if entity_id:
             ent_reg.async_remove(entity_id)
 
-    # NOTE: store data is NOT removed here — preserved for re-registration
     _LOGGER.info("Repo unregistered (files and store data kept): %s", component_id)
 
 
@@ -286,12 +354,12 @@ async def _do_get_repo_info(hass: HomeAssistant, repo: str) -> ServiceResponse:
     try:
         repo_info = await github.get_repo_info(repo)
     except Exception as exc:
-        raise HomeAssistantError(f"저장소 조회 실패: {exc}") from exc
+        raise HomeAssistantError(f"Repository lookup failed: {exc}") from exc
 
     if repo_info is None:
         raise HomeAssistantError(
-            f"저장소 '{repo}'를 찾을 수 없습니다. "
-            "주소가 올바른지, Private 저장소라면 토큰이 설정됐는지 확인하세요."
+            f"Repository '{repo}' not found. "
+            "Check the path and verify your GitHub PAT if it is private."
         )
 
     component_ids: list[str] = []
@@ -307,6 +375,7 @@ async def _do_get_repo_info(hass: HomeAssistant, repo: str) -> ServiceResponse:
         "description": repo_info.get("description") or "",
         "default_branch": repo_info.get("default_branch", "main"),
         "full_name": repo_info.get("full_name", repo),
+        "private": bool(repo_info.get("private", False)),
         "component_ids": component_ids,
     }
 
@@ -318,7 +387,7 @@ async def _do_get_readme(
     github = ed["github"]
     try:
         content = await github.get_readme(repo, branch)
-        return {"content": content or "README 내용을 찾을 수 없습니다."}
+        return {"content": content or "README not found."}
     except Exception as exc:
         _LOGGER.error("Failed to fetch README for %s: %s", repo, exc)
-        return {"content": f"README 로드 중 오류 발생: {exc}"}
+        return {"content": f"Error loading README: {exc}"}

@@ -4,752 +4,1672 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Private HACS</title>
-<script src="/private_hacs_panel/js/marked.min.js"></script>
 <style>
-  :root {
-    --primary: #03a9f4;
-    --primary-dark: #0288d1;
-    --success: #4caf50;
-    --warning: #ff9800;
-    --danger: #f44336;
-    --surface: #1c1c1e;
-    --surface2: #2c2c2e;
-    --surface3: #3a3a3c;
-    --text: #e5e5ea;
-    --text-secondary: #98989f;
-    --border: #3a3a3c;
-    --radius: 12px;
-    --radius-sm: 8px;
-    --github-bg: #0d1117;
-    --github-border: #30363d;
+  :root, .ph-root[data-theme="dark"] {
+    --bg: #12151e;
+    --surface: #1a1f2e;
+    --surface-2: #22293d;
+    --surface-3: #2b344d;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 163, 184, 0.28);
+    --text: #f1f5f9;
+    --text-2: #94a3b8;
+    --text-3: #64748b;
+    --accent: #4f8cff;
+    --accent-hover: #3b7bff;
+    --accent-soft: rgba(79, 140, 255, 0.16);
+    --success: #22c55e;
+    --success-soft: rgba(34, 197, 94, 0.16);
+    --warning: #f59e0b;
+    --warning-soft: rgba(245, 158, 11, 0.16);
+    --danger: #ef4444;
+    --danger-soft: rgba(239, 68, 68, 0.16);
+    --purple: #a78bfa;
+    --purple-soft: rgba(167, 139, 250, 0.16);
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
+    --code-bg: #0f131d;
+    --radius: 14px;
+    --radius-sm: 10px;
   }
+
+  .ph-root[data-theme="light"] {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #eef2f7;
+    --border: rgba(15, 23, 42, 0.10);
+    --border-strong: rgba(15, 23, 42, 0.18);
+    --text: #0f172a;
+    --text-2: #475569;
+    --text-3: #64748b;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: rgba(37, 99, 235, 0.10);
+    --success: #16a34a;
+    --success-soft: rgba(22, 163, 74, 0.12);
+    --warning: #d97706;
+    --warning-soft: rgba(217, 119, 6, 0.12);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.10);
+    --purple: #7c3aed;
+    --purple-soft: rgba(124, 58, 237, 0.10);
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --code-bg: #f1f5f9;
+  }
+
+  .ph-root[data-theme="midnight"] {
+    --bg: #0b0f1a;
+    --surface: #131a2c;
+    --surface-2: #1b2540;
+    --surface-3: #243256;
+    --border: rgba(165, 180, 252, 0.16);
+    --border-strong: rgba(165, 180, 252, 0.28);
+    --text: #eef2ff;
+    --text-2: #a5b4fc;
+    --text-3: #818cf8;
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+    --accent-soft: rgba(99, 102, 241, 0.20);
+    --success: #34d399;
+    --success-soft: rgba(52, 211, 153, 0.16);
+    --warning: #fbbf24;
+    --warning-soft: rgba(251, 191, 36, 0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.16);
+    --purple: #c084fc;
+    --purple-soft: rgba(192, 132, 252, 0.16);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --code-bg: #090d16;
+  }
+
+  .ph-root[data-theme="forest"] {
+    --bg: #0f1b1a;
+    --surface: #162624;
+    --surface-2: #1e3330;
+    --surface-3: #27423e;
+    --border: rgba(148, 210, 189, 0.16);
+    --border-strong: rgba(148, 210, 189, 0.28);
+    --text: #ecfdf5;
+    --text-2: #99c2b8;
+    --text-3: #6fa095;
+    --accent: #2dd4bf;
+    --accent-hover: #14b8a6;
+    --accent-soft: rgba(45, 212, 191, 0.16);
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.16);
+    --warning: #fbbf24;
+    --warning-soft: rgba(251, 191, 36, 0.16);
+    --danger: #fb7185;
+    --danger-soft: rgba(251, 113, 133, 0.16);
+    --purple: #c4b5fd;
+    --purple-soft: rgba(196, 181, 253, 0.16);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    --code-bg: #0b1413;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--surface); color: var(--text); min-height: 100vh; }
+  .ph-root {
+    font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
 
-  .header { background: var(--surface2); border-bottom: 1px solid var(--border); padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
-  .header-left { display: flex; align-items: center; gap: 12px; }
-  .header-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), #7c4dff); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
-  .header h1 { font-size: 20px; font-weight: 600; }
-  .header-actions { display: flex; gap: 8px; }
+  /* Header */
+  .ph-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+  .ph-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .ph-brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1b2540, #334978);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  }
+  .ph-brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .ph-brand-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+  .ph-ver-pill {
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-family: ui-monospace, monospace;
+  }
+  .ph-header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border: none; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; cursor: pointer; transition: all .15s; }
-  .btn:active { transform: scale(.97); }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-primary:hover { background: var(--primary-dark); }
-  .btn-ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
-  .btn-ghost:hover { background: var(--surface3); color: var(--text); }
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 14px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
+    border: 1px solid transparent; cursor: pointer; transition: all .15s ease; white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .btn-sm { padding: 6px 11px; font-size: 12px; }
+  .btn-xs { padding: 4px 9px; font-size: 11px; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
   .btn-success { background: var(--success); color: #fff; }
-  .btn-success:hover { filter: brightness(1.1); }
+  .btn-success:hover:not(:disabled) { filter: brightness(1.08); }
   .btn-warning { background: var(--warning); color: #fff; }
-  .btn-warning:hover { filter: brightness(1.1); }
-  .btn-danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
-  .btn-danger:hover { background: var(--danger); color: #fff; }
-  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
-  .btn-sm { padding: 5px 12px; font-size: 12px; }
+  .btn-warning:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+  .btn-ghost:hover:not(:disabled) { background: var(--surface-3); border-color: var(--border-strong); }
+  .btn-danger-ghost { background: transparent; color: var(--danger); border-color: rgba(239,68,68,0.35); }
+  .btn-danger-ghost:hover:not(:disabled) { background: var(--danger); color: #fff; }
 
-  .main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+  .ph-main { max-width: 1120px; margin: 0 auto; padding: 22px 24px 48px; }
 
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 24px; }
-  .stat-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; text-align: center; }
-  .stat-number { font-size: 28px; font-weight: 700; color: var(--primary); }
-  .stat-label { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+  /* Restart Banner */
+  .restart-banner {
+    display: none; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    background: var(--warning-soft); border: 1px solid rgba(245, 158, 11, 0.4);
+    border-radius: var(--radius); padding: 14px 18px; margin-bottom: 18px;
+  }
+  .restart-banner.visible { display: flex; }
+  .restart-banner-text { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text); }
+  .restart-banner-text strong { color: var(--warning); }
 
-  .filter-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
-  .filter-bar input { flex: 1; min-width: 200px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 14px; color: var(--text); font-size: 14px; }
-  .filter-bar input:focus { outline: none; border-color: var(--primary); }
-  .filter-tabs { display: flex; gap: 4px; }
-  .tab-btn { padding: 7px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font-size: 13px; cursor: pointer; transition: all .15s; }
-  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  /* Collapsible Guide Card */
+  .guide-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .guide-card:hover { border-color: var(--border-strong); }
+  .guide-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 13px 18px; cursor: pointer; user-select: none;
+    background: linear-gradient(90deg, var(--accent-soft), transparent 65%);
+  }
+  .guide-header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .guide-title { font-size: 14px; font-weight: 700; color: var(--text); }
+  .guide-sub { font-size: 12px; color: var(--text-2); margin-left: 4px; }
+  .guide-toggle {
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+  }
+  .guide-body {
+    padding: 0 18px 18px;
+    border-top: 1px solid var(--border);
+    display: block;
+  }
+  .guide-card.collapsed .guide-body { display: none; }
+  .guide-tabs {
+    display: flex; gap: 6px; padding: 14px 0 12px; flex-wrap: wrap;
+  }
+  .guide-tab {
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
+    cursor: pointer; transition: all .15s;
+  }
+  .guide-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .guide-panel { display: none; font-size: 13px; color: var(--text-2); }
+  .guide-panel.active { display: block; }
+  .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 8px; }
+  .guide-mini {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 14px;
+  }
+  .guide-mini h4 { font-size: 13px; color: var(--text); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .guide-mini p { font-size: 12px; color: var(--text-2); line-height: 1.55; }
+  .compare-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12.5px; }
+  .compare-table th, .compare-table td {
+    text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border);
+  }
+  .compare-table th { color: var(--text); font-weight: 700; background: var(--surface-2); }
+  .compare-table td:first-child { font-weight: 600; color: var(--text); width: 24%; }
+  .guide-footer {
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-size: 12px; color: var(--text-3);
+  }
 
-  .repo-grid { display: flex; flex-direction: column; gap: 12px; }
-  .repo-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; align-items: center; gap: 16px; transition: border-color .15s; }
-  .repo-card:hover { border-color: var(--primary); }
-  .repo-card.has-update { border-left: 3px solid var(--warning); }
-  
-  /* 아이콘 컨테이너 스타일 */
-  .repo-icon { 
-    width: 48px; height: 48px; flex-shrink: 0; 
-    background: linear-gradient(135deg, var(--primary), #7c4dff); 
-    border-radius: 12px; display: flex; align-items: center; justify-content: center; 
+  /* Stats */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px; margin-bottom: 18px;
+  }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .stat-label { font-size: 12px; color: var(--text-2); font-weight: 500; }
+  .stat-value { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+  .stat-value.accent { color: var(--accent); }
+  .stat-value.success { color: var(--success); }
+  .stat-value.warning { color: var(--warning); }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex; gap: 10px; align-items: center; justify-content: space-between;
+    margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .toolbar-left { display: flex; gap: 8px; align-items: center; flex: 1; min-width: 240px; flex-wrap: wrap; }
+  .search-input {
+    flex: 1; min-width: 190px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 9px 14px; color: var(--text); font-size: 13px;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+  .tab-group { display: flex; gap: 4px; background: var(--surface); padding: 3px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+  .tab-btn {
+    padding: 6px 12px; border: none; border-radius: 7px; background: transparent;
+    color: var(--text-2); font-size: 12px; font-weight: 600; cursor: pointer; transition: all .15s;
+  }
+  .tab-btn.active { background: var(--accent); color: #fff; }
+  .toolbar-right { display: flex; gap: 8px; align-items: center; }
+
+  /* Repo Grid / List */
+  .repo-list { display: flex; flex-direction: column; gap: 12px; }
+  .repo-list.compact { gap: 8px; }
+  .repo-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; display: flex; align-items: center; gap: 16px; transition: all .15s;
+  }
+  .repo-list.compact .repo-card { padding: 11px 16px; gap: 12px; }
+  .repo-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); }
+  .repo-card.has-update { border-left: 4px solid var(--warning); }
+  .repo-card.pending-restart { border-left: 4px solid var(--purple); }
+
+  .repo-icon {
+    width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px;
+    background: linear-gradient(135deg, #1b2540, #334978);
+    display: flex; align-items: center; justify-content: center;
     font-size: 22px; cursor: pointer; overflow: hidden;
   }
-  .repo-icon img { width: 32px; height: 32px; object-fit: contain; }
-  
+  .repo-list.compact .repo-icon { width: 36px; height: 36px; border-radius: 9px; font-size: 18px; }
+  .repo-icon img { width: 100%; height: 100%; object-fit: cover; }
+
   .repo-info { flex: 1; min-width: 0; }
-  
-  .repo-name { font-size: 16px; font-weight: 600; margin-bottom: 4px; display: inline-block; cursor: pointer; color: var(--text); transition: color .15s; text-decoration: underline; text-decoration-color: transparent; }
-  .repo-name:hover { color: var(--primary); text-decoration-color: var(--primary); }
-  
-  .repo-repo { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
-  .repo-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .repo-actions { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+  .repo-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .repo-name {
+    font-size: 15px; font-weight: 700; color: var(--text); cursor: pointer;
+    text-decoration: none;
+  }
+  .repo-name:hover { color: var(--accent); text-decoration: underline; }
+  .repo-slug { font-size: 12px; color: var(--text-3); font-family: ui-monospace, monospace; }
+  .repo-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 7px; }
+  .repo-list.compact .repo-meta { margin-top: 4px; }
+  .repo-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
 
-  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 500; }
-  .badge-installed { background: rgba(76,175,80,.2); color: var(--success); }
-  .badge-update { background: rgba(255,152,0,.2); color: var(--warning); }
-  .badge-not-installed { background: var(--surface3); color: var(--text-secondary); }
-  .badge-version { background: var(--surface3); color: var(--text-secondary); font-family: monospace; }
-  .badge-manifest { background: rgba(124,77,255,.2); color: #b39ddb; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+    border-radius: 999px; font-size: 11px; font-weight: 600;
+  }
+  .badge-installed { background: var(--success-soft); color: var(--success); }
+  .badge-update { background: var(--warning-soft); color: var(--warning); }
+  .badge-restart { background: var(--purple-soft); color: var(--purple); }
+  .badge-muted { background: var(--surface-3); color: var(--text-2); }
+  .badge-mono { background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2); font-family: ui-monospace, monospace; }
+  .badge-link {
+    font-size: 11px; font-weight: 600; color: var(--accent); text-decoration: none;
+    padding: 3px 6px; border-radius: 6px; cursor: pointer; background: transparent; border: none;
+  }
+  .badge-link:hover { background: var(--accent-soft); }
 
-  .loading { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
-  .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin .8s linear infinite; margin: 0 auto 16px; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .empty { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
-  .empty-icon { font-size: 48px; margin-bottom: 12px; }
+  /* Empty & Loading */
+  .empty-box {
+    background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius);
+    text-align: center; padding: 52px 24px; color: var(--text-2);
+  }
+  .empty-icon { font-size: 40px; margin-bottom: 10px; }
+  .spinner {
+    width: 34px; height: 34px; border: 3px solid var(--border); border-top-color: var(--accent);
+    border-radius: 50%; animation: ph-spin .75s linear infinite; margin: 0 auto 14px;
+  }
+  @keyframes ph-spin { to { transform: rotate(360deg); } }
 
-  .toast-container { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 8px; z-index: 9999; pointer-events: none; }
-  .toast { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; min-width: 260px; pointer-events: auto; animation: slideIn .25s ease; display: flex; align-items: center; gap: 10px; }
-  .toast.success { border-left: 3px solid var(--success); }
-  .toast.error   { border-left: 3px solid var(--danger); }
-  .toast.info    { border-left: 3px solid var(--primary); }
-  .toast.warning { border-left: 3px solid var(--warning); }
-  @keyframes slideIn { from { transform: translateX(100%); opacity:0; } to { transform: none; opacity:1; } }
-
+  /* Modals */
   .modal-backdrop {
-    display: none; position: fixed; inset: 0;
-    background: rgba(0,0,0,.75);
-    z-index: 500; align-items: center; justify-content: center;
+    display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px); z-index: 500; align-items: center; justify-content: center; padding: 16px;
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    background: #1c1c1e;
-    border: 1px solid #3a3a3c;
-    border-radius: var(--radius); padding: 28px;
-    width: 90%; max-width: 480px;
-    box-shadow: 0 8px 32px rgba(0,0,0,.8);
-    max-height: 90vh;
-    display: flex;
-    flex-direction: column;
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius);
+    width: 100%; max-width: 560px; max-height: 88vh; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; overflow: hidden;
   }
-  
-  #readmeModal .modal {
-    max-width: 800px;
-    width: 95%;
-    height: 85vh;
+  .modal.modal-lg { max-width: 780px; }
+  .modal-header {
+    padding: 18px 22px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .modal-header h2 { font-size: 16px; font-weight: 700; color: var(--text); }
+  .modal-close {
+    background: transparent; border: none; color: var(--text-2); font-size: 20px;
+    cursor: pointer; padding: 2px 6px; border-radius: 6px;
+  }
+  .modal-close:hover { background: var(--surface-3); color: var(--text); }
+  .modal-body { padding: 20px 22px; overflow-y: auto; flex: 1; }
+  .modal-footer {
+    padding: 14px 22px; border-top: 1px solid var(--border);
+    display: flex; justify-content: flex-end; gap: 8px;
   }
 
-  .readme-content {
-    flex: 1; overflow-y: auto; background: var(--github-bg); border: 1px solid var(--github-border);
-    border-radius: var(--radius-sm); padding: 32px; color: #c9d1d9; font-size: 14px; line-height: 1.6;
+  /* Form controls */
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+  .field input[type="text"], .field input[type="password"], .field select {
+    width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 9px 12px; color: var(--text); font-size: 13px;
   }
-  .markdown-body h1, .markdown-body h2, .markdown-body h3 { border-bottom: 1px solid var(--github-border); padding-bottom: 8px; margin-top: 24px; margin-bottom: 16px; color: #f0f6fc; }
-  .markdown-body h1:first-child { margin-top: 0; }
-  .markdown-body a { color: #58a6ff; text-decoration: none; }
-  .markdown-body a:hover { text-decoration: underline; }
-  .markdown-body code { background: rgba(110,118,129,0.4); padding: 0.2em 0.4em; border-radius: 6px; font-family: monospace; font-size: 85%; }
-  .markdown-body pre { background: #161b22; padding: 16px; border-radius: 8px; overflow-x: auto; margin-bottom: 16px; }
-  .markdown-body pre code { background: none; padding: 0; font-size: 100%; color: #e6edf3; }
-  .markdown-body img { max-width: 100%; border-radius: 8px; }
-  .markdown-body blockquote { border-left: 4px solid #30363d; margin: 0; padding-left: 16px; color: #8b949e; }
-  .markdown-body table { border-collapse: collapse; width: 100%; margin-bottom: 16px; }
-  .markdown-body th, .markdown-body td { border: 1px solid var(--github-border); padding: 8px 12px; }
-  .markdown-body th { background: #161b22; color: #f0f6fc; }
-  .markdown-body tr:nth-child(2n) { background: #161b22; }
-
-  .modal h2 { font-size: 18px; margin-bottom: 20px; color: #e5e5ea; flex-shrink: 0; }
-  .modal-field { margin-bottom: 14px; flex-shrink: 0; }
-  .modal-field label { display: block; font-size: 12px; color: #98989f; margin-bottom: 5px; }
-  .modal-field input {
-    width: 100%; background: #2c2c2e;
-    border: 1px solid #3a3a3c; border-radius: var(--radius-sm);
-    padding: 9px 12px; color: #e5e5ea; font-size: 13px;
+  .field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
+  .field-hint { font-size: 11.5px; color: var(--text-3); margin-top: 5px; }
+  .check-row {
+    display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--text); cursor: pointer;
+    margin: 8px 0;
   }
-  .modal-field input:focus { outline: none; border-color: var(--primary); }
-  .modal-field .hint { font-size: 11px; color: #98989f; margin-top: 4px; }
-  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: auto; flex-shrink: 0; }
-
-  .repo-preview { display: none; background: #2c2c2e; border-radius: var(--radius-sm); padding: 12px; margin-top: 10px; font-size: 12px; border: 1px solid #3a3a3c; }
-  .repo-preview.visible { display: block; }
-  .repo-preview-name { font-weight: 600; margin-bottom: 4px; color: #e5e5ea; }
-  .repo-preview-desc { color: #98989f; }
-  .repo-preview-component { color: var(--primary); font-family: monospace; margin-top: 6px; }
-
-  .confirm-backdrop {
-    display: none; position: fixed; inset: 0;
-    background: rgba(0,0,0,.75);
-    z-index: 600; align-items: center; justify-content: center;
+  .check-row input { width: 16px; height: 16px; accent-color: var(--accent); }
+  .section-title {
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--text-3); margin: 18px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
   }
-  .confirm-backdrop.open { display: flex; }
-  .confirm-box {
-    background: #1c1c1e;
-    border: 1px solid #3a3a3c;
-    border-radius: var(--radius); padding: 28px;
-    width: 90%; max-width: 380px;
-    box-shadow: 0 8px 32px rgba(0,0,0,.8);
-  }
-  .confirm-box h3 { margin-bottom: 12px; color: #e5e5ea; }
-  .confirm-box p { font-size: 14px; color: #98989f; margin-bottom: 20px; line-height: 1.5; white-space: pre-line; }
-  .confirm-actions { display: flex; gap: 8px; justify-content: flex-end; }
+  .section-title:first-child { margin-top: 0; }
 
-  @media (max-width: 600px) {
+  /* Token Status Card */
+  .token-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 14px; margin-bottom: 14px; font-size: 12.5px;
+  }
+  .token-card-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .rate-bar {
+    height: 6px; border-radius: 999px; background: var(--surface-3); overflow: hidden; margin-top: 8px;
+  }
+  .rate-bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .3s; }
+
+  /* Discover list & Versions list */
+  .modal-tabs { display: flex; gap: 6px; margin-bottom: 16px; }
+  .modal-tab {
+    flex: 1; padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text-2); font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .modal-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .discover-item, .version-item {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  }
+  .discover-item-info, .version-item-info { flex: 1; min-width: 0; }
+  .discover-name { font-size: 13.5px; font-weight: 700; color: var(--text); }
+  .discover-desc { font-size: 12px; color: var(--text-2); margin-top: 3px; }
+  .discover-cid { font-size: 11.5px; color: var(--accent); font-family: ui-monospace, monospace; margin-top: 4px; }
+  .version-notes {
+    margin-top: 8px; padding: 10px 12px; background: var(--code-bg); border-radius: 8px;
+    font-size: 12px; color: var(--text-2); max-height: 160px; overflow-y: auto;
+  }
+
+  /* Markdown Viewer */
+  .md-body {
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 22px; font-size: 13.5px; line-height: 1.65; color: var(--text);
+  }
+  .md-body h1, .md-body h2, .md-body h3 {
+    margin: 18px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); color: var(--text);
+  }
+  .md-body h1:first-child, .md-body h2:first-child { margin-top: 0; }
+  .md-body p { margin-bottom: 10px; }
+  .md-body ul, .md-body ol { padding-left: 22px; margin-bottom: 10px; }
+  .md-body a { color: var(--accent); text-decoration: none; }
+  .md-body a:hover { text-decoration: underline; }
+  .md-body code {
+    background: var(--surface-3); padding: 2px 6px; border-radius: 5px;
+    font-family: ui-monospace, monospace; font-size: 0.88em;
+  }
+  .md-body pre {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 14px; overflow-x: auto; margin-bottom: 12px;
+  }
+  .md-body pre code { background: none; padding: 0; }
+  .md-body blockquote {
+    border-left: 3px solid var(--accent); padding-left: 12px; color: var(--text-2); margin: 10px 0;
+  }
+  .md-body table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12.5px; }
+  .md-body th, .md-body td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
+  .md-body th { background: var(--surface-2); }
+
+  /* Toast */
+  .toast-container {
+    position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 8px;
+    z-index: 9999; pointer-events: none;
+  }
+  .toast {
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+    padding: 12px 16px; font-size: 13px; min-width: 260px; max-width: 380px;
+    box-shadow: var(--shadow); pointer-events: auto; display: flex; align-items: center; gap: 10px;
+    animation: ph-slide .2s ease;
+  }
+  .toast.success { border-left: 4px solid var(--success); }
+  .toast.error   { border-left: 4px solid var(--danger); }
+  .toast.info    { border-left: 4px solid var(--accent); }
+  .toast.warning { border-left: 4px solid var(--warning); }
+  @keyframes ph-slide { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  @media (max-width: 680px) {
+    .ph-header { padding: 10px 14px; }
+    .ph-main { padding: 14px; }
     .repo-card { flex-direction: column; align-items: flex-start; }
-    .repo-actions { width: 100%; }
+    .repo-actions { width: 100%; justify-content: flex-start; }
+    .guide-sub { display: none; }
   }
 </style>
 </head>
 <body>
+<div class="ph-root" id="phRoot" data-theme="dark">
 
-<div class="header">
-  <div class="header-left">
-    <div class="header-icon">🔒</div>
-    <h1>Private HACS</h1>
-  </div>
-  <div class="header-actions">
-    <button class="btn btn-ghost btn-sm" onclick="refreshAll()" id="refreshBtn">🔄 새로고침</button>
-    <button class="btn btn-primary btn-sm" onclick="openAddModal()">＋ 저장소 추가</button>
-  </div>
-</div>
-
-<div class="main">
-  <div class="stats" id="stats" style="display:none">
-    <div class="stat-card"><div class="stat-number" id="statTotal">0</div><div class="stat-label">전체 저장소</div></div>
-    <div class="stat-card"><div class="stat-number" id="statInstalled">0</div><div class="stat-label">설치됨</div></div>
-    <div class="stat-card"><div class="stat-number" id="statUpdates" style="color:var(--warning)">0</div><div class="stat-label">업데이트 가능</div></div>
-  </div>
-
-  <div class="filter-bar" id="filterBar" style="display:none">
-    <input type="text" placeholder="저장소 검색..." id="searchInput" oninput="renderRepos()">
-    <div class="filter-tabs">
-      <button class="tab-btn active" onclick="setTab('all',this)">전체</button>
-      <button class="tab-btn" onclick="setTab('installed',this)">설치됨</button>
-      <button class="tab-btn" onclick="setTab('updates',this)">업데이트</button>
-      <button class="tab-btn" onclick="setTab('not_installed',this)">미설치</button>
-    </div>
-  </div>
-
-  <div class="repo-grid" id="repoGrid">
-    <div class="loading"><div class="spinner"></div><div>저장소 정보 불러오는 중...</div></div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="addModal">
-  <div class="modal">
-    <h2>저장소 추가</h2>
-    <div class="modal-field">
-      <label>GitHub 저장소 *</label>
-      <input id="addRepo" placeholder="owner/repo-name 또는 https://github.com/owner/repo" autocomplete="off" oninput="handleRepoInput(event)">
-      <div class="hint">전체 URL 또는 owner/repo-name 형식 모두 지원</div>
-      <div class="repo-preview" id="repoPreview">
-        <div class="repo-preview-name" id="previewName"></div>
-        <div class="repo-preview-desc" id="previewDesc"></div>
-        <div class="repo-preview-component" id="previewComponent"></div>
+  <!-- Header -->
+  <div class="ph-header">
+    <div class="ph-brand">
+      <div class="ph-brand-logo">
+        <img src="/private_hacs_icons/private_hacs/brand/icon.png" alt="Private HACS" onerror="this.outerHTML='🔒'">
+      </div>
+      <div class="ph-brand-title">
+        <span>Private HACS</span>
+        <span class="ph-ver-pill" id="verPill">v2.0.0</span>
       </div>
     </div>
-    <div class="modal-field">
-      <label>기본 브랜치 <span style="color:#98989f">(선택, 기본값: main)</span></label>
-      <input id="addBranch" placeholder="main" value="main" autocomplete="off">
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeAddModal()">취소</button>
-      <button class="btn btn-primary" onclick="submitAddRepo()" id="addSubmitBtn" disabled>추가</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="readmeModal">
-  <div class="modal">
-    <h2 id="readmeTitle">저장소 정보</h2>
-    <div class="readme-content" id="readmeContent">
-      <div class="loading"><div class="spinner"></div><div>README 불러오는 중...</div></div>
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeReadmeModal()">닫기</button>
+    <div class="ph-header-actions">
+      <button class="btn btn-ghost btn-sm" id="langBtn" onclick="toggleLang()" title="Language">한/EN</button>
+      <button class="btn btn-ghost btn-sm" id="guideHeaderBtn" onclick="toggleGuide(true)" title="Guide">❓</button>
+      <button class="btn btn-ghost btn-sm" id="settingsBtn" onclick="openSettingsModal()">⚙️ <span data-i18n="settings">설정</span></button>
+      <button class="btn btn-ghost btn-sm" id="refreshBtn" onclick="refreshAll()">🔄 <span data-i18n="refresh">새로고침</span></button>
+      <button class="btn btn-primary btn-sm" onclick="openAddModal()">＋ <span data-i18n="add_repo">저장소 추가</span></button>
     </div>
   </div>
-</div>
 
-<div class="confirm-backdrop" id="confirmBackdrop">
-  <div class="confirm-box">
-    <h3 id="confirmTitle">확인</h3>
-    <p id="confirmMsg"></p>
-    <div class="confirm-actions">
-      <button class="btn btn-ghost" onclick="closeConfirm()">취소</button>
-      <button class="btn btn-danger" id="confirmOkBtn">확인</button>
+  <div class="ph-main">
+
+    <!-- Pending Restart Banner -->
+    <div class="restart-banner" id="restartBanner">
+      <div class="restart-banner-text">
+        <span>🔁</span>
+        <span id="restartBannerMsg"></span>
+      </div>
+      <button class="btn btn-warning btn-sm" onclick="confirmRestartHA()" data-i18n="restart_ha">Home Assistant 재시작</button>
+    </div>
+
+    <!-- Collapsible Guide / Onboarding Card -->
+    <div class="guide-card" id="guideCard">
+      <div class="guide-header" onclick="toggleGuide()">
+        <div class="guide-header-left">
+          <span>🧭</span>
+          <span class="guide-title" data-i18n="guide_title">Private HACS 안내 — 어떤 앱이고, HACS와 무엇이 다른가요?</span>
+          <span class="guide-sub" id="guideCollapsedHint" data-i18n="guide_hint">(한 번 읽고 접어두실 수 있어요)</span>
+        </div>
+        <span class="guide-toggle" id="guideToggleLabel">접기 ▲</span>
+      </div>
+      <div class="guide-body">
+        <div class="guide-tabs">
+          <button class="guide-tab active" onclick="setGuideTab('about', this)" data-i18n="gtab_about">💡 이 앱의 목적</button>
+          <button class="guide-tab" onclick="setGuideTab('diff', this)" data-i18n="gtab_diff">⚖️ HACS 마켓플레이스와 차이점</button>
+          <button class="guide-tab" onclick="setGuideTab('howto', this)" data-i18n="gtab_howto">🚀 3단계 사용 방법</button>
+        </div>
+
+        <div class="guide-panel active" id="gpanel-about">
+          <div class="guide-grid">
+            <div class="guide-mini">
+              <h4 data-i18n="about_1_t">🔒 비공개 저장소 전용 매니저</h4>
+              <p data-i18n="about_1_d">GitHub의 <b>Private(비공개)</b> 저장소에 올려둔 나만의 Home Assistant 커스텀 통합을 HACS처럼 클릭 몇 번으로 설치·업데이트·삭제합니다.</p>
+            </div>
+            <div class="guide-mini">
+              <h4 data-i18n="about_2_t">🔄 자동 버전·커밋 추적</h4>
+              <p data-i18n="about_2_d">GitHub Release → Tag → Branch 커밋 순으로 최신 버전을 자동 감지하고, HA 기본 <code>update.*</code> 엔티티와 연동되어 업데이트 알림을 받을 수 있습니다.</p>
+            </div>
+            <div class="guide-mini">
+              <h4 data-i18n="about_3_t">🛡️ 안전한 로컬 운영</h4>
+              <p data-i18n="about_3_d">GitHub PAT 토큰은 내 Home Assistant 내부에만 저장되며, 특정 버전 선택 설치·롤백과 JSON 백업/복원까지 지원합니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-panel" id="gpanel-diff">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="cmp_col_item">비교 항목</th>
+                <th data-i18n="cmp_col_hacs">일반 HACS 마켓플레이스</th>
+                <th data-i18n="cmp_col_ph">Private HACS (이 앱)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="cmp_r1_k">저장소 공개 여부</td>
+                <td data-i18n="cmp_r1_h">공개(Public) 저장소만 지원</td>
+                <td data-i18n="cmp_r1_p"><b>비공개(Private)</b> + 공개 저장소 모두 지원</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r2_k">주요 목적</td>
+                <td data-i18n="cmp_r2_h">전 세계 커뮤니티 통합 검색·설치</td>
+                <td data-i18n="cmp_r2_p">개인·가족·사내 전용 비공개 통합 관리</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r3_k">인증 방식</td>
+                <td data-i18n="cmp_r3_h">GitHub OAuth (공개 조회)</td>
+                <td data-i18n="cmp_r3_p">GitHub PAT (<code>repo</code> 또는 <code>Contents: Read-only</code>)</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r4_k">릴리즈 없는 저장소</td>
+                <td data-i18n="cmp_r4_h">릴리즈/태그 위주</td>
+                <td data-i18n="cmp_r4_p">브랜치 커밋 SHA &amp; <code>manifest.json</code> 변경까지 자동 감지</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="guide-panel" id="gpanel-howto">
+          <div class="guide-grid">
+            <div class="guide-mini">
+              <h4 data-i18n="how_1_t">1️⃣ GitHub PAT 등록</h4>
+              <p data-i18n="how_1_d">우측 상단 <b>⚙️ 설정</b>에서 GitHub Personal Access Token을 입력하고 연결 상태를 확인합니다. (Fine-grained 토큰의 <code>Contents: Read-only</code> 권장)</p>
+            </div>
+            <div class="guide-mini">
+              <h4 data-i18n="how_2_t">2️⃣ 저장소 추가</h4>
+              <p data-i18n="how_2_d"><b>＋ 저장소 추가</b>를 누르고 <b>내 비공개 저장소 자동 검색</b>으로 원클릭 등록하거나, <code>owner/repo</code> 주소를 직접 입력합니다.</p>
+            </div>
+            <div class="guide-mini">
+              <h4 data-i18n="how_3_t">3️⃣ 설치 &amp; HA 재시작</h4>
+              <p data-i18n="how_3_d">카드의 <b>설치 / 업데이트</b> 버튼을 누른 뒤 상단 배너의 <b>Home Assistant 재시작</b>을 누르면 <code>custom_components/</code>에 즉시 적용됩니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-footer">
+          <span data-i18n="guide_footer_tip">언제든지 상단의 ❓ 버튼이나 이 바를 눌러 다시 펼쳐볼 수 있습니다.</span>
+          <button class="btn btn-ghost btn-xs" onclick="toggleGuide(false)" data-i18n="guide_fold_btn">읽었어요 · 접어두기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row" id="statsRow" style="display:none">
+      <div class="stat-card">
+        <div>
+          <div class="stat-label" data-i18n="stat_total">전체 저장소</div>
+          <div class="stat-value accent" id="statTotal">0</div>
+        </div>
+        <span>📦</span>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label" data-i18n="stat_installed">설치됨</div>
+          <div class="stat-value success" id="statInstalled">0</div>
+        </div>
+        <span>✅</span>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label" data-i18n="stat_updates">업데이트 가능</div>
+          <div class="stat-value warning" id="statUpdates">0</div>
+        </div>
+        <span>⬆️</span>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label" data-i18n="stat_token">GitHub 연결</div>
+          <div class="stat-value" id="statToken" style="font-size:15px">—</div>
+        </div>
+        <span id="statTokenIcon">🔑</span>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar" id="toolbar" style="display:none">
+      <div class="toolbar-left">
+        <input class="search-input" type="text" id="searchInput" oninput="renderRepos()" placeholder="저장소 이름 또는 component_id 검색...">
+        <div class="tab-group">
+          <button class="tab-btn active" onclick="setTab('all', this)" data-i18n="tab_all">전체</button>
+          <button class="tab-btn" onclick="setTab('installed', this)" data-i18n="tab_installed">설치됨</button>
+          <button class="tab-btn" onclick="setTab('updates', this)" data-i18n="tab_updates">업데이트</button>
+          <button class="tab-btn" onclick="setTab('not_installed', this)" data-i18n="tab_not_installed">미설치</button>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <button class="btn btn-warning btn-sm" id="updateAllBtn" style="display:none" onclick="updateAllRepos()">⚡ <span id="updateAllLabel">모두 업데이트</span></button>
+        <button class="btn btn-ghost btn-sm" id="layoutBtn" onclick="toggleLayout()" title="Layout">☰</button>
+      </div>
+    </div>
+
+    <!-- Repo List -->
+    <div class="repo-list" id="repoList">
+      <div class="empty-box"><div class="spinner"></div><div data-i18n="loading">저장소 정보를 불러오는 중...</div></div>
     </div>
   </div>
-</div>
 
-<div class="toast-container" id="toastContainer"></div>
+  <!-- Add Repository Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 data-i18n="add_modal_title">저장소 추가</h2>
+        <button class="modal-close" onclick="closeAddModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button class="modal-tab active" id="addTabDiscover" onclick="switchAddTab('discover')" data-i18n="add_tab_discover">🔍 내 비공개 저장소 자동 검색</button>
+          <button class="modal-tab" id="addTabManual" onclick="switchAddTab('manual')" data-i18n="add_tab_manual">✏️ 직접 입력</button>
+        </div>
+
+        <div id="addPanelDiscover">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+            <span class="field-hint" style="margin:0" data-i18n="discover_hint">PAT로 접근 가능한 비공개 저장소 중 custom_components/가 포함된 항목을 찾습니다.</span>
+            <button class="btn btn-ghost btn-xs" onclick="runDiscover(true)" data-i18n="rescan">다시 스캔</button>
+          </div>
+          <div id="discoverList"></div>
+        </div>
+
+        <div id="addPanelManual" style="display:none">
+          <div class="field">
+            <label data-i18n="manual_repo_label">GitHub 저장소 *</label>
+            <input type="text" id="addRepo" placeholder="owner/repo-name 또는 https://github.com/owner/repo" autocomplete="off" oninput="handleRepoInput(event)">
+            <div class="field-hint" data-i18n="manual_repo_hint">전체 URL 또는 owner/repo-name 형식 모두 지원</div>
+          </div>
+          <div id="repoPreview" class="token-card" style="display:none">
+            <div class="discover-name" id="previewName"></div>
+            <div class="discover-desc" id="previewDesc"></div>
+            <div class="discover-cid" id="previewComponent"></div>
+          </div>
+          <div class="field">
+            <label data-i18n="manual_branch_label">기본 브랜치 (선택)</label>
+            <input type="text" id="addBranch" placeholder="main" value="main" autocomplete="off">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" id="addManualFooter" style="display:none">
+        <button class="btn btn-ghost btn-sm" onclick="closeAddModal()" data-i18n="cancel">취소</button>
+        <button class="btn btn-primary btn-sm" id="addSubmitBtn" onclick="submitAddRepo()" disabled data-i18n="add">추가</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>⚙️ <span data-i18n="settings_title">Private HACS 구성 설정</span></h2>
+        <button class="modal-close" onclick="closeSettingsModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="section-title" data-i18n="sec_github">GitHub 인증 및 API 상태</div>
+        <div class="token-card" id="tokenStatusBox">
+          <div data-i18n="checking_token">토큰 상태 확인 중...</div>
+        </div>
+        <div class="field">
+          <label data-i18n="pat_label">새 GitHub Personal Access Token (변경할 때만 입력)</label>
+          <input type="password" id="setToken" placeholder="ghp_... 또는 github_pat_..." autocomplete="new-password">
+          <div class="field-hint" data-i18n="pat_hint">비워두면 기존에 저장된 토큰이 그대로 유지됩니다.</div>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="setClearToken">
+          <span data-i18n="clear_token_label">저장된 토큰 삭제 (공개 저장소 전용 모드로 전환)</span>
+        </label>
+
+        <div class="section-title" data-i18n="sec_updates">업데이트 확인 정책</div>
+        <div class="field">
+          <label data-i18n="interval_label">자동 업데이트 확인 주기</label>
+          <select id="setInterval">
+            <option value="1">1시간마다 / Every 1 hour</option>
+            <option value="6">6시간마다 (기본) / Every 6 hours</option>
+            <option value="12">12시간마다 / Every 12 hours</option>
+            <option value="24">24시간마다 / Every 24 hours</option>
+            <option value="0">수동 확인만 / Manual only</option>
+          </select>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="setPrereleases">
+          <span data-i18n="pre_label">Pre-release (베타 릴리즈) 포함</span>
+        </label>
+
+        <div class="section-title" data-i18n="sec_ui">화면 디자인 및 개인화</div>
+        <div class="field">
+          <label data-i18n="theme_label">테마</label>
+          <select id="setTheme" onchange="applyThemePref(this.value)">
+            <option value="auto">Home Assistant 시스템 연동 (자동)</option>
+            <option value="dark">Slate Dark</option>
+            <option value="light">Clean Light</option>
+            <option value="midnight">Midnight Indigo</option>
+            <option value="forest">Forest Teal</option>
+          </select>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="setShowGuide" onchange="toggleGuide(this.checked)">
+          <span data-i18n="show_guide_label">상단 안내 카드 펼치기</span>
+        </label>
+
+        <div class="section-title" data-i18n="sec_backup">저장소 목록 백업 / 복원</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" onclick="exportRepos()" data-i18n="export_btn">📤 JSON 내보내기</button>
+          <button class="btn btn-ghost btn-sm" onclick="triggerImportRepos()" data-i18n="import_btn">📥 JSON 가져오기</button>
+          <input type="file" id="importFileInput" accept="application/json" style="display:none" onchange="handleImportFile(event)">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-sm" onclick="closeSettingsModal()" data-i18n="close">닫기</button>
+        <button class="btn btn-primary btn-sm" id="saveSettingsBtn" onclick="saveSettings()" data-i18n="save">설정 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Version Picker / Release Notes Modal -->
+  <div class="modal-backdrop" id="versionsModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="versionsTitle">버전 선택 / 롤백</h2>
+        <button class="modal-close" onclick="closeVersionsModal()">✕</button>
+      </div>
+      <div class="modal-body" id="versionsBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-sm" onclick="closeVersionsModal()" data-i18n="close">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- README Modal -->
+  <div class="modal-backdrop" id="readmeModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="readmeTitle">README</h2>
+        <button class="modal-close" onclick="closeReadmeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="readmeContent"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-sm" onclick="closeReadmeModal()" data-i18n="close">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal-backdrop" id="confirmModal" style="z-index:650">
+    <div class="modal" style="max-width:400px">
+      <div class="modal-header">
+        <h2 id="confirmTitle">확인</h2>
+        <button class="modal-close" onclick="closeConfirm()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMsg" style="font-size:13.5px;color:var(--text-2);white-space:pre-line;line-height:1.6"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-sm" onclick="closeConfirm()" data-i18n="cancel">취소</button>
+        <button class="btn btn-primary btn-sm" id="confirmOkBtn" data-i18n="confirm">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+</div>
 
 <script>
-var repos = [];
-var activeTab = 'all';
-var busyComponents = new Set();
-var _pendingRepoInfo = null;
-var _repoLookupTimer = null;
-var $el = function(id) { 
-  return window.__privateHacsPanel ? window.__privateHacsPanel.querySelector('#' + id) : document.getElementById(id); 
-};
+(function() {
+  const LS_PREFS = 'private_hacs.v2.prefs';
+  let state = { repos: [], settings: {}, pending_restart_ids: [], version: '2.0.0' };
+  let activeTab = 'all';
+  let busySet = new Set();
+  let pendingRepoInfo = null;
+  let lookupTimer = null;
+  let discoverCache = null;
 
-async function getToken() {
-  if (typeof window.__privateHacsGetToken === 'function') {
-    return window.__privateHacsGetToken();
-  }
-  return Promise.reject(new Error('패널이 올바르게 로드되지 않았습니다.'));
-}
+  const I18N = {
+    ko: {
+      settings: '설정', refresh: '새로고침', add_repo: '저장소 추가', restart_ha: 'Home Assistant 재시작',
+      guide_title: 'Private HACS 안내 — 어떤 앱이고, HACS와 무엇이 다른가요?',
+      guide_hint: '(한 번 읽고 접어두실 수 있어요)',
+      guide_fold: '접기 ▲', guide_expand: '펼치기 ▼',
+      gtab_about: '💡 이 앱의 목적', gtab_diff: '⚖️ HACS 마켓플레이스와 차이점', gtab_howto: '🚀 3단계 사용 방법',
+      about_1_t: '🔒 비공개 저장소 전용 매니저',
+      about_1_d: 'GitHub의 <b>Private(비공개)</b> 저장소에 올려둔 나만의 Home Assistant 커스텀 통합을 HACS처럼 클릭 몇 번으로 설치·업데이트·삭제합니다.',
+      about_2_t: '🔄 자동 버전·커밋 추적',
+      about_2_d: 'GitHub Release → Tag → Branch 커밋 순으로 최신 버전을 자동 감지하고, HA 기본 <code>update.*</code> 엔티티와 연동되어 업데이트 알림을 받을 수 있습니다.',
+      about_3_t: '🛡️ 안전한 로컬 운영',
+      about_3_d: 'GitHub PAT 토큰은 내 Home Assistant 내부에만 저장되며, 특정 버전 선택 설치·롤백과 JSON 백업/복원까지 지원합니다.',
+      cmp_col_item: '비교 항목', cmp_col_hacs: '일반 HACS 마켓플레이스', cmp_col_ph: 'Private HACS (이 앱)',
+      cmp_r1_k: '저장소 공개 여부', cmp_r1_h: '공개(Public) 저장소만 지원', cmp_r1_p: '<b>비공개(Private)</b> + 공개 저장소 모두 지원',
+      cmp_r2_k: '주요 목적', cmp_r2_h: '전 세계 커뮤니티 통합 검색·설치', cmp_r2_p: '개인·가족·사내 전용 비공개 통합 관리',
+      cmp_r3_k: '인증 방식', cmp_r3_h: 'GitHub OAuth (공개 조회)', cmp_r3_p: 'GitHub PAT (<code>repo</code> 또는 <code>Contents: Read-only</code>)',
+      cmp_r4_k: '릴리즈 없는 저장소', cmp_r4_h: '릴리즈/태그 위주', cmp_r4_p: '브랜치 커밋 SHA &amp; <code>manifest.json</code> 변경까지 자동 감지',
+      how_1_t: '1️⃣ GitHub PAT 등록', how_1_d: '우측 상단 <b>⚙️ 설정</b>에서 GitHub Personal Access Token을 입력하고 연결 상태를 확인합니다. (Fine-grained <code>Contents: Read-only</code> 권장)',
+      how_2_t: '2️⃣ 저장소 추가', how_2_d: '<b>＋ 저장소 추가</b>를 누르고 <b>내 비공개 저장소 자동 검색</b>으로 원클릭 등록하거나, <code>owner/repo</code> 주소를 직접 입력합니다.',
+      how_3_t: '3️⃣ 설치 &amp; HA 재시작', how_3_d: '카드의 <b>설치 / 업데이트</b> 버튼을 누른 뒤 상단 배너의 <b>Home Assistant 재시작</b>을 누르면 <code>custom_components/</code>에 즉시 적용됩니다.',
+      guide_footer_tip: '언제든지 상단의 ❓ 버튼이나 이 바를 눌러 다시 펼쳐볼 수 있습니다.',
+      guide_fold_btn: '읽었어요 · 접어두기',
+      stat_total: '전체 저장소', stat_installed: '설치됨', stat_updates: '업데이트 가능', stat_token: 'GitHub 연결',
+      tab_all: '전체', tab_installed: '설치됨', tab_updates: '업데이트', tab_not_installed: '미설치',
+      search_ph: '저장소 이름 또는 component_id 검색...',
+      loading: '저장소 정보를 불러오는 중...',
+      add_modal_title: '저장소 추가', add_tab_discover: '🔍 내 비공개 저장소 자동 검색', add_tab_manual: '✏️ 직접 입력',
+      discover_hint: 'PAT로 접근 가능한 비공개 저장소 중 custom_components/가 포함된 항목을 찾습니다.', rescan: '다시 스캔',
+      manual_repo_label: 'GitHub 저장소 *', manual_repo_hint: '전체 URL 또는 owner/repo-name 형식 모두 지원',
+      manual_branch_label: '기본 브랜치 (선택)', cancel: '취소', add: '추가', close: '닫기', save: '설정 저장', confirm: '확인',
+      settings_title: 'Private HACS 구성 설정', sec_github: 'GitHub 인증 및 API 상태',
+      checking_token: '토큰 상태 확인 중...', pat_label: '새 GitHub Personal Access Token (변경할 때만 입력)',
+      pat_hint: '비워두면 기존에 저장된 토큰이 그대로 유지됩니다.', clear_token_label: '저장된 토큰 삭제 (공개 저장소 전용 모드로 전환)',
+      sec_updates: '업데이트 확인 정책', interval_label: '자동 업데이트 확인 주기', pre_label: 'Pre-release (베타 릴리즈) 포함',
+      sec_ui: '화면 디자인 및 개인화', theme_label: '테마', show_guide_label: '상단 안내 카드 펼치기',
+      sec_backup: '저장소 목록 백업 / 복원', export_btn: '📤 JSON 내보내기', import_btn: '📥 JSON 가져오기',
+      status_latest: '✓ 최신', status_update: '⬆ 업데이트 가능', status_not_installed: '미설치', status_restart: '🔁 재시작 대기',
+      btn_install: '⬇ 설치', btn_update: '⬆ 업데이트', btn_reinstall: '🔄 재설치', btn_versions: '📜 버전',
+      btn_uninstall: '삭제', btn_unregister: '등록 해제', btn_busy: '⏳ 처리 중...',
+      token_connected: 'PAT 연결됨', token_public: '공개 전용',
+      empty_repos: '등록된 저장소가 없습니다.<br>우측 상단 <b>＋ 저장소 추가</b> 버튼으로 비공개 저장소를 자동 검색하거나 추가하세요.',
+      empty_search: '조건에 맞는 저장소가 없습니다.',
+      restart_msg: '개의 컴포넌트가 변경되었습니다. 적용하려면 Home Assistant를 재시작하세요.',
+      update_all: '모두 업데이트',
+    },
+    en: {
+      settings: 'Settings', refresh: 'Refresh', add_repo: 'Add Repo', restart_ha: 'Restart Home Assistant',
+      guide_title: 'About Private HACS — What is it & how does it differ from HACS?',
+      guide_hint: '(Read once and fold away anytime)',
+      guide_fold: 'Collapse ▲', guide_expand: 'Expand ▼',
+      gtab_about: '💡 Purpose', gtab_diff: '⚖️ vs HACS Marketplace', gtab_howto: '🚀 3-Step Guide',
+      about_1_t: '🔒 Private Repository Manager',
+      about_1_d: 'Install, update, and remove your own <b>Private</b> GitHub custom integrations directly inside Home Assistant — just like HACS.',
+      about_2_t: '🔄 Auto Release & Commit Tracking',
+      about_2_d: 'Automatically tracks GitHub Releases → Tags → Branch commits and integrates natively with Home Assistant <code>update.*</code> entities.',
+      about_3_t: '🛡️ Local & Safe Control',
+      about_3_d: 'Your GitHub PAT stays securely inside your HA instance. Includes version rollback, release notes preview, and JSON backup/restore.',
+      cmp_col_item: 'Feature', cmp_col_hacs: 'Standard HACS Marketplace', cmp_col_ph: 'Private HACS (This App)',
+      cmp_r1_k: 'Repo Visibility', cmp_r1_h: 'Public repositories only', cmp_r1_p: '<b>Private</b> + Public repositories',
+      cmp_r2_k: 'Primary Use', cmp_r2_h: 'Discover & install public community integrations', cmp_r2_p: 'Manage personal, family, or internal private integrations',
+      cmp_r3_k: 'Authentication', cmp_r3_h: 'GitHub OAuth (public access)', cmp_r3_p: 'GitHub PAT (<code>repo</code> or <code>Contents: Read-only</code>)',
+      cmp_r4_k: 'No-Release Repos', cmp_r4_h: 'Release / tag focused', cmp_r4_p: 'Tracks branch commit SHA &amp; <code>manifest.json</code> changes',
+      how_1_t: '1️⃣ Configure GitHub PAT', how_1_d: 'Open <b>⚙️ Settings</b> in the top-right to add your GitHub PAT and check API status (Fine-grained <code>Contents: Read-only</code> recommended).',
+      how_2_t: '2️⃣ Add Repositories', how_2_d: 'Click <b>＋ Add Repo</b> to auto-discover your private HA repos with 1 click, or enter <code>owner/repo</code> manually.',
+      how_3_t: '3️⃣ Install &amp; Restart HA', how_3_d: 'Click <b>Install / Update</b> on any card, then use the top banner to restart Home Assistant so changes take effect.',
+      guide_footer_tip: 'You can reopen this guide anytime via the ❓ button or by clicking this bar.',
+      guide_fold_btn: 'Got it · Collapse',
+      stat_total: 'Total Repos', stat_installed: 'Installed', stat_updates: 'Updates', stat_token: 'GitHub Auth',
+      tab_all: 'All', tab_installed: 'Installed', tab_updates: 'Updates', tab_not_installed: 'Not Installed',
+      search_ph: 'Search by name or component_id...',
+      loading: 'Loading repositories...',
+      add_modal_title: 'Add Repository', add_tab_discover: '🔍 Auto-Discover Private Repos', add_tab_manual: '✏️ Manual Input',
+      discover_hint: 'Scans private repositories accessible by your PAT that contain custom_components/.', rescan: 'Rescan',
+      manual_repo_label: 'GitHub Repository *', manual_repo_hint: 'Supports full GitHub URL or owner/repo-name',
+      manual_branch_label: 'Default Branch (optional)', cancel: 'Cancel', add: 'Add', close: 'Close', save: 'Save Settings', confirm: 'Confirm',
+      settings_title: 'Private HACS Settings', sec_github: 'GitHub Authentication & API',
+      checking_token: 'Checking token status...', pat_label: 'New GitHub Personal Access Token (optional)',
+      pat_hint: 'Leave blank to keep your existing stored token.', clear_token_label: 'Remove stored token (switch to public-only mode)',
+      sec_updates: 'Update Check Policy', interval_label: 'Automatic Check Interval', pre_label: 'Include pre-releases (beta)',
+      sec_ui: 'Appearance & Personalization', theme_label: 'Theme', show_guide_label: 'Expand onboarding guide card',
+      sec_backup: 'Repository Backup / Restore', export_btn: '📤 Export JSON', import_btn: '📥 Import JSON',
+      status_latest: '✓ Up to date', status_update: '⬆ Update available', status_not_installed: 'Not installed', status_restart: '🔁 Restart pending',
+      btn_install: '⬇ Install', btn_update: '⬆ Update', btn_reinstall: '🔄 Reinstall', btn_versions: '📜 Versions',
+      btn_uninstall: 'Remove', btn_unregister: 'Unregister', btn_busy: '⏳ Working...',
+      token_connected: 'PAT Active', token_public: 'Public Only',
+      empty_repos: 'No repositories registered yet.<br>Click <b>＋ Add Repo</b> to auto-discover your private repos or add one manually.',
+      empty_search: 'No repositories match your filter.',
+      restart_msg: ' component(s) changed. Restart Home Assistant to apply.',
+      update_all: 'Update All',
+    }
+  };
 
-var ws = null;
-var msgId = 1;
-var pending = {};
-
-async function connectWS() {
-  const token = await getToken();
-  return new Promise((resolve, reject) => {
-    const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-    ws = new WebSocket(proto + '://' + location.host + '/api/websocket');
-    ws.onmessage = (e) => {
-      const msg = JSON.parse(e.data);
-      if (msg.type === 'auth_required') {
-        ws.send(JSON.stringify({ type: 'auth', access_token: token }));
-      } else if (msg.type === 'auth_ok') {
-        resolve();
-      } else if (msg.type === 'auth_invalid') {
-        reject(new Error('HA 인증 실패'));
-      } else if (msg.id && pending[msg.id]) {
-        pending[msg.id](msg);
-        delete pending[msg.id];
-      }
-    };
-    ws.onerror = () => reject(new Error('WebSocket 연결 오류'));
-  });
-}
-
-function wsSend(msg) {
-  return new Promise((resolve) => {
-    const id = msgId++;
-    pending[id] = resolve;
-    ws.send(JSON.stringify(Object.assign({}, msg, { id: id })));
-  });
-}
-
-async function callService(domain, service, data) {
-  return wsSend({ type: 'call_service', domain: domain, service: service, service_data: data });
-}
-
-var UID_PREFIX = 'private_hacs_';
-
-async function fetchRepos() {
-  const results = await Promise.all([
-    wsSend({ type: 'get_states' }),
-    wsSend({ type: 'config/entity_registry/list' }),
-  ]);
-  const states = results[0].result || [];
-  const reg = results[1].result || [];
-
-  const entityToInfo = {};
-  reg
-    .filter(function(e) { return e.platform === 'private_hacs'; })
-    .forEach(function(e) { 
-        let compId = e.unique_id;
-        if (compId && compId.indexOf('private_hacs_') === 0) {
-            compId = compId.substring('private_hacs_'.length);
-        } else if (compId && compId.indexOf(UID_PREFIX) === 0) {
-            compId = compId.substring(UID_PREFIX.length);
-        } else if (compId && compId.indexOf('repo_') === 0) {
-            compId = compId.substring('repo_'.length);
-        }
-        entityToInfo[e.entity_id] = compId;
-    });
-
-  return states
-    .filter(function(s) { return s.entity_id.indexOf('update.') === 0 && entityToInfo[s.entity_id]; })
-    .map(function(s) {
-      const a = s.attributes;
-      const componentId = entityToInfo[s.entity_id];
-      const installed = a.installed_version || null;
-      const latest = a.latest_version || null;
-      const hasUpdate = s.state === 'on';
-      
-      const rawName = a.friendly_name || s.entity_id;
-      let cleanName = rawName.replace(/ update$/i, '');
-      if (cleanName.indexOf('Private HACS ') === 0) {
-          cleanName = cleanName.substring('Private HACS '.length);
-      }
-
-      let repoUrl = '';
-      if (a.release_url) {
-        const match = a.release_url.match(/github\.com\/([^\/]+\/[^\/]+)/);
-        if (match) repoUrl = match[1].replace(/\/(tree|releases|commits).*$/, '');
-      }
-      
+  function loadPrefs() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_PREFS) || '{}');
+      const haLang = (window.__privateHacsHass && window.__privateHacsHass.language) || navigator.language || 'ko';
       return {
-        entity_id: s.entity_id,
-        component_id: componentId,
-        name: cleanName,
-        repo_url: repoUrl,
-        installed_version: installed,
-        latest_version: latest,
-        release_url: a.release_url || null,
-        has_update: hasUpdate,
-        is_installed: !!installed,
-        version_source: a.version_source || (installed ? 'store' : 'none'),
-        latest_type: a.latest_type || null,
-        // ⭐ 백엔드 속성에서 아이콘 존재 여부 추출
-        has_icon: a.has_icon || false,
+        lang: raw.lang || (haLang.toLowerCase().startsWith('ko') ? 'ko' : 'en'),
+        theme: raw.theme || 'auto',
+        layout: raw.layout || 'card',
+        guideCollapsed: typeof raw.guideCollapsed === 'boolean' ? raw.guideCollapsed : false,
       };
+    } catch (_) {
+      return { lang: 'ko', theme: 'auto', layout: 'card', guideCollapsed: false };
+    }
+  }
+  let prefs = loadPrefs();
+  function savePrefs() { try { localStorage.setItem(LS_PREFS, JSON.stringify(prefs)); } catch (_) {} }
+
+  function $el(id) {
+    return window.__privateHacsPanel ? window.__privateHacsPanel.querySelector('#' + id) : document.getElementById(id);
+  }
+  function $all(sel) {
+    return (window.__privateHacsPanel || document).querySelectorAll(sel);
+  }
+  function t(key) { return (I18N[prefs.lang] && I18N[prefs.lang][key]) || I18N.ko[key] || key; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  /* Built-in lightweight XSS-safe Markdown renderer (zero CDN dependency) */
+  function renderMarkdown(md) {
+    const src = String(md || '');
+    const codeBlocks = [];
+    let text = src.replace(/```(\w*)\n([\s\S]*?)```/g, function(_, lang, code) {
+      const idx = codeBlocks.length;
+      codeBlocks.push('<pre><code>' + esc(code.trimEnd()) + '</code></pre>');
+      return '@@CODEBLOCK_' + idx + '@@';
     });
-}
-
-async function loadData() {
-  try {
-    repos = await fetchRepos();
-  } catch (err) {
-    toast('데이터 로드 실패: ' + err.message, 'error', 8000);
-    $el('repoGrid').innerHTML =
-      '<div class="empty"><div class="empty-icon">⚠️</div><p>데이터를 불러오지 못했습니다.<br>' + err.message + '</p></div>';
-    return;
-  }
-  $el('stats').style.display = 'grid';
-  $el('filterBar').style.display = 'flex';
-  renderAll();
-}
-
-function renderAll() { updateStats(); renderRepos(); }
-
-function updateStats() {
-  $el('statTotal').textContent = repos.length;
-  $el('statInstalled').textContent = repos.filter(function(r) { return r.is_installed; }).length;
-  $el('statUpdates').textContent = repos.filter(function(r) { return r.has_update; }).length;
-}
-
-function setTab(tab, btn) {
-  activeTab = tab;
-  (window.__privateHacsPanel || document).querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
-  btn.classList.add('active');
-  renderRepos();
-}
-
-function filteredRepos() {
-  const q = ($el('searchInput') ? $el('searchInput').value : '').toLowerCase();
-  return repos.filter(function(r) {
-    const matchQ = !q || r.name.toLowerCase().indexOf(q) >= 0 || r.component_id.indexOf(q) >= 0;
-    const matchTab =
-      activeTab === 'installed' ? r.is_installed :
-      activeTab === 'updates' ? r.has_update :
-      activeTab === 'not_installed' ? !r.is_installed : true;
-    return matchQ && matchTab;
-  });
-}
-
-function renderRepos() {
-  const list = filteredRepos();
-  const grid = $el('repoGrid');
-  if (list.length === 0) {
-    grid.innerHTML = repos.length === 0
-      ? '<div class="empty"><div class="empty-icon">📦</div><p>등록된 저장소가 없습니다.<br>우상단 <b>＋ 저장소 추가</b> 버튼으로 추가하세요.</p></div>'
-      : '<div class="empty"><div class="empty-icon">🔍</div><p>검색 결과가 없습니다.</p></div>';
-    return;
-  }
-  grid.innerHTML = list.map(repoCardHTML).join('');
-}
-
-function repoCardHTML(r) {
-  const busy = busyComponents.has(r.component_id);
-  const cardClass = r.has_update ? 'repo-card has-update' : 'repo-card';
-
-  const statusBadge = r.is_installed
-    ? (r.has_update ? '<span class="badge badge-update">⬆ 업데이트 가능</span>' : '<span class="badge badge-installed">✓ 최신</span>')
-    : '<span class="badge badge-not-installed">미설치</span>';
-
-  const sourceBadge = r.version_source === 'manifest'
-    ? '<span class="badge badge-manifest" title="manifest.json에서 자동 감지됨">📄 자동 감지</span>' : '';
-
-  const installedBadge = r.installed_version
-    ? '<span class="badge badge-version">설치: ' + esc(r.installed_version) + '</span>' : '';
-  const latestBadge = r.has_update && r.latest_version
-    ? '<span class="badge badge-version">최신: ' + esc(r.latest_version) + '</span>' : '';
-
-  const linkLabel = r.latest_type === 'branch' ? '커밋 로그 ↗' : '릴리즈 노트 ↗';
-  const releaseLink = r.release_url
-    ? '<a href="' + esc(r.release_url) + '" target="_blank" style="font-size:11px;color:var(--primary);text-decoration:none">' + linkLabel + '</a>' : '';
-
-  // ⭐ 아이콘 렌더링 로직
-  const iconContent = r.has_icon 
-    ? '<img src="/private_hacs_icons/' + r.component_id + '/brand/icon.png" onerror="this.outerHTML=\'🧩\'">'
-    : '🧩';
-
-  let actions = '';
-  if (busy) {
-    actions = '<button class="btn btn-primary btn-sm" disabled>⏳ 처리 중...</button>';
-  } else if (!r.is_installed) {
-    actions = [
-      '<button class="btn btn-success btn-sm" onclick="install(\'' + esc(r.component_id) + '\',\'' + esc(r.name) + '\')">⬇ 설치</button>',
-      '<button class="btn btn-danger btn-sm" onclick="removeRepo(\'' + esc(r.component_id) + '\',\'' + esc(r.name) + '\')">등록 해제</button>',
-    ].join('');
-  } else if (r.has_update) {
-    actions = [
-      '<button class="btn btn-warning btn-sm" onclick="install(\'' + esc(r.component_id) + '\',\'' + esc(r.name) + '\')">⬆ 업데이트</button>',
-      '<button class="btn btn-danger btn-sm" onclick="uninstall(\'' + esc(r.component_id) + '\',\'' + esc(r.name) + '\')">컴포넌트 삭제</button>',
-      '<button class="btn btn-ghost btn-sm" onclick="removeRepo(\'' + esc(r.component_id) + '\',\'' + esc(r.name) + '\')">등록 해제</button>',
-    ].join('');
-  } else {
-    actions = [
-      '<button class="btn btn-ghost btn-sm" onclick="install(\'' + esc(r.component_id) + '\',\'' + esc(r.name) + '\')">🔄 재설치</button>',
-      '<button class="btn btn-danger btn-sm" onclick="uninstall(\'' + esc(r.component_id) + '\',\'' + esc(r.name) + '\')">컴포넌트 삭제</button>',
-      '<button class="btn btn-ghost btn-sm" onclick="removeRepo(\'' + esc(r.component_id) + '\',\'' + esc(r.name) + '\')">등록 해제</button>',
-    ].join('');
-  }
-
-  const clickHandler = r.repo_url ? 'onclick="openReadmeModal(\'' + esc(r.repo_url) + '\', \'' + esc(r.name) + '\')"' : '';
-
-  return '<div class="' + cardClass + '" id="card-' + r.component_id + '">'
-    + '<div class="repo-icon" ' + clickHandler + '>' + iconContent + '</div>'
-    + '<div class="repo-info">'
-    + '<div class="repo-name" title="README 보기" ' + clickHandler + '>' + esc(r.name) + '</div>'
-    + '<div class="repo-meta" style="margin-top:6px;">' + statusBadge + sourceBadge + installedBadge + latestBadge + releaseLink + '</div>'
-    + '</div>'
-    + '<div class="repo-actions">' + actions + '</div>'
-    + '</div>';
-}
-
-function esc(s) {
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-async function install(componentId, name) {
-  busyComponents.add(componentId); renderRepos();
-  toast(name + ' 설치/업데이트 중...', 'info');
-  try {
-    await callService('private_hacs', 'install', { component_id: componentId });
-    toast(name + ' 설치 완료! HA를 재시작해야 적용됩니다.', 'success', 6000);
-    repos = await fetchRepos(); renderAll();
-  } catch (err) {
-    toast('설치 실패: ' + err.message, 'error', 6000);
-  } finally {
-    busyComponents.delete(componentId); renderRepos();
-  }
-}
-
-async function uninstall(componentId, name) {
-  showConfirm('컴포넌트 삭제',
-    name + ' 컴포넌트를 삭제하시겠습니까?\n\n저장소 등록은 유지됩니다.\n삭제 후 HA를 재시작해야 완전히 제거됩니다.',
-    async function() {
-      busyComponents.add(componentId); renderRepos();
-      toast(name + ' 컴포넌트 삭제 중...', 'info');
-      try {
-        await callService('private_hacs', 'uninstall', { component_id: componentId });
-        toast(name + ' 삭제 완료. HA를 재시작하세요.', 'success', 6000);
-        repos = await fetchRepos(); renderAll();
-      } catch (err) {
-        toast('삭제 실패: ' + err.message, 'error', 6000);
-      } finally {
-        busyComponents.delete(componentId); renderRepos();
+    const lines = text.split(/\r?\n/);
+    const out = [];
+    let inList = false;
+    for (let i = 0; i < lines.length; i++) {
+      let line = lines[i];
+      if (/^@@CODEBLOCK_\d+@@$/.test(line.trim())) {
+        if (inList) { out.push('</ul>'); inList = false; }
+        out.push(line.trim());
+        continue;
       }
-    });
-}
-
-async function removeRepo(componentId, name) {
-  showConfirm('저장소 등록 해제',
-    name + '을(를) Private HACS에서 제거하시겠습니까?\n\n설치된 파일은 자동으로 삭제되지 않습니다.\n나중에 다시 등록하면 기존 설치 정보가 복원됩니다.',
-    async function() {
-      toast(name + ' 등록 해제 중...', 'info');
-      try {
-        await callService('private_hacs', 'remove_repo', { component_id: componentId });
-        toast(name + ' 등록 해제 완료.', 'success');
-        repos = repos.filter(function(r) { return r.component_id !== componentId; });
-        renderAll();
-      } catch (err) {
-        toast('등록 해제 실패: ' + err.message, 'error', 6000);
+      if (/^###\s+/.test(line)) { if (inList) { out.push('</ul>'); inList = false; } out.push('<h3>' + inlineMd(line.replace(/^###\s+/, '')) + '</h3>'); continue; }
+      if (/^##\s+/.test(line)) { if (inList) { out.push('</ul>'); inList = false; } out.push('<h2>' + inlineMd(line.replace(/^##\s+/, '')) + '</h2>'); continue; }
+      if (/^#\s+/.test(line)) { if (inList) { out.push('</ul>'); inList = false; } out.push('<h1>' + inlineMd(line.replace(/^#\s+/, '')) + '</h1>'); continue; }
+      if (/^>\s?/.test(line)) { if (inList) { out.push('</ul>'); inList = false; } out.push('<blockquote>' + inlineMd(line.replace(/^>\s?/, '')) + '</blockquote>'); continue; }
+      if (/^\s*[-*+]\s+/.test(line)) {
+        if (!inList) { out.push('<ul>'); inList = true; }
+        out.push('<li>' + inlineMd(line.replace(/^\s*[-*+]\s+/, '')) + '</li>');
+        continue;
       }
-    });
-}
-
-async function refreshAll() {
-  const btn = $el('refreshBtn');
-  btn.disabled = true; btn.textContent = '⏳ 새로고침 중...';
-  toast('버전 정보 새로고침 중...', 'info');
-  try {
-    await callService('private_hacs', 'refresh', {});
-    await new Promise(function(r) { setTimeout(r, 2000); });
-    repos = await fetchRepos(); renderAll();
-    toast('새로고침 완료', 'success');
-  } catch (err) {
-    toast('새로고침 실패: ' + err.message, 'error');
-  } finally {
-    btn.disabled = false; btn.textContent = '🔄 새로고침';
+      if (inList) { out.push('</ul>'); inList = false; }
+      if (!line.trim()) { continue; }
+      if (/^---+$/.test(line.trim())) { out.push('<hr style="border:none;border-top:1px solid var(--border);margin:14px 0">'); continue; }
+      out.push('<p>' + inlineMd(line) + '</p>');
+    }
+    if (inList) out.push('</ul>');
+    let html = out.join('\n');
+    html = html.replace(/@@CODEBLOCK_(\d+)@@/g, function(_, idx) { return codeBlocks[Number(idx)] || ''; });
+    return html;
   }
-}
+  function inlineMd(s) {
+    let h = esc(s);
+    h = h.replace(/`([^`]+)`/g, '<code>$1</code>');
+    h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    h = h.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    return h;
+  }
 
-async function openReadmeModal(repoUrl, name) {
-  $el('readmeTitle').textContent = name;
-  $el('readmeContent').innerHTML = '<div class="loading"><div class="spinner"></div><div>README 불러오는 중...</div></div>';
-  $el('readmeModal').classList.add('open');
-
-  try {
-    const res = await wsSend({
-      type: 'call_service',
-      domain: 'private_hacs',
-      service: 'get_readme',
-      service_data: { repo: repoUrl },
-      return_response: true,
+  /* Theme & I18N */
+  function resolveTheme(pref) {
+    if (pref !== 'auto') return pref;
+    const hass = window.__privateHacsHass;
+    if (hass && hass.themes && typeof hass.themes.darkMode === 'boolean') {
+      return hass.themes.darkMode ? 'dark' : 'light';
+    }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  function applyTheme() {
+    const root = $el('phRoot');
+    if (root) root.setAttribute('data-theme', resolveTheme(prefs.theme));
+    const sel = $el('setTheme');
+    if (sel) sel.value = prefs.theme;
+  }
+  function applyI18n() {
+    $all('[data-i18n]').forEach(function(el) {
+      const key = el.getAttribute('data-i18n');
+      const val = t(key);
+      if (val.indexOf('<') >= 0) el.innerHTML = val;
+      else el.textContent = val;
     });
-
-    if (res.error) throw new Error(res.error.message || '조회 실패');
-    
-    const info = (res.result && res.result.response) || res.response || res.result || {};
-    const content = info.content || "README 내용이 없습니다.";
-    
-    if (window.marked && typeof marked.parse === 'function') {
-        marked.setOptions({ gfm: true, breaks: true });
-        $el('readmeContent').innerHTML = '<div class="markdown-body">' + marked.parse(content) + '</div>';
+    const si = $el('searchInput');
+    if (si) si.placeholder = t('search_ph');
+    const lb = $el('langBtn');
+    if (lb) lb.textContent = prefs.lang === 'ko' ? 'EN' : '한글';
+    applyGuideState();
+  }
+  function applyGuideState() {
+    const card = $el('guideCard');
+    const lbl = $el('guideToggleLabel');
+    const chk = $el('setShowGuide');
+    if (!card) return;
+    if (prefs.guideCollapsed) {
+      card.classList.add('collapsed');
+      if (lbl) lbl.textContent = t('guide_expand');
+      if (chk) chk.checked = false;
     } else {
-        $el('readmeContent').innerHTML = '<pre style="white-space: pre-wrap;">' + esc(content) + '</pre>';
+      card.classList.remove('collapsed');
+      if (lbl) lbl.textContent = t('guide_fold');
+      if (chk) chk.checked = true;
+    }
+  }
+  function applyLayout() {
+    const list = $el('repoList');
+    const btn = $el('layoutBtn');
+    if (list) list.classList.toggle('compact', prefs.layout === 'compact');
+    if (btn) btn.textContent = prefs.layout === 'compact' ? '▦' : '☰';
+  }
+
+  window.toggleLang = function() {
+    prefs.lang = prefs.lang === 'ko' ? 'en' : 'ko';
+    savePrefs();
+    applyI18n();
+    renderAll();
+  };
+  window.applyThemePref = function(val) {
+    prefs.theme = val;
+    savePrefs();
+    applyTheme();
+  };
+  window.toggleGuide = function(forceExpand) {
+    if (typeof forceExpand === 'boolean') prefs.guideCollapsed = !forceExpand;
+    else prefs.guideCollapsed = !prefs.guideCollapsed;
+    savePrefs();
+    applyGuideState();
+  };
+  window.setGuideTab = function(tab, btn) {
+    $all('.guide-tab').forEach(function(b) { b.classList.remove('active'); });
+    $all('.guide-panel').forEach(function(p) { p.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+    const panel = $el('gpanel-' + tab);
+    if (panel) panel.classList.add('active');
+  };
+  window.toggleLayout = function() {
+    prefs.layout = prefs.layout === 'compact' ? 'card' : 'compact';
+    savePrefs();
+    applyLayout();
+  };
+  window.__privateHacsOnHassUpdate = function() {
+    if (prefs.theme === 'auto') applyTheme();
+  };
+
+  /* WebSocket transport */
+  let ws = null;
+  let msgId = 1;
+  let pending = {};
+
+  async function ensureWS() {
+    if (ws && ws.readyState === WebSocket.OPEN) return;
+    const token = await window.__privateHacsGetToken();
+    return new Promise(function(resolve, reject) {
+      const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+      ws = new WebSocket(proto + '://' + location.host + '/api/websocket');
+      ws.onmessage = function(e) {
+        const msg = JSON.parse(e.data);
+        if (msg.type === 'auth_required') {
+          ws.send(JSON.stringify({ type: 'auth', access_token: token }));
+        } else if (msg.type === 'auth_ok') {
+          resolve();
+        } else if (msg.type === 'auth_invalid') {
+          reject(new Error('HA authentication failed'));
+        } else if (msg.id && pending[msg.id]) {
+          const cb = pending[msg.id];
+          delete pending[msg.id];
+          cb(msg);
+        }
+      };
+      ws.onerror = function() { reject(new Error('WebSocket connection error')); };
+      ws.onclose = function() { ws = null; };
+    });
+  }
+
+  async function wsCall(payload) {
+    await ensureWS();
+    return new Promise(function(resolve, reject) {
+      const id = msgId++;
+      pending[id] = function(msg) {
+        if (msg.success === false && msg.error) {
+          reject(new Error(msg.error.message || msg.error.code || 'Request failed'));
+        } else {
+          resolve(msg.result);
+        }
+      };
+      ws.send(JSON.stringify(Object.assign({}, payload, { id: id })));
+    });
+  }
+
+  async function callService(domain, service, data, returnResponse) {
+    const payload = { type: 'call_service', domain: domain, service: service, service_data: data || {} };
+    if (returnResponse) payload.return_response = true;
+    return wsCall(payload);
+  }
+
+  /* Data loading & rendering */
+  async function loadData() {
+    try {
+      state = await wsCall({ type: 'private_hacs/get_state' });
+      const vp = $el('verPill');
+      if (vp && state.version) vp.textContent = 'v' + state.version;
+      $el('statsRow').style.display = 'grid';
+      $el('toolbar').style.display = 'flex';
+      renderAll();
+    } catch (err) {
+      toast('Load failed: ' + err.message, 'error', 7000);
+      $el('repoList').innerHTML = '<div class="empty-box"><div class="empty-icon">⚠️</div><p>' + esc(err.message) + '</p></div>';
+    }
+  }
+
+  function renderAll() {
+    renderRestartBanner();
+    renderStats();
+    renderRepos();
+  }
+
+  function renderRestartBanner() {
+    const ids = state.pending_restart_ids || [];
+    const banner = $el('restartBanner');
+    if (ids.length > 0) {
+      banner.classList.add('visible');
+      $el('restartBannerMsg').innerHTML = '<strong>' + ids.length + '</strong>' + t('restart_msg');
+    } else {
+      banner.classList.remove('visible');
+    }
+  }
+
+  function renderStats() {
+    const repos = state.repos || [];
+    const updates = repos.filter(function(r) { return r.has_update; }).length;
+    $el('statTotal').textContent = repos.length;
+    $el('statInstalled').textContent = repos.filter(function(r) { return r.is_installed; }).length;
+    $el('statUpdates').textContent = updates;
+    const tokOk = state.settings && state.settings.token_configured;
+    $el('statToken').textContent = tokOk ? t('token_connected') : t('token_public');
+    $el('statToken').style.color = tokOk ? 'var(--success)' : 'var(--text-2)';
+    $el('statTokenIcon').textContent = tokOk ? '🔐' : '🌐';
+
+    const uBtn = $el('updateAllBtn');
+    if (updates > 0) {
+      uBtn.style.display = 'inline-flex';
+      $el('updateAllLabel').textContent = t('update_all') + ' (' + updates + ')';
+    } else {
+      uBtn.style.display = 'none';
+    }
+  }
+
+  window.setTab = function(tab, btn) {
+    activeTab = tab;
+    $all('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+    renderRepos();
+  };
+
+  window.renderRepos = function() {
+    const repos = state.repos || [];
+    const q = ($el('searchInput') ? $el('searchInput').value : '').trim().toLowerCase();
+    const list = repos.filter(function(r) {
+      const mq = !q || r.name.toLowerCase().includes(q) || r.component_id.toLowerCase().includes(q) || r.repo.toLowerCase().includes(q);
+      const mt = activeTab === 'installed' ? r.is_installed
+        : activeTab === 'updates' ? r.has_update
+        : activeTab === 'not_installed' ? !r.is_installed : true;
+      return mq && mt;
+    });
+    const box = $el('repoList');
+    if (list.length === 0) {
+      box.innerHTML = '<div class="empty-box"><div class="empty-icon">' + (repos.length === 0 ? '📦' : '🔍') + '</div><p>' + (repos.length === 0 ? t('empty_repos') : t('empty_search')) + '</p></div>';
+      return;
+    }
+    box.innerHTML = list.map(renderRepoCard).join('');
+  };
+
+  function renderRepoCard(r) {
+    const busy = busySet.has(r.component_id);
+    const cls = 'repo-card' + (r.has_update ? ' has-update' : '') + (r.pending_restart ? ' pending-restart' : '');
+    const statusBadge = r.is_installed
+      ? (r.has_update ? '<span class="badge badge-update">' + t('status_update') + '</span>' : '<span class="badge badge-installed">' + t('status_latest') + '</span>')
+      : '<span class="badge badge-muted">' + t('status_not_installed') + '</span>';
+    const restartBadge = r.pending_restart ? '<span class="badge badge-restart">' + t('status_restart') + '</span>' : '';
+    const instBadge = r.installed_version ? '<span class="badge badge-mono">' + esc(r.installed_version) + '</span>' : '';
+    const latestBadge = (r.has_update && r.latest_version) ? '<span class="badge badge-mono" style="border-color:var(--warning);color:var(--warning)">→ ' + esc(r.latest_version) + '</span>' : '';
+    const preBadge = r.prerelease ? '<span class="badge badge-restart">beta</span>' : '';
+    const iconHtml = r.has_icon
+      ? '<img src="/private_hacs_icons/' + esc(r.component_id) + '/brand/icon.png" onerror="this.outerHTML=\'🧩\'">'
+      : '🧩';
+
+    let actions = '';
+    if (busy) {
+      actions = '<button class="btn btn-primary btn-sm" disabled>' + t('btn_busy') + '</button>';
+    } else if (!r.is_installed) {
+      actions = '<button class="btn btn-success btn-sm" onclick="installRepo(\'' + esc(r.component_id) + '\',\'' + esc(r.name) + '\')">' + t('btn_install') + '</button>'
+        + '<button class="btn btn-ghost btn-sm" onclick="openVersionsModal(\'' + esc(r.component_id) + '\')">' + t('btn_versions') + '</button>'
+        + '<button class="btn btn-danger-ghost btn-sm" onclick="removeRepo(\'' + esc(r.component_id) + '\',\'' + esc(r.name) + '\')">' + t('btn_unregister') + '</button>';
+    } else if (r.has_update) {
+      actions = '<button class="btn btn-warning btn-sm" onclick="installRepo(\'' + esc(r.component_id) + '\',\'' + esc(r.name) + '\')">' + t('btn_update') + '</button>'
+        + '<button class="btn btn-ghost btn-sm" onclick="openVersionsModal(\'' + esc(r.component_id) + '\')">' + t('btn_versions') + '</button>'
+        + '<button class="btn btn-danger-ghost btn-sm" onclick="uninstallRepo(\'' + esc(r.component_id) + '\',\'' + esc(r.name) + '\')">' + t('btn_uninstall') + '</button>'
+        + '<button class="btn btn-ghost btn-sm" onclick="removeRepo(\'' + esc(r.component_id) + '\',\'' + esc(r.name) + '\')">' + t('btn_unregister') + '</button>';
+    } else {
+      actions = '<button class="btn btn-ghost btn-sm" onclick="openVersionsModal(\'' + esc(r.component_id) + '\')">' + t('btn_versions') + '</button>'
+        + '<button class="btn btn-ghost btn-sm" onclick="installRepo(\'' + esc(r.component_id) + '\',\'' + esc(r.name) + '\')">' + t('btn_reinstall') + '</button>'
+        + '<button class="btn btn-danger-ghost btn-sm" onclick="uninstallRepo(\'' + esc(r.component_id) + '\',\'' + esc(r.name) + '\')">' + t('btn_uninstall') + '</button>'
+        + '<button class="btn btn-ghost btn-sm" onclick="removeRepo(\'' + esc(r.component_id) + '\',\'' + esc(r.name) + '\')">' + t('btn_unregister') + '</button>';
     }
 
-  } catch (err) {
-    $el('readmeContent').innerHTML = '<div class="empty"><div class="empty-icon">⚠️</div><p>README를 불러오지 못했습니다.<br>' + err.message + '</p></div>';
+    const relLink = r.release_url
+      ? '<a class="badge-link" href="' + esc(r.release_url) + '" target="_blank" rel="noopener">GitHub ↗</a>'
+      : '';
+
+    return '<div class="' + cls + '">'
+      + '<div class="repo-icon" onclick="openReadmeModal(\'' + esc(r.repo) + '\',\'' + esc(r.name) + '\',\'' + esc(r.branch) + '\')">' + iconHtml + '</div>'
+      + '<div class="repo-info">'
+      +   '<div class="repo-title-row">'
+      +     '<span class="repo-name" onclick="openReadmeModal(\'' + esc(r.repo) + '\',\'' + esc(r.name) + '\',\'' + esc(r.branch) + '\')">' + esc(r.name) + '</span>'
+      +     '<span class="repo-slug">' + esc(r.repo) + '</span>'
+      +   '</div>'
+      +   '<div class="repo-meta">' + statusBadge + restartBadge + instBadge + latestBadge + preBadge + relLink + '</div>'
+      + '</div>'
+      + '<div class="repo-actions">' + actions + '</div>'
+      + '</div>';
   }
-}
 
-function closeReadmeModal() {
-  $el('readmeModal').classList.remove('open');
-}
+  /* Actions */
+  window.installRepo = async function(cid, name, version) {
+    busySet.add(cid); renderRepos();
+    toast(name + (version ? ' (' + version + ')' : '') + ' ...', 'info');
+    try {
+      await wsCall({ type: 'private_hacs/install_version', component_id: cid, version: version || '' });
+      toast(name + ' ✅', 'success', 5000);
+      await loadData();
+    } catch (err) {
+      toast(err.message, 'error', 6000);
+    } finally {
+      busySet.delete(cid); renderRepos();
+    }
+  };
 
-function _parseRepoInput(val) {
-  val = val.trim();
-  const urlMatch = val.match(/github\.com\/([a-zA-Z0-9_\-]+\/[a-zA-Z0-9_\-\.]+)/);
-  if (urlMatch) return urlMatch[1].replace(/\.git$/, '');
-  if (/^[a-zA-Z0-9_\-]+\/[a-zA-Z0-9_\-\.]+$/.test(val)) return val;
-  return null;
-}
+  window.updateAllRepos = async function() {
+    const btn = $el('updateAllBtn');
+    btn.disabled = true;
+    toast(t('update_all') + '...', 'info');
+    try {
+      const res = await wsCall({ type: 'private_hacs/update_all' });
+      const okCount = (res.updated || []).length;
+      const failCount = (res.failed || []).length;
+      toast('✅ ' + okCount + (failCount ? ' / ❌ ' + failCount : ''), failCount ? 'warning' : 'success', 6000);
+      await loadData();
+    } catch (err) {
+      toast(err.message, 'error', 6000);
+    } finally {
+      btn.disabled = false;
+    }
+  };
 
-function openAddModal() {
-  _pendingRepoInfo = null;
-  $el('addRepo').value = '';
-  $el('addBranch').value = 'main';
-  $el('repoPreview').classList.remove('visible');
-  $el('addSubmitBtn').disabled = true;
-  $el('addModal').classList.add('open');
-  setTimeout(function() { var el = $el('addRepo'); if (el) el.focus(); }, 50);
-}
+  window.uninstallRepo = function(cid, name) {
+    showConfirm(t('btn_uninstall'), name + ' (' + cid + ')\n\n' + (prefs.lang === 'ko'
+      ? '컴포넌트 파일을 삭제하시겠습니까?\n저장소 등록은 유지되며, HA 재시작 후 완전히 제거됩니다.'
+      : 'Remove component files? Repository registration is preserved; restart HA to complete removal.'),
+      async function() {
+        busySet.add(cid); renderRepos();
+        try {
+          await callService('private_hacs', 'uninstall', { component_id: cid });
+          toast(name + ' ✅', 'success');
+          await loadData();
+        } catch (err) {
+          toast(err.message, 'error', 6000);
+        } finally {
+          busySet.delete(cid); renderRepos();
+        }
+      });
+  };
 
-function closeAddModal() {
-  $el('addModal').classList.remove('open');
-  _pendingRepoInfo = null;
-}
+  window.removeRepo = function(cid, name) {
+    showConfirm(t('btn_unregister'), name + ' (' + cid + ')\n\n' + (prefs.lang === 'ko'
+      ? 'Private HACS 목록에서 등록 해제하시겠습니까?\n설치된 파일은 삭제되지 않습니다.'
+      : 'Unregister from Private HACS? Installed files are kept.'),
+      async function() {
+        try {
+          await callService('private_hacs', 'remove_repo', { component_id: cid });
+          toast(name + ' ✅', 'success');
+          await loadData();
+        } catch (err) {
+          toast(err.message, 'error', 6000);
+        }
+      });
+  };
 
-function handleRepoInput(e) {
-  const repo = _parseRepoInput(e.target.value);
-  $el('repoPreview').classList.remove('visible');
-  $el('addSubmitBtn').disabled = true;
-  _pendingRepoInfo = null;
-  clearTimeout(_repoLookupTimer);
-  if (!repo) return;
-  _repoLookupTimer = setTimeout(function() { lookupRepo(repo); }, 800);
-}
+  window.refreshAll = async function() {
+    const btn = $el('refreshBtn');
+    btn.disabled = true;
+    toast(t('refresh') + '...', 'info');
+    try {
+      await callService('private_hacs', 'refresh', {});
+      await new Promise(function(r) { setTimeout(r, 1200); });
+      await loadData();
+      toast(t('refresh') + ' ✅', 'success');
+    } catch (err) {
+      toast(err.message, 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  };
 
-async function lookupRepo(repo) {
-  $el('repoPreview').classList.add('visible');
-  $el('previewName').textContent = '조회 중...';
-  $el('previewDesc').textContent = '';
-  $el('previewComponent').textContent = '';
-  $el('addSubmitBtn').disabled = true;
-  _pendingRepoInfo = null;
+  window.confirmRestartHA = function() {
+    showConfirm(t('restart_ha'), prefs.lang === 'ko'
+      ? '지금 Home Assistant를 재시작하시겠습니까?'
+      : 'Restart Home Assistant now?',
+      async function() {
+        try {
+          await callService('homeassistant', 'restart', {});
+          toast(prefs.lang === 'ko' ? 'Home Assistant 재시작 요청을 보냈습니다.' : 'Restart requested.', 'warning', 8000);
+        } catch (err) {
+          toast(err.message, 'error', 6000);
+        }
+      });
+  };
 
-  try {
-    const res = await wsSend({
-      type: 'call_service',
-      domain: 'private_hacs',
-      service: 'get_repo_info',
-      service_data: { repo: repo },
-      return_response: true,
-    });
+  /* Add Modal (Discover + Manual) */
+  window.openAddModal = function() {
+    pendingRepoInfo = null;
+    $el('addRepo').value = '';
+    $el('addBranch').value = 'main';
+    $el('repoPreview').style.display = 'none';
+    $el('addSubmitBtn').disabled = true;
+    $el('addModal').classList.add('open');
+    if (state.settings && state.settings.token_configured) {
+      switchAddTab('discover');
+    } else {
+      switchAddTab('manual');
+    }
+  };
+  window.closeAddModal = function() { $el('addModal').classList.remove('open'); };
 
-    if (res.error) throw new Error(res.error.message || '조회 실패');
+  window.switchAddTab = function(tab) {
+    $el('addTabDiscover').classList.toggle('active', tab === 'discover');
+    $el('addTabManual').classList.toggle('active', tab === 'manual');
+    $el('addPanelDiscover').style.display = tab === 'discover' ? 'block' : 'none';
+    $el('addPanelManual').style.display = tab === 'manual' ? 'block' : 'none';
+    $el('addManualFooter').style.display = tab === 'manual' ? 'flex' : 'none';
+    if (tab === 'discover') runDiscover(false);
+    else setTimeout(function() { const el = $el('addRepo'); if (el) el.focus(); }, 50);
+  };
 
-    const info = (res.result && res.result.response) || res.response || {};
-    const componentIds = info.component_ids || [];
-    const componentId = componentIds.length >= 1
-      ? componentIds[0]
-      : repo.split('/')[1].replace(/-/g, '_').toLowerCase();
+  window.runDiscover = async function(force) {
+    const box = $el('discoverList');
+    if (!force && discoverCache) { renderDiscoverList(discoverCache); return; }
+    box.innerHTML = '<div style="text-align:center;padding:24px"><div class="spinner"></div><div class="field-hint">' + (prefs.lang === 'ko' ? 'GitHub 비공개 저장소 스캔 중...' : 'Scanning private GitHub repos...') + '</div></div>';
+    try {
+      const res = await wsCall({ type: 'private_hacs/discover_repos' });
+      discoverCache = res.repos || [];
+      renderDiscoverList(discoverCache);
+    } catch (err) {
+      box.innerHTML = '<div class="token-card" style="color:var(--warning)">⚠️ ' + esc(err.message) + '</div>';
+    }
+  };
 
-    _pendingRepoInfo = {
-      repo: repo,
-      name: info.name || repo.split('/')[1],
-      component_id: componentId,
-      branch: info.default_branch || 'main',
-    };
+  function renderDiscoverList(list) {
+    const box = $el('discoverList');
+    if (!list.length) {
+      box.innerHTML = '<div class="token-card" style="text-align:center;color:var(--text-2)">' + (prefs.lang === 'ko'
+        ? 'custom_components/ 폴더가 포함된 비공개 저장소를 찾지 못했습니다.'
+        : 'No private repositories containing custom_components/ were found.') + '</div>';
+      return;
+    }
+    box.innerHTML = list.map(function(item) {
+      const cid = item.component_ids[0];
+      const action = item.already_registered
+        ? '<span class="badge badge-installed">✓ ' + (prefs.lang === 'ko' ? '등록됨' : 'Added') + '</span>'
+        : '<button class="btn btn-primary btn-xs" onclick="quickAddDiscovered(\'' + esc(item.repo) + '\',\'' + esc(item.name) + '\',\'' + esc(cid) + '\',\'' + esc(item.default_branch) + '\', this)">＋ ' + t('add') + '</button>';
+      return '<div class="discover-item">'
+        + '<div class="discover-item-info">'
+        +   '<div class="discover-name">🔒 ' + esc(item.repo) + '</div>'
+        +   (item.description ? '<div class="discover-desc">' + esc(item.description) + '</div>' : '')
+        +   '<div class="discover-cid">component_id: ' + esc(item.component_ids.join(', ')) + ' · ' + esc(item.default_branch) + '</div>'
+        + '</div>'
+        + '<div>' + action + '</div>'
+        + '</div>';
+    }).join('');
+  }
 
-    $el('previewName').textContent = info.full_name || repo;
-    $el('previewDesc').textContent = info.description || '';
-    $el('previewComponent').textContent = componentIds.length > 1
-      ? 'component_id: ' + componentId + ' (' + componentIds.join(', ') + ' 중 첫 번째)'
-      : 'component_id: ' + componentId;
-    $el('addSubmitBtn').disabled = false;
+  window.quickAddDiscovered = async function(repo, name, cid, branch, btn) {
+    btn.disabled = true; btn.textContent = '...';
+    try {
+      await callService('private_hacs', 'add_repo', { repo: repo, name: name, component_id: cid, branch: branch });
+      toast(name + ' ✅', 'success');
+      discoverCache = null;
+      await loadData();
+      runDiscover(true);
+    } catch (err) {
+      toast(err.message, 'error', 6000);
+      btn.disabled = false; btn.textContent = '＋ ' + t('add');
+    }
+  };
 
-  } catch (err) {
-    $el('previewName').textContent = '조회 실패: ' + err.message;
+  function parseRepoInput(val) {
+    val = val.trim();
+    const m = val.match(/github\.com\/([a-zA-Z0-9_\-]+\/[a-zA-Z0-9_\-\.]+)/);
+    if (m) return m[1].replace(/\.git$/, '');
+    if (/^[a-zA-Z0-9_\-]+\/[a-zA-Z0-9_\-\.]+$/.test(val)) return val;
+    return null;
+  }
+
+  window.handleRepoInput = function(e) {
+    const repo = parseRepoInput(e.target.value);
+    $el('repoPreview').style.display = 'none';
+    $el('addSubmitBtn').disabled = true;
+    pendingRepoInfo = null;
+    clearTimeout(lookupTimer);
+    if (!repo) return;
+    lookupTimer = setTimeout(function() { lookupRepo(repo); }, 700);
+  };
+
+  async function lookupRepo(repo) {
+    $el('repoPreview').style.display = 'block';
+    $el('previewName').textContent = '...';
     $el('previewDesc').textContent = '';
     $el('previewComponent').textContent = '';
-  }
-}
-
-async function submitAddRepo() {
-  if (!_pendingRepoInfo) {
-    toast('저장소 주소를 입력하고 잠시 기다려주세요.', 'warning'); return;
-  }
-
-  const branch = ($el('addBranch').value || '').trim() || _pendingRepoInfo.branch;
-  const repo = _pendingRepoInfo.repo;
-  const name = _pendingRepoInfo.name;
-  const component_id = _pendingRepoInfo.component_id;
-
-  const btn = $el('addSubmitBtn');
-  btn.disabled = true; btn.textContent = '추가 중...';
-  try {
-    await callService('private_hacs', 'add_repo', {
-      repo: repo, name: name, component_id: component_id, branch: branch,
-    });
-    closeAddModal();
-    toast(name + ' 저장소가 추가됐습니다. 버전 정보를 가져오는 중...', 'success', 5000);
-    await new Promise(function(r) { setTimeout(r, 3000); });
-    repos = await fetchRepos(); renderAll();
-  } catch (err) {
-    toast('저장소 추가 실패: ' + err.message, 'error', 6000);
-    btn.disabled = false; btn.textContent = '추가';
-  }
-}
-
-function showConfirm(title, msg, cb) {
-  $el('confirmTitle').textContent = title;
-  $el('confirmMsg').textContent = msg;
-  $el('confirmOkBtn').onclick = function() { closeConfirm(); cb(); };
-  $el('confirmBackdrop').classList.add('open');
-}
-function closeConfirm() { $el('confirmBackdrop').classList.remove('open'); }
-
-function toast(msg, type, duration) {
-  type = type || 'info';
-  duration = duration || 3500;
-  const icons = { success: '✅', error: '❌', info: 'ℹ️', warning: '⚠️' };
-  const el = document.createElement('div');
-  el.className = 'toast ' + type;
-  el.innerHTML = '<span>' + (icons[type] || '') + '</span><span>' + msg + '</span>';
-  $el('toastContainer').appendChild(el);
-  setTimeout(function() { el.remove(); }, duration);
-}
-
-if (!window._privateHacsKeydown) {
-  window._privateHacsKeydown = true;
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-      if (typeof closeAddModal === 'function') closeAddModal();
-      if (typeof closeReadmeModal === 'function') closeReadmeModal();
-      if (typeof closeConfirm === 'function') closeConfirm();
+    try {
+      const res = await callService('private_hacs', 'get_repo_info', { repo: repo }, true);
+      const info = (res && res.response) || res || {};
+      const cids = info.component_ids || [];
+      const cid = cids.length ? cids[0] : repo.split('/')[1].replace(/-/g, '_').toLowerCase();
+      pendingRepoInfo = { repo: repo, name: info.name || repo.split('/')[1], component_id: cid, branch: info.default_branch || 'main' };
+      $el('previewName').textContent = (info.private ? '🔒 ' : '🌐 ') + (info.full_name || repo);
+      $el('previewDesc').textContent = info.description || '';
+      $el('previewComponent').textContent = 'component_id: ' + cid + ' · branch: ' + pendingRepoInfo.branch;
+      $el('addBranch').value = pendingRepoInfo.branch;
+      $el('addSubmitBtn').disabled = false;
+    } catch (err) {
+      $el('previewName').textContent = '⚠️ ' + err.message;
     }
-  });
-}
-
-(async function() {
-  try {
-    await connectWS();
-    await loadData();
-  } catch (err) {
-    $el('repoGrid').innerHTML =
-      '<div class="empty"><div class="empty-icon">🔌</div>'
-      + '<p>' + err.message + '<br>'
-      + '<button class="btn btn-primary btn-sm" style="margin-top:12px" onclick="location.reload()">새로고침</button></p></div>';
   }
+
+  window.submitAddRepo = async function() {
+    if (!pendingRepoInfo) return;
+    const btn = $el('addSubmitBtn');
+    btn.disabled = true;
+    try {
+      await callService('private_hacs', 'add_repo', {
+        repo: pendingRepoInfo.repo,
+        name: pendingRepoInfo.name,
+        component_id: pendingRepoInfo.component_id,
+        branch: ($el('addBranch').value || '').trim() || pendingRepoInfo.branch,
+      });
+      closeAddModal();
+      discoverCache = null;
+      toast(pendingRepoInfo.name + ' ✅', 'success');
+      await loadData();
+    } catch (err) {
+      toast(err.message, 'error', 6000);
+      btn.disabled = false;
+    }
+  };
+
+  /* Settings Modal */
+  window.openSettingsModal = async function() {
+    $el('setToken').value = '';
+    $el('setClearToken').checked = false;
+    $el('setInterval').value = String((state.settings && state.settings.scan_interval_hours != null) ? state.settings.scan_interval_hours : 6);
+    $el('setPrereleases').checked = !!(state.settings && state.settings.include_prereleases);
+    $el('setTheme').value = prefs.theme;
+    $el('setShowGuide').checked = !prefs.guideCollapsed;
+    $el('tokenStatusBox').innerHTML = t('checking_token');
+    $el('settingsModal').classList.add('open');
+
+    try {
+      const ts = await wsCall({ type: 'private_hacs/get_token_status' });
+      renderTokenStatus(ts);
+    } catch (err) {
+      $el('tokenStatusBox').innerHTML = '<span style="color:var(--danger)">⚠️ ' + esc(err.message) + '</span>';
+    }
+  };
+  window.closeSettingsModal = function() { $el('settingsModal').classList.remove('open'); };
+
+  function renderTokenStatus(ts) {
+    const badge = !ts.configured
+      ? '<span class="badge badge-muted">🌐 ' + t('token_public') + '</span>'
+      : (ts.valid
+        ? '<span class="badge badge-installed">✓ ' + esc(ts.login ? '@' + ts.login : 'Valid') + '</span>'
+        : '<span class="badge" style="background:var(--danger-soft);color:var(--danger)">✕ Invalid PAT</span>');
+    const rem = ts.rate_limit_remaining;
+    const lim = ts.rate_limit_limit;
+    let rateHtml = '';
+    if (rem != null && lim) {
+      const pct = Math.max(0, Math.min(100, Math.round((rem / lim) * 100)));
+      rateHtml = '<div style="margin-top:8px;font-size:11.5px;color:var(--text-2);display:flex;justify-content:space-between">'
+        + '<span>GitHub API Rate Limit</span><span style="font-family:monospace">' + rem + ' / ' + lim + '</span></div>'
+        + '<div class="rate-bar"><div class="rate-bar-fill" style="width:' + pct + '%"></div></div>';
+    }
+    const scopes = (ts.scopes && ts.scopes.length) ? '<div style="margin-top:6px;font-size:11.5px;color:var(--text-3)">Scopes: <code>' + esc(ts.scopes.join(', ')) + '</code></div>' : '';
+    $el('tokenStatusBox').innerHTML = '<div class="token-card-row"><strong>GitHub Status</strong>' + badge + '</div>' + scopes + rateHtml;
+  }
+
+  window.saveSettings = async function() {
+    const btn = $el('saveSettingsBtn');
+    btn.disabled = true;
+    try {
+      const res = await wsCall({
+        type: 'private_hacs/save_settings',
+        github_token: ($el('setToken').value || '').trim(),
+        clear_token: $el('setClearToken').checked,
+        scan_interval_hours: Number($el('setInterval').value),
+        include_prereleases: $el('setPrereleases').checked,
+      });
+      discoverCache = null;
+      if (res.token_status) renderTokenStatus(res.token_status);
+      $el('setToken').value = '';
+      $el('setClearToken').checked = false;
+      toast(t('save') + ' ✅', 'success');
+      await loadData();
+    } catch (err) {
+      toast(err.message, 'error', 6000);
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  /* Export / Import JSON */
+  window.exportRepos = async function() {
+    try {
+      const data = await wsCall({ type: 'private_hacs/export_repos' });
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'private-hacs-repos.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast('private-hacs-repos.json ✅', 'success');
+    } catch (err) {
+      toast(err.message, 'error');
+    }
+  };
+  window.triggerImportRepos = function() {
+    const inp = $el('importFileInput');
+    if (inp) { inp.value = ''; inp.click(); }
+  };
+  window.handleImportFile = async function(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const list = Array.isArray(parsed) ? parsed : (parsed.repositories || []);
+      const res = await wsCall({ type: 'private_hacs/import_repos', repositories: list });
+      toast('Added: ' + (res.added || []).length + ' / Skipped: ' + (res.skipped || []).length, 'success', 5000);
+      await loadData();
+    } catch (err) {
+      toast('Import failed: ' + err.message, 'error', 6000);
+    }
+  };
+
+  /* Versions & Rollback Modal */
+  window.openVersionsModal = async function(cid) {
+    const repoObj = (state.repos || []).find(function(r) { return r.component_id === cid; });
+    $el('versionsTitle').textContent = '📜 ' + (repoObj ? repoObj.name : cid);
+    $el('versionsBody').innerHTML = '<div style="text-align:center;padding:30px"><div class="spinner"></div></div>';
+    $el('versionsModal').classList.add('open');
+    try {
+      const res = await wsCall({ type: 'private_hacs/list_versions', component_id: cid });
+      const versions = res.versions || [];
+      const curVer = repoObj ? repoObj.installed_version : null;
+      $el('versionsBody').innerHTML = versions.map(function(v) {
+        const isCurrent = curVer && (curVer === v.version || curVer === v.ref);
+        const typeBadge = '<span class="badge badge-mono">' + esc(v.type) + '</span>';
+        const preBadge = v.prerelease ? '<span class="badge badge-restart">beta</span>' : '';
+        const curBadge = isCurrent ? '<span class="badge badge-installed">✓ current</span>' : '';
+        const notesHtml = v.notes ? '<div class="version-notes">' + renderMarkdown(v.notes) + '</div>' : '';
+        return '<div class="version-item">'
+          + '<div class="version-item-info">'
+          +   '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
+          +     '<strong>' + esc(v.name) + '</strong>' + typeBadge + preBadge + curBadge
+          +     '<a class="badge-link" href="' + esc(v.url) + '" target="_blank" rel="noopener">↗</a>'
+          +   '</div>'
+          +   notesHtml
+          + '</div>'
+          + '<button class="btn btn-primary btn-xs" onclick="closeVersionsModal();installRepo(\'' + esc(cid) + '\',\'' + esc(res.name) + '\',\'' + esc(v.ref) + '\')">'
+          +   (isCurrent ? t('btn_reinstall') : t('btn_install'))
+          + '</button>'
+          + '</div>';
+      }).join('');
+    } catch (err) {
+      $el('versionsBody').innerHTML = '<div class="token-card" style="color:var(--danger)">⚠️ ' + esc(err.message) + '</div>';
+    }
+  };
+  window.closeVersionsModal = function() { $el('versionsModal').classList.remove('open'); };
+
+  /* README Modal */
+  window.openReadmeModal = async function(repo, name, branch) {
+    $el('readmeTitle').textContent = '📖 ' + name;
+    $el('readmeContent').innerHTML = '<div style="text-align:center;padding:30px"><div class="spinner"></div></div>';
+    $el('readmeModal').classList.add('open');
+    try {
+      const res = await callService('private_hacs', 'get_readme', { repo: repo, branch: branch || 'main' }, true);
+      const info = (res && res.response) || res || {};
+      $el('readmeContent').innerHTML = '<div class="md-body">' + renderMarkdown(info.content || 'README not found.') + '</div>';
+    } catch (err) {
+      $el('readmeContent').innerHTML = '<div class="token-card" style="color:var(--danger)">⚠️ ' + esc(err.message) + '</div>';
+    }
+  };
+  window.closeReadmeModal = function() { $el('readmeModal').classList.remove('open'); };
+
+  /* Confirm & Toast */
+  function showConfirm(title, msg, cb) {
+    $el('confirmTitle').textContent = title;
+    $el('confirmMsg').textContent = msg;
+    $el('confirmOkBtn').onclick = function() { closeConfirm(); cb(); };
+    $el('confirmModal').classList.add('open');
+  }
+  window.closeConfirm = function() { $el('confirmModal').classList.remove('open'); };
+
+  function toast(msg, type, duration) {
+    const icons = { success: '✅', error: '❌', info: 'ℹ️', warning: '⚠️' };
+    const el = document.createElement('div');
+    el.className = 'toast ' + (type || 'info');
+    el.innerHTML = '<span>' + (icons[type || 'info'] || '') + '</span><span>' + esc(msg) + '</span>';
+    $el('toastContainer').appendChild(el);
+    setTimeout(function() { el.remove(); }, duration || 3500);
+  }
+
+  if (!window.__privateHacsKeyHandler) {
+    window.__privateHacsKeyHandler = true;
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeAddModal(); closeSettingsModal(); closeVersionsModal(); closeReadmeModal(); closeConfirm();
+      }
+    });
+  }
+
+  window.__privateHacsInit = async function() {
+    applyTheme();
+    applyI18n();
+    applyLayout();
+    await loadData();
+  };
+
+  window.__privateHacsInit();
 })();
 </script>
 </body>

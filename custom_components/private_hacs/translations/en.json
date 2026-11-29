@@ -1,0 +1,50 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Private HACS",
+        "description": "Enter your GitHub Personal Access Token (PAT) to manage private repositories.\n\n- Private repos: requires `repo` scope (or Fine-grained `Contents: Read-only`)\n- Leave blank for public-only mode.\n\nRepositories can be discovered and managed in the sidebar panel after setup.",
+        "data": {
+          "github_token": "GitHub Personal Access Token (optional)",
+          "scan_interval_hours": "Automatic update check interval",
+          "include_prereleases": "Include pre-releases (beta)"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Invalid GitHub Personal Access Token."
+    },
+    "abort": {
+      "already_configured": "Private HACS is already configured.",
+      "single_instance_allowed": "Only a single instance is allowed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Private HACS Configuration",
+        "description": "Leave the token blank to keep your existing stored token. Repositories can be added or removed from the Private HACS sidebar panel.",
+        "data": {
+          "github_token": "New GitHub Personal Access Token (leave blank to keep current)",
+          "clear_token": "Remove stored GitHub token (switch to public-only mode)",
+          "scan_interval_hours": "Automatic update check interval",
+          "include_prereleases": "Include pre-releases (beta)"
+        }
+      }
+    },
+    "error": {
+      "invalid_token": "Invalid GitHub Personal Access Token."
+    }
+  },
+  "selector": {
+    "scan_interval_hours": {
+      "options": {
+        "0": "Manual only",
+        "1": "Every 1 hour",
+        "6": "Every 6 hours (default)",
+        "12": "Every 12 hours",
+        "24": "Every 24 hours"
+      }
+    }
+  }
+}

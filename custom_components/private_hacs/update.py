@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import logging
-import os
 
 from homeassistant.components.update import UpdateEntity, UpdateEntityFeature
 from homeassistant.config_entries import ConfigEntry
@@ -25,7 +24,6 @@ async def async_setup_entry(
     ed = hass.data[DOMAIN][entry.entry_id]
     coordinator: PrivateHacsCoordinator = ed["coordinator"]
 
-    # Store references so services.py can dynamically add/remove entities
     ed["async_add_entities"] = async_add_entities
     ed.setdefault("update_entities", {})
 
@@ -38,11 +36,11 @@ async def async_setup_entry(
 class PrivateHacsUpdateEntity(CoordinatorEntity[PrivateHacsCoordinator], UpdateEntity):
     """One update entity per tracked private repository."""
 
-    # Use component name directly — no device name prefix
     _attr_has_entity_name = False
     _attr_auto_update = False
     _attr_supported_features = (
-        UpdateEntityFeature.RELEASE_NOTES
+        UpdateEntityFeature.INSTALL
+        | UpdateEntityFeature.RELEASE_NOTES
         | UpdateEntityFeature.SPECIFIC_VERSION
         | UpdateEntityFeature.PROGRESS
     )
@@ -70,7 +68,6 @@ class PrivateHacsUpdateEntity(CoordinatorEntity[PrivateHacsCoordinator], UpdateE
             entry_type=DeviceEntryType.SERVICE,
         )
 
-        # Register entity reference for dynamic removal
         coordinator.hass.data[DOMAIN][self._entry_id]["update_entities"][
             self._component_id
         ] = self
@@ -83,10 +80,6 @@ class PrivateHacsUpdateEntity(CoordinatorEntity[PrivateHacsCoordinator], UpdateE
             .get("update_entities", {})
         )
         entities.pop(self._component_id, None)
-
-    # ------------------------------------------------------------------
-    # Properties
-    # ------------------------------------------------------------------
 
     @property
     def _repo_data(self) -> dict:
@@ -104,18 +97,12 @@ class PrivateHacsUpdateEntity(CoordinatorEntity[PrivateHacsCoordinator], UpdateE
 
     @property
     def latest_version(self) -> str | None:
-        """
-        Return the latest version string.
-        When no update is available, return installed_version so HA
-        displays the entity as up-to-date rather than showing a mismatch.
-        """
         if not self._repo_data.get("has_update", False):
             return self._repo_data.get("installed_version")
         return self._latest.get("version")
 
     @property
     def release_url(self) -> str | None:
-        """Release page for releases/tags, commit log for branch-tracked repos."""
         url = self._latest.get("release_url")
         if url:
             return url
@@ -140,27 +127,25 @@ class PrivateHacsUpdateEntity(CoordinatorEntity[PrivateHacsCoordinator], UpdateE
     @property
     def extra_state_attributes(self) -> dict:
         latest = self._latest
-        icon_path = self.hass.config.path(
-            "custom_components", self._component_id, "brand", "icon.png"
-        )
-        # os.path.exists is blocking — acceptable here since it's
-        # called on attribute read, not in a tight loop.
-        has_icon = os.path.exists(icon_path)
         return {
             "version_source": self._repo_data.get("version_source", "none"),
             "latest_type": latest.get("type"),
             "remote_commit_sha": latest.get("commit_sha"),
             "installed_commit_sha": self._repo_data.get("installed_commit_sha"),
-            "has_icon": has_icon,
+            "has_icon": bool(self._repo_data.get("has_icon", False)),
+            "pending_restart": bool(self._repo_data.get("pending_restart", False)),
         }
 
     async def async_release_notes(self) -> str | None:
-        return self.release_summary
+        return self._latest.get("release_notes") or self.release_summary
 
     async def async_install(self, version: str | None, backup: bool, **kwargs) -> None:
+        service_data: dict = {"component_id": self._component_id}
+        if version:
+            service_data["version"] = version
         await self.hass.services.async_call(
             DOMAIN,
             "install",
-            {"component_id": self._component_id},
+            service_data,
             blocking=True,
         )
