@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import re
 
 import voluptuous as vol
 
@@ -10,8 +11,9 @@ from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, Supp
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import service as service_helper
 
-from .const import CONF_REPOS, DOMAIN
+from .const import COMPONENT_ID_PATTERN, CONF_REPOS, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -27,17 +29,19 @@ _GET_README = "get_readme"
 
 _SCHEMA_INSTALL = vol.Schema(
     {
-        vol.Required("component_id"): cv.string,
+        vol.Required("component_id"): vol.Match(COMPONENT_ID_PATTERN),
         vol.Optional("version"): cv.string,
     }
 )
-_SCHEMA_COMPONENT = vol.Schema({vol.Required("component_id"): cv.string})
+_SCHEMA_COMPONENT = vol.Schema(
+    {vol.Required("component_id"): vol.Match(COMPONENT_ID_PATTERN)}
+)
 _SCHEMA_EMPTY = vol.Schema({})
 _SCHEMA_ADD_REPO = vol.Schema(
     {
         vol.Required("repo"): cv.string,
         vol.Required("name"): cv.string,
-        vol.Required("component_id"): cv.string,
+        vol.Required("component_id"): vol.Match(COMPONENT_ID_PATTERN),
         vol.Optional("branch", default="main"): cv.string,
     }
 )
@@ -120,7 +124,8 @@ def _register_once(
     supports_response: SupportsResponse = SupportsResponse.NONE,
 ) -> None:
     if not hass.services.has_service(DOMAIN, service):
-        hass.services.async_register(
+        service_helper.async_register_admin_service(
+            hass,
             DOMAIN,
             service,
             handler,
@@ -167,6 +172,11 @@ def _require_entry_data(hass: HomeAssistant) -> dict:
     return ed
 
 
+def _validate_component_id(component_id: str) -> None:
+    if not re.fullmatch(COMPONENT_ID_PATTERN, component_id):
+        raise HomeAssistantError("Invalid component_id.")
+
+
 # ------------------------------------------------------------------
 # Service implementations
 # ------------------------------------------------------------------
@@ -174,6 +184,7 @@ def _require_entry_data(hass: HomeAssistant) -> dict:
 async def _do_install(
     hass: HomeAssistant, component_id: str, version: str | None = None
 ) -> None:
+    _validate_component_id(component_id)
     ed = _require_entry_data(hass)
     coordinator = ed["coordinator"]
     github = ed["github"]
@@ -218,6 +229,7 @@ async def _do_install(
 
 
 async def _do_uninstall(hass: HomeAssistant, component_id: str) -> None:
+    _validate_component_id(component_id)
     ed = _require_entry_data(hass)
     coordinator = ed["coordinator"]
     github = ed["github"]
@@ -269,6 +281,7 @@ async def _do_add_repo(
     component_id: str,
     branch: str,
 ) -> None:
+    _validate_component_id(component_id)
     entry = _get_entry(hass)
     if entry is None:
         raise HomeAssistantError("HA Secure Space config entry not found.")
@@ -311,6 +324,7 @@ async def _do_remove_repo(hass: HomeAssistant, component_id: str) -> None:
     Installed files and store data are intentionally kept so that
     re-registering the same repo restores the previous install state.
     """
+    _validate_component_id(component_id)
     entry = _get_entry(hass)
     if entry is None:
         raise HomeAssistantError("HA Secure Space config entry not found.")

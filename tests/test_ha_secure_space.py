@@ -34,7 +34,7 @@ def test_manifest_hassfest_order_and_metadata() -> None:
     assert manifest["domain"] == "ha_secure_space"
     assert "hacs" not in manifest["domain"].lower()
     assert manifest["name"] == "HA Secure Space"
-    assert manifest["version"] == "3.0.0"
+    assert manifest["version"] == "3.0.1"
     assert manifest["config_flow"] is True
     for dep in ("frontend", "http", "panel_custom", "websocket_api"):
         assert dep in manifest["dependencies"]
@@ -91,9 +91,11 @@ def test_panel_ui_requirements_and_no_cdn() -> None:
     # Panel and frontend use ha_secure_space endpoints and globals
     assert "ha-secure-space-panel" in panel_py
     assert "/ha_secure_space_panel" in panel_py
-    assert "/ha_secure_space_icons" in panel_py
+    assert "ComponentIconView" in panel_py
+    assert "requires_auth = True" in panel_py
+    assert "/ha_secure_space_icons" not in panel_py
     assert "const DOMAIN = 'ha_secure_space';" in panel_html
-    assert "/ha_secure_space_icons/ha_secure_space/brand/icon.png" in panel_html
+    assert "esc(r.icon_url)" in panel_html
     assert "window.__haSecureSpaceInit" in panel_py
     assert "window.__haSecureSpaceInit" in panel_html
     # Duplicate header '?' button removed

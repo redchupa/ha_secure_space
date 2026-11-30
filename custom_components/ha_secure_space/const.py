@@ -1,7 +1,8 @@
 """Constants for HA Secure Space."""
 
 DOMAIN = "ha_secure_space"
-VERSION = "3.0.0"
+VERSION = "3.0.1"
+COMPONENT_ID_PATTERN = r"^[a-z0-9_]{1,64}\Z"
 
 # Storage
 STORAGE_KEY = f"{DOMAIN}.repositories"

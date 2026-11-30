@@ -489,11 +489,11 @@
   <div class="ph-header">
     <div class="ph-brand">
       <div class="ph-brand-logo">
-        <img src="/ha_secure_space_icons/ha_secure_space/brand/icon.png" alt="HA Secure Space" onerror="this.outerHTML='🔒'">
+        <span aria-hidden="true">🔒</span>
       </div>
       <div class="ph-brand-title">
         <span>HA Secure Space</span>
-        <span class="ph-ver-pill" id="verPill">v3.0.0</span>
+        <span class="ph-ver-pill" id="verPill">v3.0.1</span>
       </div>
     </div>
     <div class="ph-header-actions">
@@ -838,7 +838,7 @@
 (function() {
   const DOMAIN = 'ha_secure_space';
   const LS_PREFS = 'ha_secure_space.v3.prefs';
-  let state = { repos: [], settings: {}, pending_restart_ids: [], version: '3.0.0' };
+  let state = { repos: [], settings: {}, pending_restart_ids: [], version: '3.0.1' };
   let activeTab = 'all';
   let busySet = new Set();
   let pendingRepoInfo = null;
@@ -1553,7 +1553,7 @@
     const latestBadge = (r.has_update && r.latest_version) ? '<span class="badge badge-mono" style="border-color:var(--warning);color:var(--warning)">→ ' + esc(r.latest_version) + '</span>' : '';
     const preBadge = r.prerelease ? '<span class="badge badge-restart">beta</span>' : '';
     const iconHtml = r.has_icon
-      ? '<img src="/ha_secure_space_icons/' + esc(r.component_id) + '/brand/icon.png" onerror="this.outerHTML=\'🧩\'">'
+      ? '<img src="' + esc(r.icon_url) + '" onerror="this.outerHTML=\'🧩\'">'
       : '🧩';
 
     let actions = '';

@@ -3,18 +3,61 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import time
+from pathlib import Path
+
+from aiohttp import web
 
 from homeassistant.components.frontend import async_remove_panel as frontend_remove_panel
-from homeassistant.components.http import StaticPathConfig
+from homeassistant.components.http import HomeAssistantView, StaticPathConfig
+from homeassistant.components.http.decorators import require_admin
 from homeassistant.components.panel_custom import async_register_panel
 from homeassistant.core import HomeAssistant
 
-from .const import PANEL_ICON, PANEL_TITLE, PANEL_URL
+from .const import (
+    COMPONENT_ID_PATTERN,
+    CONF_REPOS,
+    DOMAIN,
+    PANEL_ICON,
+    PANEL_TITLE,
+    PANEL_URL,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
 _REGISTERED_HASS_IDS: set[int] = set()
+
+
+class ComponentIconView(HomeAssistantView):
+    """Serve only registered component icons to administrators."""
+
+    url = "/api/ha_secure_space/icons/{component_id}"
+    name = "api:ha_secure_space:icons"
+    requires_auth = True
+
+    def __init__(self, hass: HomeAssistant) -> None:
+        self.hass = hass
+
+    @require_admin
+    async def get(self, request: web.Request, component_id: str) -> web.FileResponse:
+        if not re.fullmatch(COMPONENT_ID_PATTERN, component_id):
+            raise web.HTTPNotFound
+
+        entries = self.hass.config_entries.async_entries(DOMAIN)
+        if not entries or component_id not in {
+            repo["component_id"] for repo in entries[0].data.get(CONF_REPOS, [])
+        }:
+            raise web.HTTPNotFound
+
+        icon_path = Path(
+            self.hass.config.path(
+                "custom_components", component_id, "brand", "icon.png"
+            )
+        )
+        if not await self.hass.async_add_executor_job(icon_path.is_file):
+            raise web.HTTPNotFound
+        return web.FileResponse(icon_path, headers={"Cache-Control": "no-store"})
 
 _PANEL_JS = r"""
 if (!customElements.get('ha-secure-space-panel')) {
@@ -119,13 +162,10 @@ async def async_setup_panel(hass: HomeAssistant) -> None:
         [
             StaticPathConfig("/ha_secure_space_panel", panel_dir, False),
             StaticPathConfig("/ha_secure_space_panel/js", js_dir, False),
-            StaticPathConfig(
-                url_path="/ha_secure_space_icons",
-                path=hass.config.path("custom_components"),
-                cache_headers=False,
-            ),
         ]
     )
+
+    hass.http.register_view(ComponentIconView(hass))
 
     await async_register_panel(
         hass,

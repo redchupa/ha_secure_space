@@ -6,6 +6,7 @@ import base64
 import json
 import logging
 import os
+import re
 import shutil
 import tempfile
 import zipfile
@@ -19,6 +20,7 @@ if TYPE_CHECKING:
 _LOGGER = logging.getLogger(__name__)
 
 _GITHUB_API = "https://api.github.com"
+_COMPONENT_ID_PATTERN = r"^[a-z0-9_]{1,64}\Z"
 
 
 class GitHubClient:
@@ -438,6 +440,8 @@ class GitHubClient:
         Download the repo archive for `ref` and extract
         custom_components/<component_id>/ into HA's config directory.
         """
+        if not re.fullmatch(_COMPONENT_ID_PATTERN, component_id):
+            raise ValueError("Invalid component_id")
         content = await self._download_archive(repo, ref)
 
         dest_dir = hass.config.path("custom_components", component_id)
@@ -466,6 +470,8 @@ class GitHubClient:
     @staticmethod
     def _extract_component(content: bytes, component_id: str, dest_dir: str) -> None:
         """Extract custom_components/<component_id>/ from zip to dest_dir (blocking)."""
+        if not re.fullmatch(_COMPONENT_ID_PATTERN, component_id):
+            raise ValueError("Invalid component_id")
         with tempfile.TemporaryDirectory() as tmp_dir:
             zip_path = os.path.join(tmp_dir, "repo.zip")
             with open(zip_path, "wb") as f:
@@ -495,6 +501,8 @@ class GitHubClient:
 
     async def uninstall(self, hass: HomeAssistant, component_id: str) -> None:
         """Remove custom_components/<component_id>/ from HA config (blocking-safe)."""
+        if not re.fullmatch(_COMPONENT_ID_PATTERN, component_id):
+            raise ValueError("Invalid component_id")
         dest_dir = hass.config.path("custom_components", component_id)
         await hass.async_add_executor_job(self._remove_dir, dest_dir)
 

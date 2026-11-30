@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import logging
+from datetime import timedelta
 from typing import Any
 
 import voluptuous as vol
 
 from homeassistant.components import websocket_api
+from homeassistant.components.http.auth import async_sign_path
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
@@ -87,6 +89,15 @@ async def ws_get_state(
             "has_update": bool(info.get("has_update", False)),
             "is_installed": bool(info.get("is_installed", False)),
             "has_icon": bool(info.get("has_icon", False)),
+            "icon_url": (
+                async_sign_path(
+                    hass,
+                    f"/api/ha_secure_space/icons/{cid}",
+                    timedelta(minutes=5),
+                )
+                if info.get("has_icon", False)
+                else None
+            ),
             "pending_restart": bool(info.get("pending_restart", False)),
             "version_source": info.get("version_source", "none"),
             "error": info.get("error"),
