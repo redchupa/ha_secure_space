@@ -1,4 +1,4 @@
-"""DataUpdateCoordinator for Private HACS."""
+"""DataUpdateCoordinator for HA Secure Space."""
 from __future__ import annotations
 
 import json
@@ -26,7 +26,7 @@ def _interval_from_hours(hours: int) -> timedelta | None:
     return timedelta(hours=hours)
 
 
-class PrivateHacsCoordinator(DataUpdateCoordinator):
+class SecureSpaceCoordinator(DataUpdateCoordinator):
     """Polls GitHub for the latest version of every registered repository."""
 
     def __init__(

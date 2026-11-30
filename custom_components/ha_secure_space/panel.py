@@ -1,4 +1,4 @@
-"""Custom panel registration for Private HACS (zero external CDN dependencies)."""
+"""Custom panel registration for HA Secure Space (zero external CDN dependencies)."""
 from __future__ import annotations
 
 import logging
@@ -17,8 +17,8 @@ _LOGGER = logging.getLogger(__name__)
 _REGISTERED_HASS_IDS: set[int] = set()
 
 _PANEL_JS = r"""
-if (!customElements.get('private-hacs-panel')) {
-  customElements.define('private-hacs-panel', class extends HTMLElement {
+if (!customElements.get('ha-secure-space-panel')) {
+  customElements.define('ha-secure-space-panel', class extends HTMLElement {
     connectedCallback() {
       if (this._initialized) return;
       this._initialized = true;
@@ -27,22 +27,22 @@ if (!customElements.get('private-hacs-panel')) {
     }
     set hass(hass) {
       this._hass = hass;
-      window.__privateHacsHass = hass;
+      window.__haSecureSpaceHass = hass;
       if (!this._tokenSent && hass && hass.auth && hass.auth.data && hass.auth.data.access_token) {
         this._tokenSent = true;
         if (this._resolveToken) this._resolveToken(hass.auth.data.access_token);
       }
-      if (typeof window.__privateHacsOnHassUpdate === 'function') {
-        window.__privateHacsOnHassUpdate(hass);
+      if (typeof window.__haSecureSpaceOnHassUpdate === 'function') {
+        window.__haSecureSpaceOnHassUpdate(hass);
       }
     }
     async _loadHTML() {
       try {
-        const resp = await fetch('/private_hacs_panel/panel.html?t=' + Date.now());
+        const resp = await fetch('/ha_secure_space_panel/panel.html?t=' + Date.now());
         if (!resp.ok) throw new Error('panel.html fetch failed');
         const html = await resp.text();
         const self = this;
-        window.__privateHacsGetToken = function() {
+        window.__haSecureSpaceGetToken = function() {
           return new Promise(function(resolve, reject) {
             if (self._hass && self._hass.auth && self._hass.auth.data && self._hass.auth.data.access_token) {
               resolve(self._hass.auth.data.access_token);
@@ -64,9 +64,9 @@ if (!customElements.get('private-hacs-panel')) {
           div.innerHTML = bodyMatch[1].replace(/<script[\s\S]*?<\/script>/gi, '');
           this.appendChild(div);
         }
-        window.__privateHacsPanel = this;
-        if (!window.__privateHacsScriptLoaded) {
-          window.__privateHacsScriptLoaded = true;
+        window.__haSecureSpacePanel = this;
+        if (!window.__haSecureSpaceScriptLoaded) {
+          window.__haSecureSpaceScriptLoaded = true;
           const scriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
           let m;
           while ((m = scriptRe.exec(html)) !== null) {
@@ -83,13 +83,13 @@ if (!customElements.get('private-hacs-panel')) {
           }
         } else {
           setTimeout(() => {
-            if (typeof window.__privateHacsInit === 'function') {
-              window.__privateHacsInit();
+            if (typeof window.__haSecureSpaceInit === 'function') {
+              window.__haSecureSpaceInit();
             }
           }, 80);
         }
       } catch(err) {
-        this.innerHTML = '<p style="color:#ef4444;padding:24px">Failed to load Private HACS panel: ' + err.message + '</p>';
+        this.innerHTML = '<p style="color:#ef4444;padding:24px">Failed to load HA Secure Space panel: ' + err.message + '</p>';
       }
     }
   });
@@ -117,10 +117,10 @@ async def async_setup_panel(hass: HomeAssistant) -> None:
 
     await hass.http.async_register_static_paths(
         [
-            StaticPathConfig("/private_hacs_panel", panel_dir, False),
-            StaticPathConfig("/private_hacs_panel/js", js_dir, False),
+            StaticPathConfig("/ha_secure_space_panel", panel_dir, False),
+            StaticPathConfig("/ha_secure_space_panel/js", js_dir, False),
             StaticPathConfig(
-                url_path="/private_hacs_icons",
+                url_path="/ha_secure_space_icons",
                 path=hass.config.path("custom_components"),
                 cache_headers=False,
             ),
@@ -129,11 +129,11 @@ async def async_setup_panel(hass: HomeAssistant) -> None:
 
     await async_register_panel(
         hass,
-        webcomponent_name="private-hacs-panel",
+        webcomponent_name="ha-secure-space-panel",
         sidebar_title=PANEL_TITLE,
         sidebar_icon=PANEL_ICON,
         frontend_url_path=PANEL_URL,
-        js_url=f"/private_hacs_panel/js/panel.js?t={int(time.time())}",
+        js_url=f"/ha_secure_space_panel/js/panel.js?t={int(time.time())}",
         require_admin=True,
     )
 

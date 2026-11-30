@@ -1,4 +1,4 @@
-"""Service handlers for Private HACS."""
+"""Service handlers for HA Secure Space."""
 from __future__ import annotations
 
 import logging
@@ -52,7 +52,7 @@ _SCHEMA_GET_README = vol.Schema(
 
 
 def async_register_services(hass: HomeAssistant) -> None:
-    """Register all Private HACS services (idempotent)."""
+    """Register all HA Secure Space services (idempotent)."""
 
     async def handle_install(call: ServiceCall) -> None:
         await _do_install(
@@ -163,7 +163,7 @@ def _get_entry_data(hass: HomeAssistant) -> dict | None:
 def _require_entry_data(hass: HomeAssistant) -> dict:
     ed = _get_entry_data(hass)
     if ed is None:
-        raise HomeAssistantError("Private HACS is not loaded.")
+        raise HomeAssistantError("HA Secure Space is not loaded.")
     return ed
 
 
@@ -271,7 +271,7 @@ async def _do_add_repo(
 ) -> None:
     entry = _get_entry(hass)
     if entry is None:
-        raise HomeAssistantError("Private HACS config entry not found.")
+        raise HomeAssistantError("HA Secure Space config entry not found.")
 
     current_repos: list[dict] = list(entry.data.get(CONF_REPOS, []))
     if any(r["component_id"] == component_id for r in current_repos):
@@ -295,9 +295,9 @@ async def _do_add_repo(
         coordinator.repos = current_repos
 
         if "async_add_entities" in ed:
-            from .update import PrivateHacsUpdateEntity
+            from .update import SecureSpaceUpdateEntity
             ed["async_add_entities"](
-                [PrivateHacsUpdateEntity(coordinator, entry, new_repo_cfg)]
+                [SecureSpaceUpdateEntity(coordinator, entry, new_repo_cfg)]
             )
 
         await coordinator.async_request_refresh()
@@ -313,7 +313,7 @@ async def _do_remove_repo(hass: HomeAssistant, component_id: str) -> None:
     """
     entry = _get_entry(hass)
     if entry is None:
-        raise HomeAssistantError("Private HACS config entry not found.")
+        raise HomeAssistantError("HA Secure Space config entry not found.")
 
     current_repos: list[dict] = list(entry.data.get(CONF_REPOS, []))
     new_repos = [r for r in current_repos if r["component_id"] != component_id]

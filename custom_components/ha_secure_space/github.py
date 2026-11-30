@@ -1,4 +1,4 @@
-"""GitHub API client for Private HACS."""
+"""GitHub API client for HA Secure Space."""
 from __future__ import annotations
 
 import asyncio
@@ -41,7 +41,7 @@ class GitHubClient:
     def _headers(self) -> dict[str, str]:
         headers = {
             "Accept": "application/vnd.github.v3+json",
-            "User-Agent": "HomeAssistant-PrivateHACS/2.0",
+            "User-Agent": "HomeAssistant-SecureSpace/3.0",
         }
         if self._token:
             headers["Authorization"] = f"token {self._token}"

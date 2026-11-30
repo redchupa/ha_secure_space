@@ -86,9 +86,9 @@ my-private-integration/
 </details>
 
 <details>
-<summary>기존 Private HACS에서 업데이트하면 설정이 초기화되나요?</summary>
+<summary>v2.x에서 v3.0.0으로 업데이트할 때 기존 설정이 유지되나요?</summary>
 
-아니요. 표시 이름과 저장소 주소만 바뀌었고 내부 도메인(`private_hacs`)은 그대로 유지되므로 기존 저장소 목록과 토큰이 그대로 이어집니다.
+v3.0.0부터 통합 도메인이 `ha_secure_space`로 변경되었습니다. v2.x를 사용 중이셨다면 업데이트 전에 패널 설정에서 저장소 목록을 JSON으로 백업해 두신 뒤, v3.0.0 설치 및 재시작 후 통합을 다시 추가하고 백업 JSON을 가져와 주세요.
 </details>
 
 ## 문의 및 관련 프로젝트

@@ -1,4 +1,4 @@
-"""WebSocket API commands for the Private HACS sidebar panel."""
+"""WebSocket API commands for the HA Secure Space sidebar panel."""
 from __future__ import annotations
 
 import logging
@@ -34,7 +34,7 @@ _LOGGER = logging.getLogger(__name__)
 
 
 def async_register_websocket_commands(hass: HomeAssistant) -> None:
-    """Register admin-only WebSocket commands for Private HACS."""
+    """Register admin-only WebSocket commands for HA Secure Space."""
     websocket_api.async_register_command(hass, ws_get_state)
     websocket_api.async_register_command(hass, ws_get_token_status)
     websocket_api.async_register_command(hass, ws_save_settings)
@@ -58,7 +58,7 @@ async def ws_get_state(
     entry = _get_entry(hass)
     ed = _get_entry_data(hass)
     if entry is None or ed is None:
-        connection.send_error(msg["id"], "not_loaded", "Private HACS is not loaded.")
+        connection.send_error(msg["id"], "not_loaded", "HA Secure Space is not loaded.")
         return
 
     coordinator = ed["coordinator"]
@@ -125,7 +125,7 @@ async def ws_get_token_status(
     """Query live GitHub account identity, token validity, and rate limit."""
     ed = _get_entry_data(hass)
     if ed is None:
-        connection.send_error(msg["id"], "not_loaded", "Private HACS is not loaded.")
+        connection.send_error(msg["id"], "not_loaded", "HA Secure Space is not loaded.")
         return
     status = await ed["github"].get_token_status()
     connection.send_result(msg["id"], status)
@@ -147,11 +147,11 @@ async def ws_save_settings(
     connection: websocket_api.ActiveConnection,
     msg: dict[str, Any],
 ) -> None:
-    """Save Private HACS configuration directly from the sidebar panel."""
+    """Save HA Secure Space configuration directly from the sidebar panel."""
     entry = _get_entry(hass)
     ed = _get_entry_data(hass)
     if entry is None or ed is None:
-        connection.send_error(msg["id"], "not_loaded", "Private HACS is not loaded.")
+        connection.send_error(msg["id"], "not_loaded", "HA Secure Space is not loaded.")
         return
 
     new_token = (msg.get("github_token") or "").strip()
@@ -225,7 +225,7 @@ async def ws_discover_repos(
     entry = _get_entry(hass)
     ed = _get_entry_data(hass)
     if entry is None or ed is None:
-        connection.send_error(msg["id"], "not_loaded", "Private HACS is not loaded.")
+        connection.send_error(msg["id"], "not_loaded", "HA Secure Space is not loaded.")
         return
 
     github: GitHubClient = ed["github"]
@@ -272,7 +272,7 @@ async def ws_list_versions(
     entry = _get_entry(hass)
     ed = _get_entry_data(hass)
     if entry is None or ed is None:
-        connection.send_error(msg["id"], "not_loaded", "Private HACS is not loaded.")
+        connection.send_error(msg["id"], "not_loaded", "HA Secure Space is not loaded.")
         return
 
     cid = msg["component_id"]
@@ -361,7 +361,7 @@ async def ws_export_repos(
     """Export registered repository list as portable JSON (no secrets)."""
     entry = _get_entry(hass)
     if entry is None:
-        connection.send_error(msg["id"], "not_loaded", "Private HACS is not loaded.")
+        connection.send_error(msg["id"], "not_loaded", "HA Secure Space is not loaded.")
         return
 
     connection.send_result(
@@ -389,7 +389,7 @@ async def ws_import_repos(
     """Import repository list from backup JSON (skips duplicates)."""
     entry = _get_entry(hass)
     if entry is None:
-        connection.send_error(msg["id"], "not_loaded", "Private HACS is not loaded.")
+        connection.send_error(msg["id"], "not_loaded", "HA Secure Space is not loaded.")
         return
 
     existing_cids = {r["component_id"] for r in entry.data.get(CONF_REPOS, [])}

@@ -1,4 +1,4 @@
-"""Update platform for Private HACS."""
+"""Update platform for HA Secure Space."""
 from __future__ import annotations
 
 import logging
@@ -11,7 +11,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import CONF_REPOS, DOMAIN
-from .coordinator import PrivateHacsCoordinator
+from .coordinator import SecureSpaceCoordinator
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -22,18 +22,18 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     ed = hass.data[DOMAIN][entry.entry_id]
-    coordinator: PrivateHacsCoordinator = ed["coordinator"]
+    coordinator: SecureSpaceCoordinator = ed["coordinator"]
 
     ed["async_add_entities"] = async_add_entities
     ed.setdefault("update_entities", {})
 
     repos: list[dict] = entry.data.get(CONF_REPOS, [])
     async_add_entities(
-        PrivateHacsUpdateEntity(coordinator, entry, repo) for repo in repos
+        SecureSpaceUpdateEntity(coordinator, entry, repo) for repo in repos
     )
 
 
-class PrivateHacsUpdateEntity(CoordinatorEntity[PrivateHacsCoordinator], UpdateEntity):
+class SecureSpaceUpdateEntity(CoordinatorEntity[SecureSpaceCoordinator], UpdateEntity):
     """One update entity per tracked private repository."""
 
     _attr_has_entity_name = False
@@ -47,7 +47,7 @@ class PrivateHacsUpdateEntity(CoordinatorEntity[PrivateHacsCoordinator], UpdateE
 
     def __init__(
         self,
-        coordinator: PrivateHacsCoordinator,
+        coordinator: SecureSpaceCoordinator,
         entry: ConfigEntry,
         repo_cfg: dict,
     ) -> None:
@@ -63,7 +63,7 @@ class PrivateHacsUpdateEntity(CoordinatorEntity[PrivateHacsCoordinator], UpdateE
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name="HA Secure Space",
-            manufacturer="private-hacs",
+            manufacturer="HA Secure Space",
             model="Private Repository Manager",
             entry_type=DeviceEntryType.SERVICE,
         )

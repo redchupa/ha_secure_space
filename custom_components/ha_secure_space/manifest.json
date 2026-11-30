@@ -1,5 +1,5 @@
 {
-  "domain": "private_hacs",
+  "domain": "ha_secure_space",
   "name": "HA Secure Space",
   "codeowners": [
     "@redchupa"
@@ -17,5 +17,5 @@
   "issue_tracker": "https://github.com/redchupa/ha_secure_space/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "2.2.2"
+  "version": "3.0.0"
 }

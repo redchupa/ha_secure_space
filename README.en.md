@@ -85,6 +85,12 @@ It is stored only inside your local Home Assistant configuration and never sent 
 Yes. It checks Release → Tag → Branch in order, and falls back to `manifest.json` version and branch commit SHA changes.
 </details>
 
+<details>
+<summary>Will my existing settings carry over when upgrading from v2.x to v3.0.0?</summary>
+
+Starting with v3.0.0, the integration domain changed to `ha_secure_space`. Before updating from v2.x, export your repository list as JSON from the panel settings, then re-add the integration after restarting and import your backup JSON.
+</details>
+
 ## Issues & License
 
 - Issues: <https://github.com/redchupa/ha_secure_space/issues>

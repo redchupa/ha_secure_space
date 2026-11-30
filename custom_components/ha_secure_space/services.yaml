@@ -39,7 +39,7 @@ update_all:
 
 add_repo:
   name: "Add Repository"
-  description: "Register a new repository in Private HACS."
+  description: "Register a new repository in HA Secure Space."
   fields:
     repo:
       name: "Repository"

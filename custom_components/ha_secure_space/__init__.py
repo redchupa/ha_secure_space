@@ -1,4 +1,4 @@
-"""Private HACS — manage private GitHub repositories like HACS."""
+"""HA Secure Space — manage private GitHub repositories in Home Assistant."""
 from __future__ import annotations
 
 import logging
@@ -16,7 +16,7 @@ from .const import (
     DEFAULT_SCAN_INTERVAL_HOURS,
     DOMAIN,
 )
-from .coordinator import PrivateHacsCoordinator
+from .coordinator import SecureSpaceCoordinator
 from .github import GitHubClient
 from .panel import async_remove_panel, async_setup_panel
 from .services import async_register_services, async_unregister_services
@@ -44,7 +44,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     store = RepositoryStore(hass)
     await store.async_load()
 
-    coordinator = PrivateHacsCoordinator(
+    coordinator = SecureSpaceCoordinator(
         hass,
         repos,
         github,

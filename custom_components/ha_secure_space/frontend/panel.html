@@ -489,11 +489,11 @@
   <div class="ph-header">
     <div class="ph-brand">
       <div class="ph-brand-logo">
-        <img src="/private_hacs_icons/private_hacs/brand/icon.png" alt="HA Secure Space" onerror="this.outerHTML='🔒'">
+        <img src="/ha_secure_space_icons/ha_secure_space/brand/icon.png" alt="HA Secure Space" onerror="this.outerHTML='🔒'">
       </div>
       <div class="ph-brand-title">
         <span>HA Secure Space</span>
-        <span class="ph-ver-pill" id="verPill">v2.2.0</span>
+        <span class="ph-ver-pill" id="verPill">v3.0.0</span>
       </div>
     </div>
     <div class="ph-header-actions">
@@ -836,8 +836,9 @@
 
 <script>
 (function() {
-  const LS_PREFS = 'private_hacs.v2.prefs';
-  let state = { repos: [], settings: {}, pending_restart_ids: [], version: '2.0.0' };
+  const DOMAIN = 'ha_secure_space';
+  const LS_PREFS = 'ha_secure_space.v3.prefs';
+  let state = { repos: [], settings: {}, pending_restart_ids: [], version: '3.0.0' };
   let activeTab = 'all';
   let busySet = new Set();
   let pendingRepoInfo = null;
@@ -1257,7 +1258,7 @@
   function loadPrefs() {
     try {
       const raw = JSON.parse(localStorage.getItem(LS_PREFS) || '{}');
-      const haLang = (window.__privateHacsHass && window.__privateHacsHass.language) || navigator.language || 'en';
+      const haLang = (window.__haSecureSpaceHass && window.__haSecureSpaceHass.language) || navigator.language || 'en';
       return {
         lang: (raw.lang && I18N[raw.lang]) ? raw.lang : detectLang(haLang),
         theme: raw.theme || 'auto',
@@ -1272,10 +1273,10 @@
   function savePrefs() { try { localStorage.setItem(LS_PREFS, JSON.stringify(prefs)); } catch (_) {} }
 
   function $el(id) {
-    return window.__privateHacsPanel ? window.__privateHacsPanel.querySelector('#' + id) : document.getElementById(id);
+    return window.__haSecureSpacePanel ? window.__haSecureSpacePanel.querySelector('#' + id) : document.getElementById(id);
   }
   function $all(sel) {
-    return (window.__privateHacsPanel || document).querySelectorAll(sel);
+    return (window.__haSecureSpacePanel || document).querySelectorAll(sel);
   }
   function t(key) { return (I18N[prefs.lang] && I18N[prefs.lang][key]) || I18N.ko[key] || key; }
   function esc(s) {
@@ -1332,7 +1333,7 @@
   /* Theme & I18N */
   function resolveTheme(pref) {
     if (pref !== 'auto') return pref;
-    const hass = window.__privateHacsHass;
+    const hass = window.__haSecureSpaceHass;
     if (hass && hass.themes && typeof hass.themes.darkMode === 'boolean') {
       return hass.themes.darkMode ? 'dark' : 'light';
     }
@@ -1409,7 +1410,7 @@
     savePrefs();
     applyLayout();
   };
-  window.__privateHacsOnHassUpdate = function() {
+  window.__haSecureSpaceOnHassUpdate = function() {
     if (prefs.theme === 'auto') applyTheme();
   };
 
@@ -1420,7 +1421,7 @@
 
   async function ensureWS() {
     if (ws && ws.readyState === WebSocket.OPEN) return;
-    const token = await window.__privateHacsGetToken();
+    const token = await window.__haSecureSpaceGetToken();
     return new Promise(function(resolve, reject) {
       const proto = location.protocol === 'https:' ? 'wss' : 'ws';
       ws = new WebSocket(proto + '://' + location.host + '/api/websocket');
@@ -1467,7 +1468,7 @@
   /* Data loading & rendering */
   async function loadData() {
     try {
-      state = await wsCall({ type: 'private_hacs/get_state' });
+      state = await wsCall({ type: DOMAIN + '/get_state' });
       const vp = $el('verPill');
       if (vp && state.version) vp.textContent = 'v' + state.version;
       $el('statsRow').style.display = 'grid';
@@ -1552,7 +1553,7 @@
     const latestBadge = (r.has_update && r.latest_version) ? '<span class="badge badge-mono" style="border-color:var(--warning);color:var(--warning)">→ ' + esc(r.latest_version) + '</span>' : '';
     const preBadge = r.prerelease ? '<span class="badge badge-restart">beta</span>' : '';
     const iconHtml = r.has_icon
-      ? '<img src="/private_hacs_icons/' + esc(r.component_id) + '/brand/icon.png" onerror="this.outerHTML=\'🧩\'">'
+      ? '<img src="/ha_secure_space_icons/' + esc(r.component_id) + '/brand/icon.png" onerror="this.outerHTML=\'🧩\'">'
       : '🧩';
 
     let actions = '';
@@ -1596,7 +1597,7 @@
     busySet.add(cid); renderRepos();
     toast(name + (version ? ' (' + version + ')' : '') + ' ...', 'info');
     try {
-      await wsCall({ type: 'private_hacs/install_version', component_id: cid, version: version || '' });
+      await wsCall({ type: DOMAIN + '/install_version', component_id: cid, version: version || '' });
       toast(name + ' ✅', 'success', 5000);
       await loadData();
     } catch (err) {
@@ -1611,7 +1612,7 @@
     btn.disabled = true;
     toast(t('update_all') + '...', 'info');
     try {
-      const res = await wsCall({ type: 'private_hacs/update_all' });
+      const res = await wsCall({ type: DOMAIN + '/update_all' });
       const okCount = (res.updated || []).length;
       const failCount = (res.failed || []).length;
       toast('✅ ' + okCount + (failCount ? ' / ❌ ' + failCount : ''), failCount ? 'warning' : 'success', 6000);
@@ -1630,7 +1631,7 @@
       async function() {
         busySet.add(cid); renderRepos();
         try {
-          await callService('private_hacs', 'uninstall', { component_id: cid });
+          await callService(DOMAIN, 'uninstall', { component_id: cid });
           toast(name + ' ✅', 'success');
           await loadData();
         } catch (err) {
@@ -1647,7 +1648,7 @@
       : 'Unregister from HA Secure Space? Installed files are kept.'),
       async function() {
         try {
-          await callService('private_hacs', 'remove_repo', { component_id: cid });
+          await callService(DOMAIN, 'remove_repo', { component_id: cid });
           toast(name + ' ✅', 'success');
           await loadData();
         } catch (err) {
@@ -1661,7 +1662,7 @@
     btn.disabled = true;
     toast(t('refresh') + '...', 'info');
     try {
-      await callService('private_hacs', 'refresh', {});
+      await callService(DOMAIN, 'refresh', {});
       await new Promise(function(r) { setTimeout(r, 1200); });
       await loadData();
       toast(t('refresh') + ' ✅', 'success');
@@ -1717,7 +1718,7 @@
     if (!force && discoverCache) { renderDiscoverList(discoverCache); return; }
     box.innerHTML = '<div style="text-align:center;padding:24px"><div class="spinner"></div><div class="field-hint">' + (prefs.lang === 'ko' ? 'GitHub 비공개 저장소 스캔 중...' : 'Scanning private GitHub repos...') + '</div></div>';
     try {
-      const res = await wsCall({ type: 'private_hacs/discover_repos' });
+      const res = await wsCall({ type: DOMAIN + '/discover_repos' });
       discoverCache = res.repos || [];
       renderDiscoverList(discoverCache);
     } catch (err) {
@@ -1752,7 +1753,7 @@
   window.quickAddDiscovered = async function(repo, name, cid, branch, btn) {
     btn.disabled = true; btn.textContent = '...';
     try {
-      await callService('private_hacs', 'add_repo', { repo: repo, name: name, component_id: cid, branch: branch });
+      await callService(DOMAIN, 'add_repo', { repo: repo, name: name, component_id: cid, branch: branch });
       toast(name + ' ✅', 'success');
       discoverCache = null;
       await loadData();
@@ -1787,7 +1788,7 @@
     $el('previewDesc').textContent = '';
     $el('previewComponent').textContent = '';
     try {
-      const res = await callService('private_hacs', 'get_repo_info', { repo: repo }, true);
+      const res = await callService(DOMAIN, 'get_repo_info', { repo: repo }, true);
       const info = (res && res.response) || res || {};
       const cids = info.component_ids || [];
       const cid = cids.length ? cids[0] : repo.split('/')[1].replace(/-/g, '_').toLowerCase();
@@ -1807,7 +1808,7 @@
     const btn = $el('addSubmitBtn');
     btn.disabled = true;
     try {
-      await callService('private_hacs', 'add_repo', {
+      await callService(DOMAIN, 'add_repo', {
         repo: pendingRepoInfo.repo,
         name: pendingRepoInfo.name,
         component_id: pendingRepoInfo.component_id,
@@ -1835,7 +1836,7 @@
     $el('settingsModal').classList.add('open');
 
     try {
-      const ts = await wsCall({ type: 'private_hacs/get_token_status' });
+      const ts = await wsCall({ type: DOMAIN + '/get_token_status' });
       renderTokenStatus(ts);
     } catch (err) {
       $el('tokenStatusBox').innerHTML = '<span style="color:var(--danger)">⚠️ ' + esc(err.message) + '</span>';
@@ -1867,7 +1868,7 @@
     btn.disabled = true;
     try {
       const res = await wsCall({
-        type: 'private_hacs/save_settings',
+        type: DOMAIN + '/save_settings',
         github_token: ($el('setToken').value || '').trim(),
         clear_token: $el('setClearToken').checked,
         scan_interval_hours: Number($el('setInterval').value),
@@ -1889,14 +1890,14 @@
   /* Export / Import JSON */
   window.exportRepos = async function() {
     try {
-      const data = await wsCall({ type: 'private_hacs/export_repos' });
+      const data = await wsCall({ type: DOMAIN + '/export_repos' });
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'private-hacs-repos.json';
+      a.download = 'ha-secure-space-repos.json';
       a.click();
       URL.revokeObjectURL(a.href);
-      toast('private-hacs-repos.json ✅', 'success');
+      toast('ha-secure-space-repos.json ✅', 'success');
     } catch (err) {
       toast(err.message, 'error');
     }
@@ -1911,7 +1912,7 @@
     try {
       const parsed = JSON.parse(await file.text());
       const list = Array.isArray(parsed) ? parsed : (parsed.repositories || []);
-      const res = await wsCall({ type: 'private_hacs/import_repos', repositories: list });
+      const res = await wsCall({ type: DOMAIN + '/import_repos', repositories: list });
       toast('Added: ' + (res.added || []).length + ' / Skipped: ' + (res.skipped || []).length, 'success', 5000);
       await loadData();
     } catch (err) {
@@ -1926,7 +1927,7 @@
     $el('versionsBody').innerHTML = '<div style="text-align:center;padding:30px"><div class="spinner"></div></div>';
     $el('versionsModal').classList.add('open');
     try {
-      const res = await wsCall({ type: 'private_hacs/list_versions', component_id: cid });
+      const res = await wsCall({ type: DOMAIN + '/list_versions', component_id: cid });
       const versions = res.versions || [];
       const curVer = repoObj ? repoObj.installed_version : null;
       $el('versionsBody').innerHTML = versions.map(function(v) {
@@ -1960,7 +1961,7 @@
     $el('readmeContent').innerHTML = '<div style="text-align:center;padding:30px"><div class="spinner"></div></div>';
     $el('readmeModal').classList.add('open');
     try {
-      const res = await callService('private_hacs', 'get_readme', { repo: repo, branch: branch || 'main' }, true);
+      const res = await callService(DOMAIN, 'get_readme', { repo: repo, branch: branch || 'main' }, true);
       const info = (res && res.response) || res || {};
       $el('readmeContent').innerHTML = '<div class="md-body">' + renderMarkdown(info.content || 'README not found.') + '</div>';
     } catch (err) {
@@ -1987,8 +1988,8 @@
     setTimeout(function() { el.remove(); }, duration || 3500);
   }
 
-  if (!window.__privateHacsKeyHandler) {
-    window.__privateHacsKeyHandler = true;
+  if (!window.__haSecureSpaceKeyHandler) {
+    window.__haSecureSpaceKeyHandler = true;
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
         closeAddModal(); closeSettingsModal(); closeVersionsModal(); closeReadmeModal(); closeConfirm();
@@ -1996,14 +1997,14 @@
     });
   }
 
-  window.__privateHacsInit = async function() {
+  window.__haSecureSpaceInit = async function() {
     applyTheme();
     applyI18n();
     applyLayout();
     await loadData();
   };
 
-  window.__privateHacsInit();
+  window.__haSecureSpaceInit();
 })();
 </script>
 </body>

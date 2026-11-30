@@ -1,15 +1,16 @@
-"""Unit tests for HA Secure Space (private_hacs) v2.2.0."""
+"""Unit tests for HA Secure Space (ha_secure_space) v3.0.0."""
 from __future__ import annotations
 
 import ast
 import json
+import re
 from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-COMP_DIR = ROOT / "custom_components" / "private_hacs"
+COMP_DIR = ROOT / "custom_components" / "ha_secure_space"
 
 EXPECTED_TRANSLATIONS = [
     "de.json",
@@ -30,12 +31,26 @@ def test_manifest_hassfest_order_and_metadata() -> None:
     keys = list(manifest.keys())
     assert keys[:2] == ["domain", "name"]
     assert keys[2:] == sorted(keys[2:]), f"Keys after domain/name must be alphabetical: {keys}"
-    assert manifest["domain"] == "private_hacs"
+    assert manifest["domain"] == "ha_secure_space"
+    assert "hacs" not in manifest["domain"].lower()
     assert manifest["name"] == "HA Secure Space"
-    assert manifest["version"] == "2.2.2"
+    assert manifest["version"] == "3.0.0"
     assert manifest["config_flow"] is True
     for dep in ("frontend", "http", "panel_custom", "websocket_api"):
         assert dep in manifest["dependencies"]
+
+    const_src = (COMP_DIR / "const.py").read_text(encoding="utf-8")
+    assert f'DOMAIN = "{manifest["domain"]}"' in const_src
+    assert f'VERSION = "{manifest["version"]}"' in const_src
+
+
+def test_no_legacy_domain_references_in_component() -> None:
+    forbidden = re.compile(r"private[_ -]?hacs", re.IGNORECASE)
+    for path in COMP_DIR.rglob("*"):
+        if not path.is_file() or path.suffix not in {".py", ".json", ".yaml", ".html", ".js"}:
+            continue
+        text = path.read_text(encoding="utf-8")
+        assert not forbidden.search(text), f"Legacy domain reference found in {path}"
 
 
 def test_translations_10_languages_parity() -> None:
@@ -73,6 +88,14 @@ def test_panel_ui_requirements_and_no_cdn() -> None:
     assert "jsdelivr" not in panel_html
     assert "marked.min.js" not in panel_py
     assert "marked.min.js" not in panel_html
+    # Panel and frontend use ha_secure_space endpoints and globals
+    assert "ha-secure-space-panel" in panel_py
+    assert "/ha_secure_space_panel" in panel_py
+    assert "/ha_secure_space_icons" in panel_py
+    assert "const DOMAIN = 'ha_secure_space';" in panel_html
+    assert "/ha_secure_space_icons/ha_secure_space/brand/icon.png" in panel_html
+    assert "window.__haSecureSpaceInit" in panel_py
+    assert "window.__haSecureSpaceInit" in panel_html
     # Duplicate header '?' button removed
     assert 'id="guideHeaderBtn"' not in panel_html
     # 10-language selector and key UI modals present

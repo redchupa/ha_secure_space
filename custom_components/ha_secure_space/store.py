@@ -1,4 +1,4 @@
-"""Persistent storage for Private HACS repository states."""
+"""Persistent storage for HA Secure Space repository states."""
 from __future__ import annotations
 
 import logging

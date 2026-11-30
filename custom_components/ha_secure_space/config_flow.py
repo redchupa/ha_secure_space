@@ -1,4 +1,4 @@
-"""Config flow and Options flow for Private HACS."""
+"""Config flow and Options flow for HA Secure Space."""
 from __future__ import annotations
 
 import logging
@@ -53,8 +53,8 @@ _SCAN_INTERVAL_SELECTOR = SelectSelector(
 )
 
 
-class PrivateHacsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    """Initial setup flow for Private HACS."""
+class SecureSpaceConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+    """Initial setup flow for HA Secure Space."""
 
     VERSION = 1
 
@@ -114,11 +114,11 @@ class PrivateHacsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     def async_get_options_flow(
         config_entry: config_entries.ConfigEntry,
     ) -> config_entries.OptionsFlow:
-        return PrivateHacsOptionsFlow()
+        return SecureSpaceOptionsFlow()
 
 
-class PrivateHacsOptionsFlow(config_entries.OptionsFlow):
-    """Options flow for Private HACS (never prefills stored PAT)."""
+class SecureSpaceOptionsFlow(config_entries.OptionsFlow):
+    """Options flow for HA Secure Space (never prefills stored PAT)."""
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None

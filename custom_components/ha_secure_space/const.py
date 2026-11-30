@@ -1,7 +1,7 @@
-"""Constants for Private HACS."""
+"""Constants for HA Secure Space."""
 
-DOMAIN = "private_hacs"
-VERSION = "2.2.2"
+DOMAIN = "ha_secure_space"
+VERSION = "3.0.0"
 
 # Storage
 STORAGE_KEY = f"{DOMAIN}.repositories"
@@ -34,6 +34,6 @@ DEFAULT_INCLUDE_PRERELEASES = False
 VALID_SCAN_INTERVALS = (0, 1, 6, 12, 24)
 
 # Panel
-PANEL_URL = "private-hacs"
+PANEL_URL = "ha-secure-space"
 PANEL_TITLE = "HA Secure Space"
 PANEL_ICON = "mdi:shield-lock"
